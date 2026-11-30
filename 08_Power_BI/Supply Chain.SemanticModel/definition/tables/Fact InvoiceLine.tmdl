@@ -217,7 +217,7 @@ table 'Fact InvoiceLine'
 		queryGroup: gold
 		source =
 				let
-				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_InvoiceLine"]}[Data],
 				  #"Merged queries" = Table.NestedJoin(#"Navigation 1", {"InvoiceID"}, #"silver Invoices", {"InvoiceID"}, "silver Invoices", JoinKind.LeftOuter),
 				  #"Expanded silver Invoices" = Table.ExpandTableColumn(#"Merged queries", "silver Invoices", {"SalespersonPersonID"}, {"SalespersonPersonID"}),

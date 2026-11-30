@@ -1,5 +1,9 @@
 # DEPI submission checklist and deadlines
 
+The owner refreshed the renamed trial in Desktop. Its live engine matched the release baseline for all 213 measure results (71 measures in three contexts), all 27 table counts, 32 relationships and eight measure folders. Mugs billed 3,172,130.00. Mugs and Novelty Items together billed 34,880,309.65 across 91 distinct items.
+
+The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
+
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md).
 
 **DEPI Graduation Project · Wide World Importers — Supply Chain Analytics · Track: Professional Data Analyst**
@@ -83,8 +87,8 @@ Status values: **Done** · **Done (new)** = created or updated 24 Nov 2026 · **
 | Requirement | Location | Status |
 |---|---|---|
 | Structured, commented, modular code; error handling | `03_Data_Cleaning/candidate/`, `02_Data_Understanding/`, `06_ETL_and_Data_Warehouse/` | Done |
-| Database | Packaged import in `08_Power_BI/Supply Chain.pbix`; upstream SQL definitions in phase 06 | The local refresh dependency is open. |
-| Power BI report | `08_Power_BI/Supply Chain.pbix` | Adopted import verified; live refresh and remaining on-canvas navigation checks outstanding |
+| Database | Packaged import in `08_Power_BI/Supply Chain.pbix`; upstream SQL definitions in phase 06 | Local warehouse refresh passed in the renamed trial. |
+| Power BI report | `08_Power_BI/Supply Chain.pbix` | Adopted import verified; refresh passed and remaining on-canvas navigation checks are outstanding |
 | README: installation, requirements, configuration, execution | `README.md` | Done (updated 24 Nov: 71 measures, status, documentation index) |
 | Version control on GitHub; branching; commits | Official team repository in the Skills Dynamix organisation, uploaded by the Team Leader | **Team action**: not uploaded (by instruction, no push yet) |
 | Executable / deployment link | — | Not applicable (local Power BI); optionally publish to Power BI Service |

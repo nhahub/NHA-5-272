@@ -11,7 +11,7 @@ All 71 measures belong to Model Measures, including 14 in UI Measures. The reope
 
 ## Adopted PBIX — 28 November 2026
 
-57 analytical measures executed at full context. Seven CSV-to-DAX comparisons passed. All six fact keys are unique and complete. All 32 relationship endpoint checks found zero unmatched nonblank values. All 82 explicit report field references resolved. Refresh remains blocked. The release record distinguishes engine tests and observed interactions. See [results and source contract](../08_Power_BI/README.md).
+57 analytical measures executed at full context. Seven CSV-to-DAX comparisons passed. All six fact keys are unique and complete. All 32 relationship endpoint checks found zero unmatched nonblank values. All 82 explicit report field references resolved. Local warehouse refresh passed. The release record distinguishes engine tests and observed interactions. See [results and source contract](../08_Power_BI/README.md).
 
 ## Historical test record
 

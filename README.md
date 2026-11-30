@@ -1,5 +1,9 @@
 # Wide World Importers: Supply Chain Analytics
 
+For a teammate?s local instance, open a working copy in Power BI Desktop. Under **File ? Options and settings ? Data source settings ? Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home ? Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
+
+
+
 All 71 measures are organized in Model Measures, including 14 in the UI Measures display folder.
 
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](07_Testing_and_Validation/FINAL_INTEGRATION.md).
@@ -10,7 +14,7 @@ Open the [final Power BI report](08_Power_BI/Supply%20Chain.pbix). [Model and va
 
 ## Solution overview
 
-WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The 14 SQL partitions connect to LAPTOP-E4ARJT5V\SQLEXPRESS / SupplyChainWarehouse. WWI_Cleaning_Test is a separate ETL test environment.
+WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
 
 ## Repository structure
 | Folder | Contents |
@@ -37,10 +41,10 @@ WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imp
 
 ## Installation and configuration
 
-Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh requires access to Ahmed’s configured SQL instance and matching warehouse objects.
+Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
 
 ## Running the project
-Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh requires access to Ahmed’s configured SQL instance and matching warehouse objects.
+Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
 
 **Run the offline tests** from the project root:
 ```powershell

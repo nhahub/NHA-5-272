@@ -1,6 +1,6 @@
 expression 'silver Invoices' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "silver", Item = "Invoices"]}[Data],
 		  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"RunPosition", "DeliveryRun", "TotalChillerItems"}),
 		  #"Changed column type" = Table.TransformColumnTypes(#"Removed columns", {{"ConfirmedDeliveryTime", type date}, {"IsPartialMonth", type number}, {"DeliveryNotObservable", type number}, {"IsOnTime", type number}, {"IsLate", type number}, {"IsBilledToGroupHead", type number}})
@@ -13,7 +13,7 @@ expression 'silver Invoices' =
 
 expression 'silver Orders' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "silver", Item = "Orders"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"PickingCompletedWhen", type date}, {"IsOpenDemand", type number}, {"RaisedBackorder", type number}, {"PickerMissing", type number}, {"IsPartialMonth", type number}, {"PromiseBeyondWindow", type number}})
 		in
@@ -38,7 +38,7 @@ expression employees =
 
 expression 'gold vw_ColdRoomTemperatures' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_ColdRoomTemperatures"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidTo", type date}, {"ValidFrom", type date}, {"RecordedWhen", type date}})
 		in
@@ -50,7 +50,7 @@ expression 'gold vw_ColdRoomTemperatures' =
 
 expression 'gold vw_DeliveryMethods' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_DeliveryMethods"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"UsedByCustomers", type number}})
 		in
@@ -62,7 +62,7 @@ expression 'gold vw_DeliveryMethods' =
 
 expression 'gold vw_SpecialDeals' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SpecialDeals"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"LastEditedWhen", type date}})
 		in
@@ -74,7 +74,7 @@ expression 'gold vw_SpecialDeals' =
 
 expression 'gold vw_SystemParameters' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SystemParameters"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"LastEditedWhen", type date}})
 		in
@@ -86,7 +86,7 @@ expression 'gold vw_SystemParameters' =
 
 expression 'gold vw_VehicleTemperatures' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_VehicleTemperatures"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"RecordedWhen", type date}, {"IsCompressed", type number}})
 		in
@@ -98,7 +98,7 @@ expression 'gold vw_VehicleTemperatures' =
 
 expression 'gold vw_SupplierCategories' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SupplierCategories"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidFrom", type date}, {"ValidTo", type date}})
 		in
@@ -110,7 +110,7 @@ expression 'gold vw_SupplierCategories' =
 
 expression 'Dim Person' =
 		let
-		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_People"]}[Data],
 		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsSystemUser", type number}, {"IsEmployee", type number}, {"IsSalesperson", type number}, {"ReferencedInFacts", type number}, {"IsOperationalStaff", type number}})
 		in

@@ -64,7 +64,7 @@ table 'Dim BuyingGroup'
 		queryGroup: gold
 		source =
 				let
-				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_BuyingGroups"]}[Data],
 				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidFrom", type date}, {"ValidTo", type date}})
 				in

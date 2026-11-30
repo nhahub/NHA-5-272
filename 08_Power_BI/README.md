@@ -1,18 +1,22 @@
 # Ahmed’s final Power BI report
 
+For a teammate?s local instance, open a working copy in Power BI Desktop. Under **File ? Options and settings ? Data source settings ? Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home ? Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
+
+
+
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md).
 
 Model Measures holds all 71 measures. Its 57 analytical measures use seven display folders: Sales & Revenue (1), Orders & Fulfillment (14), Delivery Performance (9), Purchasing & Suppliers (12), Inventory & Stock (9), Profitability & Pricing (7) and Financial Transactions (5). The 14 interface measures use the UI Measures folder in the same table. The new table has one hidden placeholder and no relationships.
 
 ## Report
 
-Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh requires access to Ahmed’s configured SQL instance and matching warehouse objects.
+Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
 
 27 engine tables including seven automatic date tables, 275 declared columns (302 engine column records including internal columns), 71 measures, 32 relationships (29 active, one bidirectional), eight report pages and 316 visual containers.
 
 ## Data lineage
 
-WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The 14 SQL partitions connect to LAPTOP-E4ARJT5V\SQLEXPRESS / SupplyChainWarehouse. WWI_Cleaning_Test is a separate ETL test environment.
+WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
 
 | Partition | SQL source (schema, object) |
 |---|---|
@@ -58,7 +62,7 @@ The item–stock-group bridge has 442 unique item/group pairs. A product can bel
 
 ## Reconciliation
 
-57 analytical measures executed at full context. Seven CSV-to-DAX comparisons passed. All six fact keys are unique and complete. All 32 relationship endpoint checks found zero unmatched nonblank values. All 82 explicit report field references resolved. Refresh remains blocked. The release record distinguishes engine tests and observed interactions.
+57 analytical measures executed at full context. Seven CSV-to-DAX comparisons passed. All six fact keys are unique and complete. All 32 relationship endpoint checks found zero unmatched nonblank values. All 82 explicit report field references resolved. The renamed trial subsequently passed refresh validation. The release record distinguishes engine tests and observed interactions.
 
 | Measure | Independent CSV | Imported DAX | Result |
 |---|---:|---:|---|
@@ -82,6 +86,6 @@ Bronze, Silver and Gold SQL definition files in phase 06 match Ahmed’s supplie
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.
 
-## Refresh portability after restart
+## Historical refresh assessment before cutover
 
 The archive contains the extensionless warehouse backup and evidence of its earlier restore as `OMAR\SQLEXPRESS` / `WWI_Ahmed_Audit`. The model declares 14 direct SQL imports plus nine supporting SQL queries. All 23 object names occur in the recorded warehouse catalog. Endpoint access and a fresh refresh using a restricted principal remain unverified. See [release evidence](../07_Testing_and_Validation/FINAL_INTEGRATION.md).

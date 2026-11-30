@@ -122,7 +122,7 @@ table 'Fact StockMovement'
 		queryGroup: gold
 		source =
 				let
-				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_StockMovement"]}[Data]
 				in
 				  #"Navigation 1"

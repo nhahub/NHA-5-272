@@ -5,5 +5,7 @@
   "source_database": "WideWorldImporters",
   "candidate_database": "WWI_Unified_Candidate",
   "database_write_approval": false,
-  "team_approval": false
+  "team_approval": false,
+  "warehouse_server": "OMAR\\SQLEXPRESS",
+  "warehouse_database": "SupplyChainWarehouse"
 }

@@ -1,6 +1,6 @@
 # Report navigation and interface
 
-Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh requires access to Ahmed’s configured SQL instance and matching warehouse objects.
+Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
 
 - **Main Page** — Use the landing page to enter the report.
 - **1. Executive Overview** — Review performance across the business before investigating an exception.

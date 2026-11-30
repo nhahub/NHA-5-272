@@ -252,7 +252,7 @@ table 'Fact OrderLine'
 		queryGroup: gold
 		source =
 				let
-				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_OrderLine"]}[Data],
 				  #"Merged queries" = Table.NestedJoin(#"Navigation 1", {"OrderID"}, #"silver Orders", {"OrderID"}, "silver Orders", JoinKind.LeftOuter),
 				  #"Expanded silver Orders" = Table.ExpandTableColumn(#"Merged queries", "silver Orders", {"SalespersonPersonID", "PickedByPersonID"}, {"SalespersonPersonID", "PickedByPersonID"}),

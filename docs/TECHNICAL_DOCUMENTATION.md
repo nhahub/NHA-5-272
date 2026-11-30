@@ -1,5 +1,9 @@
 # Technical documentation: Wide World Importers Supply Chain Analytics
 
+The owner refreshed the renamed trial in Desktop. Its live engine matched the release baseline for all 213 measure results (71 measures in three contexts), all 27 table counts, 32 relationships and eight measure folders. Mugs billed 3,172,130.00. Mugs and Novelty Items together billed 34,880,309.65 across 91 distinct items.
+
+
+
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md).
 
 DEPI graduation project. This document describes the solution **as implemented**. Evidence levels:
@@ -39,7 +43,7 @@ See [actual DAX definitions](../08_Power_BI/MEASURES.md) and [CSV reconciliation
 
 ## 3. Architecture
 
-WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The 14 SQL partitions connect to LAPTOP-E4ARJT5V\SQLEXPRESS / SupplyChainWarehouse. WWI_Cleaning_Test is a separate ETL test environment.
+WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
 
 ## 4. Source data
 | Item | Location | Notes |
@@ -69,7 +73,7 @@ The retained warehouse SQL is under `06_ETL_and_Data_Warehouse/sql`. See [partit
 
 ## 7. Semantic model and report
 
-27 engine tables including seven automatic date tables, 275 declared columns (302 engine column records including internal columns), 71 measures, 32 relationships (29 active, one bidirectional), eight report pages and 316 visual containers. Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh requires access to Ahmed’s configured SQL instance and matching warehouse objects.
+27 engine tables including seven automatic date tables, 275 declared columns (302 engine column records including internal columns), 71 measures, 32 relationships (29 active, one bidirectional), eight report pages and 316 visual containers. Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
 
 ## 8. Data quality controls and preserved findings
 **Controls:**
@@ -101,7 +105,7 @@ The retained warehouse SQL is under `06_ETL_and_Data_Warehouse/sql`. See [partit
   - Ledgers are not revenue.
   - Check geography roles and the selected date context before comparing markets.
 - **Never tested end-to-end:** source → Bronze extraction, a full sequential notebook run, and deployment.
-- **Power BI:** refresh and rendering in Desktop are not yet verified.
+- **Power BI:** local refresh passed. Interactive playback coverage is partial.
 - **Team approval pending:** the 20-table scope, the consolidated cleaning rules, the reporting database and the semantic model.
 
 
@@ -109,6 +113,6 @@ The retained warehouse SQL is under `06_ETL_and_Data_Warehouse/sql`. See [partit
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.
 
-## Refresh portability after restart
+## Historical refresh assessment before cutover
 
 The archive contains the extensionless warehouse backup and evidence of its earlier restore as `OMAR\SQLEXPRESS` / `WWI_Ahmed_Audit`. The model declares 14 direct SQL imports plus nine supporting SQL queries. All 23 object names occur in the recorded warehouse catalog. Endpoint access and a fresh refresh using a restricted principal remain unverified. See [release evidence](../07_Testing_and_Validation/FINAL_INTEGRATION.md).

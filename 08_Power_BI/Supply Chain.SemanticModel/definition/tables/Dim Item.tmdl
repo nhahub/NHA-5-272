@@ -249,7 +249,7 @@ table 'Dim Item'
 		queryGroup: gold
 		source =
 				let
-				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_ItemMaster"]}[Data],
 				  #"Marked key columns" = Table.AddKey(#"Navigation 1", {"StockItemID"}, false),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Marked key columns", {{"IsChillerStock", type number}, {"AtOrBelowReorderLevel", type number}})

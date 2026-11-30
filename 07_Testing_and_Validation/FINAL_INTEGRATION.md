@@ -1,6 +1,10 @@
 # Final integration and submission audit
 
-**30 November 2026. The packaged import is ready for the offline presentation.** Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop. Develop in `08_Power_BI/Supply Chain.pbip`. Both open on Main Page. Full live-refresh and publication sign-off remain open.
+The owner refreshed the renamed trial in Desktop. Its live engine matched the release baseline for all 213 measure results (71 measures in three contexts), all 27 table counts, 32 relationships and eight measure folders. Mugs billed 3,172,130.00. Mugs and Novelty Items together billed 34,880,309.65 across 91 distinct items.
+
+The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
+
+**30 November 2026. The packaged import is ready for the offline presentation.** Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop. Develop in `08_Power_BI/Supply Chain.pbip`. Both open on Main Page. The local refresh passed. GitHub publication of this cutover awaits approval.
 
 ## Current release: all 71 measures in Model Measures
 
@@ -8,7 +12,7 @@ The development PBIP and imported submission PBIX in `08_Power_BI` contain the s
 
 On 30 November the promoted PBIX reopened in a separate Desktop engine. All 213 baseline comparisons passed across full context, Mugs, and the Mugs/Novelty Items union in 2015. Engine measure dependencies, home tables and display folders matched the validated trial. All six fact counts and the membership bridge count matched their benchmarks. All 342 report definitions matched the PBIP. The six original package members for the three custom visuals were restored after native export and verified byte for byte. Bookmarks and layout passed definition comparison. Interactive playback and animation were not rerun for this release.
 
-Submission PBIX SHA-256: `0d3f51350e09f03490322fb074dc42960a49ad77822a600176e12429f8b1c4c3`. Evidence: `E:/DEPI/_Validation/UI_Measures_20261130/promotion.json`, `release-results.json`, `release-scopes.json` and `release-metadata.json`. Restore the verified `before.zip` from that folder into a separate directory to recover the preceding synchronized pair.
+Submission PBIX SHA-256: `845d745cde026fea178f9bb3a11ec151c1a1897339a6cf53e1129fa690c5681e`. Both installed formats passed 213 measure comparisons, all 27 row counts, eight folder checks and 23 source connection checks after reopening. The local PBIP import cache was synchronized from the verified export. Git excludes this cache. Use the PBIX for offline presentation.
 
 ## Previous release verification after restart
 

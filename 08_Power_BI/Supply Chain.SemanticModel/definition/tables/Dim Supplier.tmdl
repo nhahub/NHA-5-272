@@ -140,7 +140,7 @@ table 'Dim Supplier'
 		queryGroup: silver
 		source =
 				let
-				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  Source = Sql.Database("OMAR\SQLEXPRESS", "SupplyChainWarehouse"),
 				  #"Navigation 1" = Source{[Schema = "silver", Item = "Suppliers"]}[Data],
 				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsUsedInSourcing", type number}})
 				in
