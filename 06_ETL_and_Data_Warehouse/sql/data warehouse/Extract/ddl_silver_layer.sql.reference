@@ -1,0 +1,666 @@
+USE SupplyChainWarehouse;
+GO
+
+-- Silver layer: the 31 ready tables we analyse on top of the bronze copy.
+-- Column types follow WideWorldImporters; computed columns use explicit rules.
+-- Run this once, after bronze is loaded and before the cleaning notebooks.
+-- Safe to run again: an existing table is left untouched.
+
+IF OBJECT_ID('silver.Orders', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Orders (
+        [OrderID] INT NOT NULL,
+        [CustomerID] INT,
+        [SalespersonPersonID] INT,
+        [PickedByPersonID] INT,
+        [ContactPersonID] INT,
+        [BackorderOrderID] INT,
+        [OrderDate] DATE,
+        [ExpectedDeliveryDate] DATE,
+        [CustomerPurchaseOrderNumber] NVARCHAR(20),
+        [PickingCompletedWhen] DATETIME2(7),
+        [IsOpenDemand] BIT,
+        [RaisedBackorder] BIT,
+        [PickerMissing] BIT,
+        [IsPartialMonth] BIT,
+        [PromiseBeyondWindow] BIT,
+        PRIMARY KEY ([OrderID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.OrderLines', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.OrderLines (
+        [OrderLineID] INT NOT NULL,
+        [OrderID] INT,
+        [StockItemID] INT,
+        [Description] NVARCHAR(100),
+        [PackageTypeID] INT,
+        [Quantity] INT,
+        [UnitPrice] DECIMAL(18,2),
+        [TaxRate] DECIMAL(18,3),
+        [PickedQuantity] INT,
+        [PickingCompletedWhen] DATETIME2(7),
+        [UnmetUnits] INT,
+        [LineValueNet] DECIMAL(18,4),
+        [LineValueGross] DECIMAL(18,4),
+        [FillRate] FLOAT,
+        [IsUnmet] BIT,
+        [IsFullPick] BIT,
+        [IsPartialPick] BIT,
+        [OrderDate] DATE,
+        [CustomerID] INT,
+        [ExpectedDeliveryDate] DATE,
+        [InvoiceCount] INT,
+        [IsInvoiced] BIT,
+        [ItemName] NVARCHAR(100),
+        [MasterUnitPrice] DECIMAL(18,4),
+        [PromotionalPriceFlag] BIT,
+        [PromotionalValueGiven] DECIMAL(18,4),
+        [LastCostPrice] DECIMAL(18,4),
+        [UnmetRevenueNet] DECIMAL(18,4),
+        [UnmetMarginEstimate] DECIMAL(18,4),
+        PRIMARY KEY ([OrderLineID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.Invoices', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Invoices (
+        [InvoiceID] INT NOT NULL,
+        [CustomerID] INT,
+        [BillToCustomerID] INT,
+        [OrderID] INT,
+        [ContactPersonID] INT,
+        [AccountsPersonID] INT,
+        [SalespersonPersonID] INT,
+        [PackedByPersonID] INT,
+        [InvoiceDate] DATE,
+        [CustomerPurchaseOrderNumber] NVARCHAR(20),
+        [DeliveryInstructions] NVARCHAR(MAX),
+        [TotalDryItems] INT,
+        [TotalChillerItems] INT,
+        [DeliveryRun] NVARCHAR(5),
+        [RunPosition] NVARCHAR(5),
+        [ConfirmedDeliveryTime] DATETIME2(7),
+        [ConfirmedReceivedBy] NVARCHAR(4000),
+        [IsPartialMonth] BIT,
+        [DeliveryNotObservable] BIT,
+        [OrderDate] DATE,
+        [ExpectedDeliveryDate] DATE,
+        [ConfirmedDeliveryDate] DATE,
+        [LateDays] FLOAT,
+        [IsOnTime] BIT,
+        [IsLate] BIT,
+        [OrderToInvoiceDays] INT,
+        [IsBilledToGroupHead] BIT,
+        PRIMARY KEY ([InvoiceID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.InvoiceLines', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.InvoiceLines (
+        [InvoiceLineID] INT NOT NULL,
+        [InvoiceID] INT,
+        [StockItemID] INT,
+        [Description] NVARCHAR(100),
+        [PackageTypeID] INT,
+        [Quantity] INT,
+        [UnitPrice] DECIMAL(18,2),
+        [TaxRate] DECIMAL(18,3),
+        [TaxAmount] DECIMAL(18,2),
+        [LineProfit] DECIMAL(18,2),
+        [ExtendedPrice] DECIMAL(18,2),
+        [LastEditedBy] INT,
+        [LastEditedWhen] DATETIME2(7),
+        [BilledNet] DECIMAL(18,4),
+        [BilledGross] DECIMAL(18,4),
+        [IsLossLine] BIT,
+        PRIMARY KEY ([InvoiceLineID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.PurchaseOrders', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.PurchaseOrders (
+        [PurchaseOrderID] INT NOT NULL,
+        [SupplierID] INT,
+        [OrderDate] DATE,
+        [DeliveryMethodID] INT,
+        [ContactPersonID] INT,
+        [ExpectedDeliveryDate] DATE,
+        [SupplierReference] NVARCHAR(20),
+        [IsOrderFinalized] BIT,
+        [IsPartialMonth] BIT,
+        [PromiseBeyondWindow] BIT,
+        [IsOpenOrder] BIT,
+        [SupplierName] NVARCHAR(30),
+        [DeliveryMethodName] NVARCHAR(30),
+        [LineCount] INT,
+        [OutersOrdered] INT,
+        [OutersReceived] INT,
+        [UnitsOrdered] INT,
+        [UnitsReceived] INT,
+        [UnitsUnreceived] INT,
+        [OrderedValueNet] DECIMAL(18,4),
+        [ReceivedValueNet] DECIMAL(18,4),
+        [UnreceivedValueNet] DECIMAL(18,4),
+        [LastReceiptDate] DATE,
+        [IsFullyReceived] BIT,
+        [InboundFillRate] FLOAT,
+        [InvoicedNet] DECIMAL(18,4),
+        [PriceVarianceNet] DECIMAL(18,4),
+        PRIMARY KEY ([PurchaseOrderID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.PurchaseOrderLines', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.PurchaseOrderLines (
+        [PurchaseOrderLineID] INT NOT NULL,
+        [PurchaseOrderID] INT,
+        [StockItemID] INT,
+        [PackageTypeID] INT,
+        [OrderedOuters] INT,
+        [ReceivedOuters] INT,
+        [ExpectedUnitPricePerOuter] DECIMAL(18,2),
+        [LastReceiptDate] DATE,
+        [IsOrderLineFinalized] BIT,
+        [StockItemName] NVARCHAR(100),
+        [QuantityPerOuter] INT,
+        [OrderedUnits] INT,
+        [ReceivedUnits] INT,
+        [UnreceivedUnits] INT,
+        [OrderedValueNet] DECIMAL(18,4),
+        [ReceivedValueNet] DECIMAL(18,4),
+        [UnreceivedValueNet] DECIMAL(18,4),
+        [OrderDate] DATE,
+        [ExpectedDeliveryDate] DATE,
+        [SupplierID] INT,
+        [ActualLeadDays] FLOAT,
+        [DaysVsPromise] FLOAT,
+        [IsLateReceipt] BIT,
+        [ReceiptNotObservable] BIT,
+        PRIMARY KEY ([PurchaseOrderLineID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.Customers', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Customers (
+        [CustomerID] INT NOT NULL,
+        [CustomerName] NVARCHAR(100),
+        [BillToCustomerID] INT,
+        [CustomerCategoryID] INT,
+        [BuyingGroupID] INT,
+        [PrimaryContactPersonID] INT,
+        [AlternateContactPersonID] INT,
+        [PostalCityID] INT,
+        [CreditLimit] DECIMAL(18,2),
+        [AccountOpenedDate] DATE,
+        [PhoneNumber] NVARCHAR(20),
+        [FaxNumber] NVARCHAR(20),
+        [WebsiteURL] NVARCHAR(256),
+        [DeliveryAddressLine1] NVARCHAR(60),
+        [DeliveryAddressLine2] NVARCHAR(60),
+        [DeliveryPostalCode] NVARCHAR(10),
+        [PostalAddressLine1] NVARCHAR(60),
+        [PostalAddressLine2] NVARCHAR(60),
+        [PostalPostalCode] NVARCHAR(10),
+        [HasCreditLimit] BIT,
+        [IsSelfBilling] BIT,
+        [IsBilledToGroupHead] BIT,
+        [IsBuyingGroupMember] BIT,
+        [AccountAgeDays] INT,
+        [InvoiceCount] INT,
+        [IsActiveInWindow] BIT,
+        PRIMARY KEY ([CustomerID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.People', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.People (
+        [PersonID] INT NOT NULL,
+        [FullName] NVARCHAR(50),
+        [PreferredName] NVARCHAR(50),
+        [IsSystemUser] BIT,
+        [IsEmployee] BIT,
+        [IsSalesperson] BIT,
+        [PhoneNumber] NVARCHAR(20),
+        [FaxNumber] NVARCHAR(20),
+        [EmailAddress] NVARCHAR(256),
+        [PersonRole] NVARCHAR(20),
+        [ReferencedInFacts] BIT,
+        [IsOperationalStaff] BIT,
+        PRIMARY KEY ([PersonID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.Suppliers', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Suppliers (
+        [SupplierID] INT NOT NULL,
+        [SupplierName] NVARCHAR(100),
+        [SupplierCategoryID] INT,
+        [PrimaryContactPersonID] INT,
+        [AlternateContactPersonID] INT,
+        [DeliveryMethodID] INT,
+        [DeliveryCityID] INT,
+        [PostalCityID] INT,
+        [SupplierAccountCode] NVARCHAR(20),
+        [PaymentDays] INT,
+        [PaymentTermsLabel] NVARCHAR(20),
+        [PurchaseOrderCount] INT,
+        [ItemsSourcedCount] INT,
+        [IsUsedInSourcing] BIT,
+        [PurchaseOrderSharePct] FLOAT,
+        PRIMARY KEY ([SupplierID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.StockItems', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.StockItems (
+        [StockItemID] INT NOT NULL,
+        [StockItemName] NVARCHAR(100),
+        [SupplierID] INT,
+        [ColorID] INT,
+        [Brand] NVARCHAR(50),
+        [Size] NVARCHAR(20),
+        [UnitPackageID] INT,
+        [OuterPackageID] INT,
+        [QuantityPerOuter] INT,
+        [LeadTimeDays] INT,
+        [IsChillerStock] BIT,
+        [TaxRate] DECIMAL(18,3),
+        [UnitPrice] DECIMAL(18,2),
+        [RecommendedRetailPrice] DECIMAL(18,2),
+        [TypicalWeightPerUnit] DECIMAL(18,3),
+        [Barcode] NVARCHAR(50),
+        [MarketingComments] NVARCHAR(MAX),
+        [Tags] NVARCHAR(MAX),
+        [CountryOfManufacture] NVARCHAR(20),
+        [TagCount] INT,
+        PRIMARY KEY ([StockItemID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.StockItemHoldings', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.StockItemHoldings (
+        [StockItemID] INT NOT NULL,
+        [QuantityOnHand] INT,
+        [BinLocation] NVARCHAR(20),
+        [LastStocktakeQuantity] INT,
+        [LastCostPrice] DECIMAL(18,2),
+        [ReorderLevel] INT,
+        [TargetStockLevel] INT,
+        [SnapshotDate] DATE,
+        [StockItemName] NVARCHAR(100),
+        [UnitPrice] DECIMAL(18,4),
+        [QuantityPerOuter] INT,
+        [IsChillerStock] BIT,
+        [StockValueAtCost] DECIMAL(18,4),
+        [UnitMargin] DECIMAL(18,4),
+        [IsNegativeMarginItem] BIT,
+        [UnitsOverTarget] INT,
+        [MultipleOfTarget] FLOAT,
+        [AtOrBelowReorderLevel] BIT,
+        [ThresholdsUsable] BIT,
+        [StocktakeVariance] INT,
+        [StocktakeMatchesOnHand] BIT,
+        [StocktakeDateNotObservable] BIT,
+        [BinAisle] NVARCHAR(20),
+        [ItemsInBin] INT,
+        [IsSharedBin] BIT,
+        [IsChillerAisle] BIT,
+        PRIMARY KEY ([StockItemID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.StockItemStockGroups', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.StockItemStockGroups (
+        [StockItemStockGroupID] INT,
+        [StockItemID] INT NOT NULL,
+        [StockGroupID] INT NOT NULL,
+        [GroupsPerItem] INT,
+        [IsMultiGroupItem] BIT,
+        [GroupShare] FLOAT,
+        [StockGroupName] NVARCHAR(20),
+        PRIMARY KEY ([StockItemID], [StockGroupID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.StockItemTransactions', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.StockItemTransactions (
+        [StockItemTransactionID] INT NOT NULL,
+        [StockItemID] INT,
+        [TransactionTypeID] INT,
+        [CustomerID] INT,
+        [InvoiceID] INT,
+        [SupplierID] INT,
+        [PurchaseOrderID] INT,
+        [TransactionOccurredWhen] DATETIME2(7),
+        [Quantity] DECIMAL(18,3),
+        [LastEditedBy] INT,
+        [LastEditedWhen] DATETIME2(7),
+        [TransactionDate] DATE,
+        [TransactionTypeName] NVARCHAR(30),
+        [MovementDirection] NVARCHAR(20),
+        [AbsoluteQuantity] DECIMAL(18,3),
+        [IsSaleIssue] BIT,
+        [IsPurchaseReceipt] BIT,
+        [IsStocktakeAdjustment] BIT,
+        [IsPartialMonth] BIT,
+        PRIMARY KEY ([StockItemTransactionID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.DeliveryMethods', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.DeliveryMethods (
+        [DeliveryMethodID] INT NOT NULL,
+        [DeliveryMethodName] NVARCHAR(50),
+        [UsedByCustomers] BIT,
+        PRIMARY KEY ([DeliveryMethodID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.PackageTypes', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.PackageTypes (
+        [PackageTypeID] INT NOT NULL,
+        [PackageTypeName] NVARCHAR(50),
+        [UsedAsUnit] BIT,
+        [UsedAsOuter] BIT,
+        [UsedOnOrderLine] BIT,
+        [UsedAnywhere] BIT,
+        PRIMARY KEY ([PackageTypeID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.TransactionTypes', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.TransactionTypes (
+        [TransactionTypeID] INT NOT NULL,
+        [TransactionTypeName] NVARCHAR(50),
+        [UsedInStockLedger] BIT,
+        [UsedInCustomerTransactions] BIT,
+        [UsedInSupplierTransactions] BIT,
+        [UsedAnywhere] BIT,
+        PRIMARY KEY ([TransactionTypeID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.StockGroups', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.StockGroups (
+        [StockGroupID] INT NOT NULL,
+        [StockGroupName] NVARCHAR(50),
+        [ItemCount] INT,
+        [IsEmptyGroup] BIT,
+        PRIMARY KEY ([StockGroupID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.SupplierTransactions', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.SupplierTransactions (
+        [SupplierTransactionID] INT NOT NULL,
+        [SupplierID] INT,
+        [TransactionTypeID] INT,
+        [PurchaseOrderID] INT,
+        [PaymentMethodID] INT,
+        [SupplierInvoiceNumber] NVARCHAR(20),
+        [TransactionDate] DATE,
+        [AmountExcludingTax] DECIMAL(18,2),
+        [TaxAmount] DECIMAL(18,2),
+        [TransactionAmount] DECIMAL(18,2),
+        [OutstandingBalance] DECIMAL(18,2),
+        [FinalizationDate] DATE,
+        [IsFinalized] BIT,
+        [LastEditedBy] INT,
+        [LastEditedWhen] DATETIME2(7),
+        PRIMARY KEY ([SupplierTransactionID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.CustomerTransactions', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.CustomerTransactions (
+        [CustomerTransactionID] INT NOT NULL,
+        [CustomerID] INT,
+        [TransactionTypeID] INT,
+        [InvoiceID] INT,
+        [PaymentMethodID] INT,
+        [TransactionDate] DATE,
+        [AmountExcludingTax] DECIMAL(18,2),
+        [TaxAmount] DECIMAL(18,2),
+        [TransactionAmount] DECIMAL(18,2),
+        [OutstandingBalance] DECIMAL(18,2),
+        [FinalizationDate] DATE,
+        [IsFinalized] BIT,
+        [LastEditedBy] INT,
+        [LastEditedWhen] DATETIME2(7),
+        PRIMARY KEY ([CustomerTransactionID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.Colors', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Colors (
+        [ColorID] INT NOT NULL,
+        [ColorName] NVARCHAR(20),
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([ColorID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.SupplierCategories', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.SupplierCategories (
+        [SupplierCategoryID] INT NOT NULL,
+        [SupplierCategoryName] NVARCHAR(50),
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([SupplierCategoryID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.CustomerCategories', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.CustomerCategories (
+        [CustomerCategoryID] INT NOT NULL,
+        [CustomerCategoryName] NVARCHAR(50),
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([CustomerCategoryID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.BuyingGroups', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.BuyingGroups (
+        [BuyingGroupID] INT NOT NULL,
+        [BuyingGroupName] NVARCHAR(50),
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([BuyingGroupID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.SpecialDeals', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.SpecialDeals (
+        [SpecialDealID] INT NOT NULL,
+        [StockItemID] INT,
+        [CustomerID] INT,
+        [BuyingGroupID] INT,
+        [CustomerCategoryID] INT,
+        [StockGroupID] INT,
+        [DealDescription] NVARCHAR(30),
+        [StartDate] DATE,
+        [EndDate] DATE,
+        [DiscountAmount] DECIMAL(18,2),
+        [DiscountPercentage] DECIMAL(18,3),
+        [UnitPrice] DECIMAL(18,2),
+        [LastEditedBy] INT,
+        [LastEditedWhen] DATETIME2(7),
+        PRIMARY KEY ([SpecialDealID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.PaymentMethods', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.PaymentMethods (
+        [PaymentMethodID] INT NOT NULL,
+        [PaymentMethodName] NVARCHAR(50),
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([PaymentMethodID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.Cities', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Cities (
+        [CityID] INT NOT NULL,
+        [CityName] NVARCHAR(50),
+        [StateProvinceID] INT,
+        [LatestRecordedPopulation] BIGINT,
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([CityID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.StateProvinces', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.StateProvinces (
+        [StateProvinceID] INT NOT NULL,
+        [StateProvinceCode] NVARCHAR(5),
+        [StateProvinceName] NVARCHAR(50),
+        [CountryID] INT,
+        [SalesTerritory] NVARCHAR(50),
+        [LatestRecordedPopulation] BIGINT,
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([StateProvinceID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.Countries', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.Countries (
+        [CountryID] INT NOT NULL,
+        [CountryName] NVARCHAR(60),
+        [FormalName] NVARCHAR(60),
+        [IsoAlpha3Code] NVARCHAR(3),
+        [IsoNumericCode] INT,
+        [CountryType] NVARCHAR(20),
+        [LatestRecordedPopulation] BIGINT,
+        [Continent] NVARCHAR(30),
+        [Region] NVARCHAR(30),
+        [Subregion] NVARCHAR(30),
+        [LastEditedBy] INT,
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([CountryID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.SystemParameters', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.SystemParameters (
+        [SystemParameterID] INT NOT NULL,
+        [DeliveryAddressLine1] NVARCHAR(60),
+        [DeliveryAddressLine2] NVARCHAR(60),
+        [DeliveryCityID] INT,
+        [DeliveryPostalCode] NVARCHAR(10),
+        [PostalAddressLine1] NVARCHAR(60),
+        [PostalAddressLine2] NVARCHAR(60),
+        [PostalCityID] INT,
+        [PostalPostalCode] NVARCHAR(10),
+        [ApplicationSettings] NVARCHAR(MAX),
+        [LastEditedBy] INT,
+        [LastEditedWhen] DATETIME2(7),
+        PRIMARY KEY ([SystemParameterID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.ColdRoomTemperatures', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.ColdRoomTemperatures (
+        [ColdRoomTemperatureID] BIGINT NOT NULL,
+        [ColdRoomSensorNumber] INT,
+        [RecordedWhen] DATETIME2(7),
+        [Temperature] DECIMAL(10,2),
+        [ValidFrom] DATETIME2(7),
+        [ValidTo] DATETIME2(7),
+        PRIMARY KEY ([ColdRoomTemperatureID])
+    );
+END;
+GO
+
+IF OBJECT_ID('silver.VehicleTemperatures', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.VehicleTemperatures (
+        [VehicleTemperatureID] BIGINT NOT NULL,
+        [VehicleRegistration] NVARCHAR(20),
+        [ChillerSensorNumber] INT,
+        [RecordedWhen] DATETIME2(7),
+        [Temperature] DECIMAL(10,2),
+        [FullSensorData] NVARCHAR(1000),
+        [IsCompressed] BIT,
+        PRIMARY KEY ([VehicleTemperatureID])
+    );
+END;
+GO
+
+SELECT s.name AS schema_name, t.name AS table_name
+FROM sys.tables t
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE s.name = 'silver'
+ORDER BY t.name;
+GO

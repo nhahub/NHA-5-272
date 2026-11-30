@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 618.40963855421683,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 820.36737895541285,
+            "y": 297.36929406740649
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "538b13f7-d4e9-4313-a7f6-7ccfb48acc05",
+          "size": {
+            "height": 339.5239815766505,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 334.64415745632687,
+            "y": 0
+          },
+          "nodeIndex": "Fact CustomerLedger",
+          "nodeLineageTag": "3cd9fa99-09ea-4a1b-8b8e-36cce630c524",
+          "size": {
+            "height": 181.61601563193318,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 651.65467636400854,
+            "y": 0
+          },
+          "nodeIndex": "Fact InvoiceLine",
+          "nodeLineageTag": "c93e7b4e-ac8e-44e0-8866-b756269441af",
+          "size": {
+            "height": 187.25334822088848,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1537.7579423295592,
+            "y": 804.31847185179492
+          },
+          "nodeIndex": "Dim Item",
+          "nodeLineageTag": "bbcb17b5-b17b-49e4-85d0-20b13f01e3a7",
+          "size": {
+            "height": 194.30001395708308,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 1336.5250147394261,
+            "y": 0
+          },
+          "nodeIndex": "Fact OrderLine",
+          "nodeLineageTag": "dc76dee7-c8fa-41d8-98f3-73ed024bb173",
+          "size": {
+            "height": 198.52801339879971,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1003.0772967916207,
+            "y": 0
+          },
+          "nodeIndex": "Fact PurchaseLine",
+          "nodeLineageTag": "71ad087d-7ae7-4c29-9b4d-ae23dd1ec211",
+          "size": {
+            "height": 197.11868025156087,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1939.2689784891475,
+            "y": 507.47648632755249
+          },
+          "nodeIndex": "Dim StockGroup",
+          "nodeLineageTag": "29ff4c36-3457-4bb0-a03f-e5f7689eb5e8",
+          "size": {
+            "height": 197.13999720858328,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Fact StockMovement",
+          "nodeLineageTag": "ec3d42b6-0e56-4c75-9219-c397913b75c4",
+          "size": {
+            "height": 180.20668248469406,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1675.9369618915468,
+            "y": 0
+          },
+          "nodeIndex": "Fact SupplierLedger",
+          "nodeLineageTag": "942ccecc-cf10-48b8-80ac-aa80db331fc1",
+          "size": {
+            "height": 201.34667969327745,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1199.8580425707003,
+            "y": 814.43755777286572
+          },
+          "nodeIndex": "Dim SupplierGeography",
+          "nodeLineageTag": "8158600e-4091-462d-ac8c-09b5e8eebf17",
+          "size": {
+            "height": 190.09866071164458,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 263.54529853367325
+          },
+          "nodeIndex": "Dim BuyingGroup",
+          "nodeLineageTag": "b56bd0ed-38c7-46b7-a25d-7407ac9be346",
+          "size": {
+            "height": 207.04666573619448,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 423.38593149160687,
+            "y": 805.31521439334688
+          },
+          "nodeIndex": "Dim CustomerCategory",
+          "nodeLineageTag": "c4958301-05a7-4e18-b39e-a4ce5df30a25",
+          "size": {
+            "height": 197.14532644783907,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 522.86259762562952
+          },
+          "nodeIndex": "Dim CustomerGeography",
+          "nodeLineageTag": "7453e3c6-3b29-4ffb-8ece-f7a61be59fa6",
+          "size": {
+            "height": 195.73599330060028,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 782.17989671758585
+          },
+          "nodeIndex": "Dim Customer",
+          "nodeLineageTag": "4003db15-39e8-48a3-8ada-f6f12b6be48f",
+          "size": {
+            "height": 190.09866071164458,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 805.67762212139417,
+            "y": 816.58987957125782
+          },
+          "nodeIndex": "Dim Supplier",
+          "nodeLineageTag": "7810e0b4-40ad-42dd-a0e8-aae24dbd818f",
+          "size": {
+            "height": 190.09866071164458,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1942.5442251473273,
+            "y": 806.68269130344743
+          },
+          "nodeIndex": "Bridge ItemStockGroup",
+          "nodeLineageTag": "6be32d3e-c386-48cf-95fa-111fc0823884",
+          "size": {
+            "height": 205.72000558283332,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2013.5340387301112,
+            "y": 0
+          },
+          "nodeIndex": "Components",
+          "nodeLineageTag": "287d221f-ec20-4cfa-a7cd-aec181c97362",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2015.7990989710752,
+            "y": 242.73146892506804
+          },
+          "nodeIndex": "Cover Stages",
+          "nodeLineageTag": "aebb4fc9-f9e1-4879-bf82-fd8c127dbb59",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2242.0159429093278,
+            "y": 500.27363759976686
+          },
+          "nodeIndex": "Bridge Steps",
+          "nodeLineageTag": "6978549e-0ce3-459e-88ee-2fc07a89b61f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 64.84375,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

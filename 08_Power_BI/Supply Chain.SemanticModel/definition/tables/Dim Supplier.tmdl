@@ -1,0 +1,150 @@
+table 'Dim Supplier'
+	lineageTag: 7810e0b4-40ad-42dd-a0e8-aae24dbd818f
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a96384-cae7-4b50-b1db-b81a00baeb2b
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 8986d526-2ec4-483c-9a63-2d43f81bbf69
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: d2f59d71-6419-40db-bfa5-a8755985cf63
+		summarizeBy: count
+		sourceColumn: SupplierCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e4aa388-9e9f-4aa8-ba67-0d8af4b4ce7a
+		summarizeBy: count
+		sourceColumn: PrimaryContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlternateContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: e204e474-023f-459f-8faa-1a6e36767015
+		summarizeBy: count
+		sourceColumn: AlternateContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryMethodID
+		dataType: int64
+		formatString: 0
+		lineageTag: a8a8e066-9a3d-4c90-8d53-53a3a238cee3
+		summarizeBy: count
+		sourceColumn: DeliveryMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryCityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e6a29a4-70bc-421e-ade2-44fe70154f29
+		summarizeBy: none
+		sourceColumn: DeliveryCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b08e3f7-bf11-44a2-b5f4-27aa66ffb4f8
+		summarizeBy: count
+		sourceColumn: PostalCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierAccountCode
+		dataType: string
+		lineageTag: 31c3df6d-f4e4-473e-8a60-f5c9a5e53389
+		summarizeBy: none
+		sourceColumn: SupplierAccountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDays
+		dataType: int64
+		formatString: 0
+		lineageTag: be1c2cb7-7edc-46b7-aecb-52bf63402ce8
+		summarizeBy: sum
+		sourceColumn: PaymentDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTermsLabel
+		dataType: string
+		lineageTag: a606ade3-1ec8-4325-bc3f-76d2f03bf110
+		summarizeBy: none
+		sourceColumn: PaymentTermsLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderCount
+		dataType: int64
+		formatString: 0
+		lineageTag: e567dd7b-a493-44c3-b94c-f7b4f3c719d1
+		summarizeBy: sum
+		sourceColumn: PurchaseOrderCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemsSourcedCount
+		dataType: int64
+		formatString: 0
+		lineageTag: faf6dfc9-51c9-4e84-8b32-fe71470c7bd3
+		summarizeBy: sum
+		sourceColumn: ItemsSourcedCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsUsedInSourcing
+		dataType: double
+		lineageTag: 596c5454-0ec2-4cfe-96dd-c6597d8dc16a
+		summarizeBy: sum
+		sourceColumn: IsUsedInSourcing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PurchaseOrderSharePct
+		dataType: double
+		lineageTag: cbbd7f9c-7dd6-4bd3-ac78-a09b691bed5e
+		summarizeBy: sum
+		sourceColumn: PurchaseOrderSharePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dim Supplier' = m
+		mode: import
+		queryGroup: silver
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "silver", Item = "Suppliers"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsUsedInSourcing", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

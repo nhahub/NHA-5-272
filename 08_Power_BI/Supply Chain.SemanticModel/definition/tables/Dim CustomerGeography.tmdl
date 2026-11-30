@@ -1,0 +1,98 @@
+table 'Dim CustomerGeography'
+	lineageTag: 7453e3c6-3b29-4ffb-8ece-f7a61be59fa6
+
+	column CityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1918cdb6-5457-48f1-b248-37fef857b6b7
+		summarizeBy: none
+		sourceColumn: CityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		lineageTag: fff49727-3510-4788-a767-95323161a299
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceID
+		dataType: int64
+		formatString: 0
+		lineageTag: 45af1aff-75d1-4125-992c-f32c221c87d4
+		summarizeBy: none
+		sourceColumn: StateProvinceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceName
+		dataType: string
+		lineageTag: 0f762f3a-65c5-4733-a29f-45682216f82e
+		summarizeBy: none
+		sourceColumn: StateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritory
+		dataType: string
+		lineageTag: 448b2d3d-2540-41ad-8e9f-01d9207a4ad6
+		summarizeBy: none
+		sourceColumn: SalesTerritory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryID
+		dataType: int64
+		formatString: 0
+		lineageTag: c61639df-e558-497d-b914-623c899e92ff
+		summarizeBy: none
+		sourceColumn: CountryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: b09d9ca9-5761-47f6-b029-9c88dc2fe484
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 4a1d290d-170f-4747-a833-390538f109f5
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 68bff2ae-1b4c-4b76-901c-fda5f905530b
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subregion
+		dataType: string
+		lineageTag: 96a6876a-5a56-4240-988d-d4312a3d454b
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim CustomerGeography' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_Geography"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

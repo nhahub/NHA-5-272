@@ -1,0 +1,138 @@
+relationship cebf97b0-674f-4f22-af10-ce2f594a0096
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim BuyingGroup'.ValidFrom
+	toColumn: LocalDateTable_985ee495-1fd8-4054-8498-ab5f6262780f.Date
+
+relationship 8fd3d21d-8816-4c30-8cd0-dca2fcb7b53c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim BuyingGroup'.ValidTo
+	toColumn: LocalDateTable_196c8fec-3edb-401b-bc5d-dfcfec11726c.Date
+
+relationship 4d40de63-c367-40ec-b32e-f8b42a3193ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim CustomerCategory'.ValidFrom
+	toColumn: LocalDateTable_d9cec60c-c998-4f2d-b11f-5b61ea8d7070.Date
+
+relationship c5dd74de-71a1-44ab-bbe8-00e75ee352f2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim CustomerCategory'.ValidTo
+	toColumn: LocalDateTable_4845a753-ed90-4e72-91a8-444f0057aa90.Date
+
+relationship aff664b8-4a63-4c99-926b-1244a6537b4d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim Customer'.AccountOpenedDate
+	toColumn: LocalDateTable_1160fbc4-e6df-4c70-8dd1-cc267a131256.Date
+
+relationship 6bcdbe5b-1aa3-4155-999e-7b75d64fbe19
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.DateKey
+	toColumn: LocalDateTable_ff3da207-5ad0-4bf9-97c6-18af183a7e5b.Date
+
+relationship 8d1725f2-a37e-c819-25b8-e800548f52b1
+	fromColumn: 'Fact OrderLine'.OrderDate
+	toColumn: DimDate.DateKey
+
+relationship 16a990a2-69e5-96d8-cf8d-59f143e8736c
+	isActive: false
+	fromColumn: 'Fact OrderLine'.ExpectedDeliveryDate
+	toColumn: DimDate.DateKey
+
+relationship 6f07b95a-8751-24f6-8529-bd776c8814d0
+	fromColumn: 'Fact OrderLine'.CustomerID
+	toColumn: 'Dim Customer'.CustomerID
+
+relationship 555af222-e5cd-7596-0583-8f42c41a4d48
+	fromColumn: 'Fact OrderLine'.StockItemID
+	toColumn: 'Dim Item'.StockItemID
+
+relationship 61ce1f3b-8eaa-05ec-0131-e1b2fede15e6
+	fromColumn: 'Fact InvoiceLine'.InvoiceDate
+	toColumn: DimDate.DateKey
+
+relationship 10ac0a3f-07f7-d930-2baa-dea6817c1d66
+	isActive: false
+	fromColumn: 'Fact InvoiceLine'.ExpectedDeliveryDate
+	toColumn: DimDate.DateKey
+
+relationship f0677da4-e1e3-e4f3-d5bb-c17b2a10b7f8
+	fromColumn: 'Fact InvoiceLine'.CustomerID
+	toColumn: 'Dim Customer'.CustomerID
+
+relationship 88b2be8b-56e0-7605-d0b0-bf13f4552de0
+	fromColumn: 'Fact InvoiceLine'.StockItemID
+	toColumn: 'Dim Item'.StockItemID
+
+relationship b1e1d0b1-9b27-f102-ba58-004b9506c127
+	fromColumn: 'Fact PurchaseLine'.OrderDate
+	toColumn: DimDate.DateKey
+
+relationship 21f732fc-1d82-4d30-46b8-11903b1875c2
+	isActive: false
+	fromColumn: 'Fact PurchaseLine'.ExpectedDeliveryDate
+	toColumn: DimDate.DateKey
+
+relationship 3b2eb711-9d44-7a65-b7c4-515941b9a4d1
+	fromColumn: 'Fact PurchaseLine'.SupplierID
+	toColumn: 'Dim Supplier'.SupplierID
+
+relationship 63756604-6b39-2c0d-40f9-729398a91f73
+	fromColumn: 'Fact PurchaseLine'.StockItemID
+	toColumn: 'Dim Item'.StockItemID
+
+relationship 28791da6-ad87-a82b-8eb1-7202d5f24a16
+	fromColumn: 'Fact StockMovement'.TransactionDate
+	toColumn: DimDate.DateKey
+
+relationship f64a75ae-6769-6b1f-4890-1324aa26842f
+	fromColumn: 'Fact StockMovement'.StockItemID
+	toColumn: 'Dim Item'.StockItemID
+
+relationship 5d387bb0-0f9a-c533-89f6-a26a479ba00f
+	fromColumn: 'Fact StockMovement'.CustomerID
+	toColumn: 'Dim Customer'.CustomerID
+
+relationship 28c5802b-454c-c37b-0bcc-1f901cf8e845
+	fromColumn: 'Fact StockMovement'.SupplierID
+	toColumn: 'Dim Supplier'.SupplierID
+
+relationship 5b3b6e6d-fc89-e42c-11e4-2ce98597870e
+	fromColumn: 'Fact CustomerLedger'.TransactionDate
+	toColumn: DimDate.DateKey
+
+relationship 635bfdb2-ac51-1349-3149-08cbcfde8c92
+	fromColumn: 'Fact CustomerLedger'.CustomerID
+	toColumn: 'Dim Customer'.CustomerID
+
+relationship b1347ee6-c0b8-075c-e20b-23fcd29dc0f3
+	fromColumn: 'Fact SupplierLedger'.TransactionDate
+	toColumn: DimDate.DateKey
+
+relationship 6c4a7348-1e56-32bf-1fda-208d9605c32a
+	fromColumn: 'Fact SupplierLedger'.SupplierID
+	toColumn: 'Dim Supplier'.SupplierID
+
+relationship 416d01ac-c161-a30d-efea-e9eeba5c0d76
+	fromColumn: 'Dim Customer'.PostalCityID
+	toColumn: 'Dim CustomerGeography'.CityID
+
+relationship 19042fb5-f565-4a00-2b73-45d6de8ae38d
+	fromColumn: 'Dim Supplier'.DeliveryCityID
+	toColumn: 'Dim SupplierGeography'.CityID
+
+relationship 85ac19bd-5efa-6009-174a-7e778a66f857
+	fromColumn: 'Bridge ItemStockGroup'.StockGroupID
+	toColumn: 'Dim StockGroup'.StockGroupID
+
+relationship 68891201-fc74-c840-0bcb-6814ad604c37
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Bridge ItemStockGroup'.StockItemID
+	toColumn: 'Dim Item'.StockItemID
+
+relationship 8960558f-32b0-9721-1cfd-a47ad905c9fa
+	fromColumn: 'Dim Customer'.BuyingGroupID
+	toColumn: 'Dim BuyingGroup'.BuyingGroupID
+
+relationship b8462c19-d70a-e7fe-5bb0-ada7f8acced2
+	fromColumn: 'Dim Customer'.CustomerCategoryID
+	toColumn: 'Dim CustomerCategory'.CustomerCategoryID
+

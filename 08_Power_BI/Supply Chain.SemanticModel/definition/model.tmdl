@@ -1,0 +1,58 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ar-SA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup silver
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup gold
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'extracted tables'
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim BuyingGroup","gold vw_ColdRoomTemperatures","Dim CustomerCategory","Fact CustomerLedger","gold vw_DeliveryMethods","Dim CustomerGeography","Fact InvoiceLine","Dim Item","Fact OrderLine","Dim Person","Fact PurchaseLine","gold vw_SpecialDeals","Dim StockGroup","Fact StockMovement","gold vw_SupplierCategories","Fact SupplierLedger","gold vw_SystemParameters","gold vw_VehicleTemperatures","Dim Customer","silver Invoices","silver Orders","Bridge ItemStockGroup","Dim Supplier","employees","Dim SupplierGeography"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Dim BuyingGroup'
+ref table DateTableTemplate_3fc3ee0c-c35f-4182-8221-d8a1afee3e21
+ref table LocalDateTable_985ee495-1fd8-4054-8498-ab5f6262780f
+ref table LocalDateTable_196c8fec-3edb-401b-bc5d-dfcfec11726c
+ref table 'Dim CustomerCategory'
+ref table LocalDateTable_d9cec60c-c998-4f2d-b11f-5b61ea8d7070
+ref table LocalDateTable_4845a753-ed90-4e72-91a8-444f0057aa90
+ref table 'Fact CustomerLedger'
+ref table 'Dim CustomerGeography'
+ref table 'Fact InvoiceLine'
+ref table 'Dim Item'
+ref table 'Fact OrderLine'
+ref table 'Fact PurchaseLine'
+ref table 'Dim StockGroup'
+ref table 'Fact StockMovement'
+ref table 'Fact SupplierLedger'
+ref table 'Dim Customer'
+ref table LocalDateTable_1160fbc4-e6df-4c70-8dd1-cc267a131256
+ref table 'Bridge ItemStockGroup'
+ref table 'Dim Supplier'
+ref table DimDate
+ref table LocalDateTable_ff3da207-5ad0-4bf9-97c6-18af183a7e5b
+ref table 'Dim SupplierGeography'
+ref table Components
+ref table 'Cover Stages'
+ref table 'Bridge Steps'
+
+ref table 'Model Measures'
+
+ref cultureInfo en-US
+

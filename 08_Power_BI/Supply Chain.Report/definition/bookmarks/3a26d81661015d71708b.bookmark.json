@@ -1,0 +1,1228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Page 4 View",
+  "name": "3a26d81661015d71708b",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true,
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "99c19e22a5c5ba7f370d",
+    "sections": {
+      "99c19e22a5c5ba7f370d": {
+        "visualContainers": {
+          "124cc25f59618fbb8e23": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c4cc09f5c28325caae8b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Top 2 Supplier Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Top 2 Supplier Share"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "3963c0d676781ab55376": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "876b8fbc01756ce209a4": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "b5656fb3d63af3219da1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f793143f6511e9440393",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Unreceived Value"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Unreceived Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "35efcddbba7efdc241d3": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "df029c95b405c0b0c683": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "74a3559113d72d9ce212": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "54b30de0efc4ed550fd7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "blob"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+              "objects": {}
+            }
+          },
+          "6b8822260c6337cb5473": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "36edb425b70af24f01e0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "e4b0f768596db0429b5e": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "941b0f1389d5c4bd89d9": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "4ebe6569f74f9104636f": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "56e08bff842191ae433c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "213ab96906bfcca460ba": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d8b228d75cf44f59924c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Received %"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Received %"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "46426c4791c3b2269161": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "94a4359ba87ab5ce56d7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b6bdceb1764865596c69",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Open PO Lines"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Open PO Lines"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "448898e9ac1d5297d07e": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "7edbc13466e533770500": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "2ee0a9215bec2fa4b71b": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "b8cb1ff68efeee020ce2": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3631952e2002614f594a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "76088179a6182b775a8d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "bbc7cdce2fe89b1b8dea": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "be178e5979bc89693f10": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4c2639b27d18d58c3d0d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "MonthYear"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "MonthYear"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c8ed7e4c7824573bd4b1": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a0348dcc0163134a1d3d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "651b60e50de5fcbfe5e3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "YearNumber"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "YearNumber"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4a6e303ec901d04de3fb": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5f3436e888f520b4c32a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b63eee2264fdfadf8af2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Bridge ItemStockGroup"
+                        }
+                      },
+                      "Property": "StockGroupName"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Bridge ItemStockGroup"
+                        }
+                      },
+                      "Property": "StockGroupName"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9366ef0ebc7493cfb3ec": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c4a87deb21b7157034e5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseLine"
+                        }
+                      },
+                      "Property": "StockItemName"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9f5863273f30c02cd141",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "93052f7534f436697952",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Item Share %"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7753894a194602a8cf3d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Unreceived Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5642e764b6bec0e524af",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "PO Lines"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseLine"
+                        }
+                      },
+                      "Property": "StockItemName"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "5fbcf20d2192194ec500": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a9b730fe65a96a2a1fb9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "011fa21bcc85b06a5a61",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e1da05eb92d089b8a4c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim Item"
+                            }
+                          },
+                          "Property": "SupplierName"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e31d5f6c8b6dd7a9e995",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Share %"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "treemap",
+              "objects": {},
+              "activeProjections": {
+                "Group": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "f440d18bdc07a07840e1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7e32ca161564da749090",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "YearNumber"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "08435cc7b5bc7a396c08",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6f900a07993415eb576d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0c57c869fbb30ecf338f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Share %"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ba3ea8c091d010b82e7c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Received %"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "ribbonChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "YearNumber"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2aae09b2efeaedbd66b5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4f85f5cd8c55c1488557",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f47dbc536c8ac6db0954",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Avg Lead Days"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "80940dfea8a7e02a5a80",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim Item"
+                            }
+                          },
+                          "Property": "SupplierName"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d3e6e3e6440cae044df3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "PO Lines"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "columnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Avg Lead Days"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9b8b6adc4dc8b8ccad95": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6c256292f1a61c032b93",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Avg Lead Days"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7eaf6c775f130b03c85f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Share %"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "84e2aa4b436735b98f1b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Ordered Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "53658194ddfc2f31e74d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "activeProjections": {
+                "X": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Model Measures"
+                        }
+                      },
+                      "Property": "Avg Lead Days"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7fedcae088d0d5358537": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "66c28c5610bf38d88b3b": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "0c10c9b01486514ddde4": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5a5655911c0e2162ddfd": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "42d593931369a73a8b5b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4bdce8655ccf47ad1472",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "MonthYear"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "MonthYear"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "dca70be5ed4c239423b6": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "78ebfab1cf2cc9cd62ed": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "aa70f2dbdf379c908dea",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Item"
+                        }
+                      },
+                      "Property": "SupplierName"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

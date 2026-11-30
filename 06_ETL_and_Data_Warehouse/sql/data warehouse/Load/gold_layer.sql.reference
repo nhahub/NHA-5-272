@@ -1,0 +1,422 @@
+USE SupplyChainWarehouse;
+GO
+
+
+------------------------------------------------------------
+-- 1. Order lines: one row per order line.
+--    OrderLines + Orders + Customers
+------------------------------------------------------------
+
+IF OBJECT_ID('gold.vw_OrderLine', 'V') IS NOT NULL
+    DROP VIEW gold.vw_OrderLine;
+GO
+CREATE VIEW gold.vw_OrderLine
+AS
+SELECT
+    l.OrderLineID,
+    l.OrderID,
+    o.OrderDate,
+    o.ExpectedDeliveryDate,
+    o.CustomerID,
+    c.CustomerName,
+    l.StockItemID,
+    l.ItemName,
+    l.PackageTypeID,
+    l.Quantity,
+    l.PickedQuantity,
+    l.UnmetUnits,
+    l.FillRate,
+    l.UnitPrice,
+    l.LineValueNet,
+    l.UnmetRevenueNet,
+    l.UnmetMarginEstimate,
+    l.InvoiceCount,
+    l.IsInvoiced,
+    l.IsUnmet,
+    l.IsFullPick,
+    o.IsOpenDemand,
+    o.PickerMissing,
+    o.BackorderOrderID
+FROM silver.OrderLines AS l
+JOIN silver.Orders AS o
+    ON o.OrderID = l.OrderID
+JOIN silver.Customers AS c
+    ON c.CustomerID = o.CustomerID;
+GO
+
+------------------------------------------------------------
+-- 2. Invoice lines: one row per invoice line.
+--    InvoiceLines + Invoices + Customers
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_InvoiceLine', 'V') IS NOT NULL
+    DROP VIEW gold.vw_InvoiceLine;
+GO
+CREATE VIEW gold.vw_InvoiceLine
+AS
+SELECT
+    il.InvoiceLineID,
+    il.InvoiceID,
+    i.InvoiceDate,
+    i.OrderID,
+    i.CustomerID,
+    c.CustomerName,
+    i.ExpectedDeliveryDate,
+    i.LateDays,
+    i.IsLate,
+    i.DeliveryNotObservable,
+    il.StockItemID,
+    il.Description,
+    il.Quantity,
+    il.ExtendedPrice,
+    il.TaxAmount,
+    il.BilledNet,
+    il.LineProfit,
+    il.IsLossLine
+FROM silver.InvoiceLines AS il
+JOIN silver.Invoices AS i
+    ON i.InvoiceID = il.InvoiceID
+JOIN silver.Customers AS c
+    ON c.CustomerID = i.CustomerID;
+GO
+
+------------------------------------------------------------
+-- 3. Purchase lines: one row per purchase order line.
+--    PurchaseOrderLines + PurchaseOrders + Suppliers
+------------------------------------------------------------
+
+IF OBJECT_ID('gold.vw_PurchaseLine', 'V') IS NOT NULL
+    DROP VIEW gold.vw_PurchaseLine;
+GO
+CREATE VIEW gold.vw_PurchaseLine
+AS
+SELECT
+    pl.PurchaseOrderLineID,
+    pl.PurchaseOrderID,
+    po.OrderDate,
+    po.ExpectedDeliveryDate,
+    po.SupplierID,
+    s.SupplierName,
+    pl.StockItemID,
+    pl.StockItemName,
+    pl.PackageTypeID,
+    pl.OrderedUnits,
+    pl.ReceivedUnits,
+    pl.UnreceivedUnits,
+    pl.OrderedValueNet,
+    pl.ReceivedValueNet,
+    pl.UnreceivedValueNet,
+    pl.ActualLeadDays,
+    pl.ReceiptNotObservable,
+    po.IsOpenOrder
+FROM silver.PurchaseOrderLines AS pl
+JOIN silver.PurchaseOrders AS po
+    ON po.PurchaseOrderID = pl.PurchaseOrderID
+JOIN silver.Suppliers AS s
+    ON s.SupplierID = po.SupplierID;
+GO
+
+------------------------------------------------------------
+-- 4. Item master: one row per stock item.
+--    StockItems + StockItemHoldings + Colors + Suppliers
+--    + PackageTypes (twice) + StockItemStockGroups (aggregated)
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_ItemMaster', 'V') IS NOT NULL
+    DROP VIEW gold.vw_ItemMaster;
+GO
+CREATE VIEW gold.vw_ItemMaster
+AS
+SELECT
+    si.StockItemID,
+    si.StockItemName,
+    si.SupplierID,
+    sp.SupplierName,
+    si.ColorID,
+    co.ColorName,
+    si.Brand,
+    si.Size,
+    si.UnitPackageID,
+    up.PackageTypeName AS UnitPackageName,
+    si.OuterPackageID,
+    op.PackageTypeName AS OuterPackageName,
+    si.QuantityPerOuter,
+    si.LeadTimeDays,
+    si.IsChillerStock,
+    si.UnitPrice,
+    si.RecommendedRetailPrice,
+    si.CountryOfManufacture,
+    h.QuantityOnHand,
+    h.LastCostPrice,
+    h.StockValueAtCost,
+    h.UnitMargin,
+    h.ReorderLevel,
+    h.TargetStockLevel,
+    h.AtOrBelowReorderLevel,
+    g.StockGroupNames
+FROM silver.StockItems AS si
+LEFT JOIN silver.Suppliers AS sp
+    ON sp.SupplierID = si.SupplierID
+LEFT JOIN silver.Colors AS co
+    ON co.ColorID = si.ColorID
+LEFT JOIN silver.PackageTypes AS up
+    ON up.PackageTypeID = si.UnitPackageID
+LEFT JOIN silver.PackageTypes AS op
+    ON op.PackageTypeID = si.OuterPackageID
+LEFT JOIN silver.StockItemHoldings AS h
+    ON h.StockItemID = si.StockItemID
+LEFT JOIN (
+    SELECT
+        StockItemID,
+        STRING_AGG(StockGroupName, ' | ') AS StockGroupNames
+    FROM silver.StockItemStockGroups
+    GROUP BY StockItemID
+) AS g
+    ON g.StockItemID = si.StockItemID;
+GO
+
+------------------------------------------------------------
+-- 5. Stock movements: one row per stock item transaction.
+--    StockItemTransactions + StockItems
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_StockMovement', 'V') IS NOT NULL
+    DROP VIEW gold.vw_StockMovement;
+GO
+CREATE VIEW gold.vw_StockMovement
+AS
+SELECT
+    t.StockItemTransactionID,
+    t.TransactionDate,
+    t.StockItemID,
+    si.StockItemName,
+    t.TransactionTypeID,
+    t.TransactionTypeName,
+    t.Quantity,
+    t.MovementDirection,
+    CASE
+        WHEN t.InvoiceID IS NOT NULL THEN 'Sale'
+        WHEN t.PurchaseOrderID IS NOT NULL THEN 'Purchase'
+        ELSE 'Adjustment'
+    END AS MovementSource,
+    t.InvoiceID,
+    t.PurchaseOrderID,
+    t.CustomerID,
+    t.SupplierID
+FROM silver.StockItemTransactions AS t
+JOIN silver.StockItems AS si
+    ON si.StockItemID = t.StockItemID;
+GO
+
+------------------------------------------------------------
+-- 6. Customer ledger: one row per customer transaction.
+--    CustomerTransactions + Customers + TransactionTypes + PaymentMethods
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_CustomerLedger', 'V') IS NOT NULL
+    DROP VIEW gold.vw_CustomerLedger;
+GO
+CREATE VIEW gold.vw_CustomerLedger
+AS
+SELECT
+    ct.CustomerTransactionID,
+    ct.CustomerID,
+    c.CustomerName,
+    ct.TransactionDate,
+    ct.TransactionTypeID,
+    tt.TransactionTypeName,
+    ct.InvoiceID,
+    ct.PaymentMethodID,
+    pm.PaymentMethodName,
+    ct.TransactionAmount,
+    ct.OutstandingBalance,
+    ct.IsFinalized
+FROM silver.CustomerTransactions AS ct
+JOIN silver.Customers AS c
+    ON c.CustomerID = ct.CustomerID
+JOIN silver.TransactionTypes AS tt
+    ON tt.TransactionTypeID = ct.TransactionTypeID
+LEFT JOIN silver.PaymentMethods AS pm
+    ON pm.PaymentMethodID = ct.PaymentMethodID;
+GO
+
+------------------------------------------------------------
+-- 7. Supplier ledger: one row per supplier transaction.
+--    SupplierTransactions + Suppliers + TransactionTypes + PaymentMethods
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_SupplierLedger', 'V') IS NOT NULL
+    DROP VIEW gold.vw_SupplierLedger;
+GO
+CREATE VIEW gold.vw_SupplierLedger
+AS
+SELECT
+    st.SupplierTransactionID,
+    st.SupplierID,
+    s.SupplierName,
+    st.TransactionDate,
+    st.TransactionTypeID,
+    tt.TransactionTypeName,
+    st.PurchaseOrderID,
+    st.PaymentMethodID,
+    pm.PaymentMethodName,
+    st.TransactionAmount,
+    st.OutstandingBalance,
+    st.IsFinalized
+FROM silver.SupplierTransactions AS st
+JOIN silver.Suppliers AS s
+    ON s.SupplierID = st.SupplierID
+JOIN silver.TransactionTypes AS tt
+    ON tt.TransactionTypeID = st.TransactionTypeID
+LEFT JOIN silver.PaymentMethods AS pm
+    ON pm.PaymentMethodID = st.PaymentMethodID;
+GO
+
+------------------------------------------------------------
+-- 8. Geography: one row per city.
+--    Cities + StateProvinces + Countries
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_Geography', 'V') IS NOT NULL
+    DROP VIEW gold.vw_Geography;
+GO
+CREATE VIEW gold.vw_Geography
+AS
+SELECT
+    ci.CityID,
+    ci.CityName,
+    sp.StateProvinceID,
+    sp.StateProvinceName,
+    sp.SalesTerritory,
+    co.CountryID,
+    co.CountryName,
+    co.Continent,
+    co.Region,
+    co.Subregion
+FROM silver.Cities AS ci
+JOIN silver.StateProvinces AS sp
+    ON sp.StateProvinceID = ci.StateProvinceID
+JOIN silver.Countries AS co
+    ON co.CountryID = sp.CountryID;
+GO
+
+------------------------------------------------------------
+-- 9-18. Pass-through views over the remaining 10 silver tables.
+-- Same columns as silver, no joins and no extra rows; they only
+-- put every table under gold so all queries use one schema.
+------------------------------------------------------------
+
+------------------------------------------------------------
+-- 9. People: pass-through, one row per person.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_People', 'V') IS NOT NULL
+    DROP VIEW gold.vw_People;
+GO
+CREATE VIEW gold.vw_People
+AS
+SELECT *
+FROM silver.People;
+GO
+
+------------------------------------------------------------
+-- 10. Customer categories: pass-through, one row per category.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_CustomerCategories', 'V') IS NOT NULL
+    DROP VIEW gold.vw_CustomerCategories;
+GO
+CREATE VIEW gold.vw_CustomerCategories
+AS
+SELECT *
+FROM silver.CustomerCategories;
+GO
+
+------------------------------------------------------------
+-- 11. Buying groups: pass-through, one row per group.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_BuyingGroups', 'V') IS NOT NULL
+    DROP VIEW gold.vw_BuyingGroups;
+GO
+CREATE VIEW gold.vw_BuyingGroups
+AS
+SELECT *
+FROM silver.BuyingGroups;
+GO
+
+------------------------------------------------------------
+-- 12. Supplier categories: pass-through, one row per category.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_SupplierCategories', 'V') IS NOT NULL
+    DROP VIEW gold.vw_SupplierCategories;
+GO
+CREATE VIEW gold.vw_SupplierCategories
+AS
+SELECT *
+FROM silver.SupplierCategories;
+GO
+
+------------------------------------------------------------
+-- 13. Delivery methods: pass-through, one row per method.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_DeliveryMethods', 'V') IS NOT NULL
+    DROP VIEW gold.vw_DeliveryMethods;
+GO
+CREATE VIEW gold.vw_DeliveryMethods
+AS
+SELECT *
+FROM silver.DeliveryMethods;
+GO
+
+------------------------------------------------------------
+-- 14. Stock groups: pass-through, one row per group.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_StockGroups', 'V') IS NOT NULL
+    DROP VIEW gold.vw_StockGroups;
+GO
+CREATE VIEW gold.vw_StockGroups
+AS
+SELECT *
+FROM silver.StockGroups;
+GO
+
+------------------------------------------------------------
+-- 15. Special deals: pass-through, one row per deal.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_SpecialDeals', 'V') IS NOT NULL
+    DROP VIEW gold.vw_SpecialDeals;
+GO
+CREATE VIEW gold.vw_SpecialDeals
+AS
+SELECT *
+FROM silver.SpecialDeals;
+GO
+
+------------------------------------------------------------
+-- 16. System parameters: pass-through, one row.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_SystemParameters', 'V') IS NOT NULL
+    DROP VIEW gold.vw_SystemParameters;
+GO
+CREATE VIEW gold.vw_SystemParameters
+AS
+SELECT *
+FROM silver.SystemParameters;
+GO
+
+------------------------------------------------------------
+-- 17. Vehicle temperatures: pass-through, one row per reading.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_VehicleTemperatures', 'V') IS NOT NULL
+    DROP VIEW gold.vw_VehicleTemperatures;
+GO
+CREATE VIEW gold.vw_VehicleTemperatures
+AS
+SELECT *
+FROM silver.VehicleTemperatures;
+GO
+
+------------------------------------------------------------
+-- 18. Cold room temperatures: pass-through, one row per reading.
+------------------------------------------------------------
+IF OBJECT_ID('gold.vw_ColdRoomTemperatures', 'V') IS NOT NULL
+    DROP VIEW gold.vw_ColdRoomTemperatures;
+GO
+CREATE VIEW gold.vw_ColdRoomTemperatures
+AS
+SELECT *
+FROM silver.ColdRoomTemperatures;
+GO
+

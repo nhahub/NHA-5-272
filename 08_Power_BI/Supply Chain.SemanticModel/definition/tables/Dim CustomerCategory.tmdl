@@ -1,0 +1,74 @@
+table 'Dim CustomerCategory'
+	lineageTag: c4958301-05a7-4e18-b39e-a4ce5df30a25
+
+	column CustomerCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 39879fa3-d123-43e9-a113-f0071a83c9ab
+		summarizeBy: none
+		sourceColumn: CustomerCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCategoryName
+		dataType: string
+		lineageTag: d17ac160-f4ae-49ef-a94f-c9adbc493280
+		summarizeBy: none
+		sourceColumn: CustomerCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastEditedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: 91a26e77-30e4-4852-8d83-0a2db47ef5f1
+		summarizeBy: sum
+		sourceColumn: LastEditedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ae818052-6e2a-44b0-a4b4-b2bbbbbbfbba
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		variation Variation
+			isDefault
+			relationship: 4d40de63-c367-40ec-b32e-f8b42a3193ee
+			defaultHierarchy: LocalDateTable_d9cec60c-c998-4f2d-b11f-5b61ea8d7070.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ValidTo
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2c3c54b-aa05-4c20-ba50-e83f7a5e55d3
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		variation Variation
+			isDefault
+			relationship: c5dd74de-71a1-44ab-bbe8-00e75ee352f2
+			defaultHierarchy: LocalDateTable_4845a753-ed90-4e72-91a8-444f0057aa90.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Dim CustomerCategory' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_CustomerCategories"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidFrom", type date}, {"ValidTo", type date}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

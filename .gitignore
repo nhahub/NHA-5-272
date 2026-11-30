@@ -1,8 +1,80 @@
+# ---------------------------------------------------------------
+# WWI Supply Chain Analytics - Git ignore rules
+# This workspace is not yet a Git repository; these rules prepare it.
+# Scope is deliberately narrow: deliverables (.md, .ipynb, .py, .sql.reference,
+# .docx, .pdf, PBIP/TMDL/PBIR) stay eligible unless listed here.
+# ---------------------------------------------------------------
+
+# --- Python / editors ------------------------------------------
 .venv/
-__pycache__/
+**/__pycache__/
+**/.ipynb_checkpoints/
 *.pyc
-*.bak
-*.ipynb
-.ipynb_checkpoints/
-03_Data_Cleaning/reports/automated_rerun/
+.vscode/
+.env
+.env.*
+
+# --- Local AI tooling: kept on this machine, never published ----
+.claude/
+AGENTS.md
+CLAUDE.md
 .remember/
+**/.remember/
+.codex/
+.agents/
+.mcp.json
+.cursor/
+.aider*
+
+# --- Source data and large binaries ------------------------------
+# Source data and individual outputs remain local.
+*.bak
+*.rar
+*.zip
+*.bundle
+data/
+cleaned_data/
+00_Source_Data/CSV_Exports/*.csv
+
+# --- Power BI local state (Microsoft PBIP guidance) --------------
+# cache.abf holds imported data; localSettings.json holds machine-bound
+# DPAPI signatures. Both are recreated by Power BI Desktop.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+08_Power_BI/Backups/
+08_Power_BI/Validation/.tools/
+
+# --- Official course reference materials (not approved for publication) --
+01_Project_Planning_and_Documentation/Reference_Materials/
+
+# --- Stray local images / screenshots --------------------------------
+Screenshot*.png
+
+# --- Legacy audit outputs (kept from the original rules) ---------
+docs/audit/*fingerprints.json
+docs/audit/move_manifest.json
+docs/audit/installed_skills_inventory.json
+
+# --- Loose chat screenshots in the project root (not deliverables) ---
+WhatsApp Image*.jpeg
+WhatsApp Image*.jpg
+
+
+# Local report includes imported data and private presentation resources
+
+
+# Team approval required before publishing embedded presentation assets.
+
+
+
+# Publication exclusions
+**/.pbi/
+GEMINI.md
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
+**/.claude/
+**/.codex/
+**/.agents/
+_Validation/
+*.tmp

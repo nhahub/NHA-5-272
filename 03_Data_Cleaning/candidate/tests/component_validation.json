@@ -1,0 +1,587 @@
+{
+  "components": {
+    "orders_cleaning": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "outputs": [
+        "Orders"
+      ]
+    },
+    "people": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "outputs": [
+        "People"
+      ]
+    },
+    "suppliers": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "outputs": [
+        "Suppliers"
+      ]
+    },
+    "stock_items": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "outputs": [
+        "StockItems"
+      ]
+    },
+    "stock_item_holdings": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "outputs": [
+        "StockItemHoldings"
+      ]
+    },
+    "stock_item_stock_groups": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "outputs": [
+        "StockItemStockGroups"
+      ]
+    },
+    "stock_item_transactions": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "outputs": [
+        "StockItemTransactions"
+      ]
+    },
+    "support_dimensions": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "outputs": [
+        "DeliveryMethods",
+        "PackageTypes",
+        "TransactionTypes",
+        "StockGroups"
+      ]
+    },
+    "pass_through": {
+      "status": "PASS",
+      "executed_cells": [
+        5
+      ],
+      "outputs": [
+        "SupplierTransactions",
+        "CustomerTransactions",
+        "Colors",
+        "SupplierCategories",
+        "CustomerCategories",
+        "BuyingGroups",
+        "SpecialDeals",
+        "PaymentMethods",
+        "Cities",
+        "StateProvinces",
+        "Countries",
+        "SystemParameters",
+        "ColdRoomTemperatures",
+        "VehicleTemperatures"
+      ]
+    },
+    "customers": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "outputs": [
+        "Customers"
+      ]
+    },
+    "purchase_orders": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "outputs": [
+        "PurchaseOrders"
+      ]
+    },
+    "purchase_orderlines": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "outputs": [
+        "PurchaseOrderLines"
+      ]
+    },
+    "invoices_cleaning": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "outputs": [
+        "Invoices",
+        "InvoiceLines"
+      ]
+    },
+    "orderlines_cleaning": {
+      "status": "PASS",
+      "executed_cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outputs": [
+        "OrderLines"
+      ]
+    }
+  },
+  "tables": {
+    "Orders": {
+      "rows": 73595,
+      "columns": 15,
+      "key": "OrderID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "People": {
+      "rows": 1111,
+      "columns": 12,
+      "key": "PersonID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "Suppliers": {
+      "rows": 13,
+      "columns": 15,
+      "key": "SupplierID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "StockItems": {
+      "rows": 227,
+      "columns": 20,
+      "key": "StockItemID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "StockItemHoldings": {
+      "rows": 227,
+      "columns": 26,
+      "key": "StockItemID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "StockItemStockGroups": {
+      "rows": 442,
+      "columns": 7,
+      "key": [
+        "StockItemID",
+        "StockGroupID"
+      ],
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "StockItemTransactions": {
+      "rows": 236667,
+      "columns": 19,
+      "key": "StockItemTransactionID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "DeliveryMethods": {
+      "rows": 10,
+      "columns": 3,
+      "key": "DeliveryMethodID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "PackageTypes": {
+      "rows": 14,
+      "columns": 6,
+      "key": "PackageTypeID",
+      "source_values": "PASS",
+      "correction_keys": [
+        13
+      ],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "TransactionTypes": {
+      "rows": 13,
+      "columns": 6,
+      "key": "TransactionTypeID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "StockGroups": {
+      "rows": 10,
+      "columns": 4,
+      "key": "StockGroupID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "SupplierTransactions": {
+      "rows": 2438,
+      "columns": 15,
+      "key": "SupplierTransactionID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "CustomerTransactions": {
+      "rows": 97147,
+      "columns": 14,
+      "key": "CustomerTransactionID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "Colors": {
+      "rows": 36,
+      "columns": 5,
+      "key": "ColorID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "SupplierCategories": {
+      "rows": 9,
+      "columns": 5,
+      "key": "SupplierCategoryID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "CustomerCategories": {
+      "rows": 8,
+      "columns": 5,
+      "key": "CustomerCategoryID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "BuyingGroups": {
+      "rows": 2,
+      "columns": 5,
+      "key": "BuyingGroupID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "SpecialDeals": {
+      "rows": 2,
+      "columns": 14,
+      "key": "SpecialDealID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "PaymentMethods": {
+      "rows": 4,
+      "columns": 5,
+      "key": "PaymentMethodID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "Cities": {
+      "rows": 37940,
+      "columns": 7,
+      "key": "CityID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "StateProvinces": {
+      "rows": 53,
+      "columns": 9,
+      "key": "StateProvinceID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "Countries": {
+      "rows": 190,
+      "columns": 13,
+      "key": "CountryID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "SystemParameters": {
+      "rows": 1,
+      "columns": 12,
+      "key": "SystemParameterID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "ColdRoomTemperatures": {
+      "rows": 4,
+      "columns": 6,
+      "key": "ColdRoomTemperatureID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "VehicleTemperatures": {
+      "rows": 65998,
+      "columns": 7,
+      "key": "VehicleTemperatureID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "Customers": {
+      "rows": 663,
+      "columns": 26,
+      "key": "CustomerID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "PurchaseOrders": {
+      "rows": 2074,
+      "columns": 27,
+      "key": "PurchaseOrderID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "PurchaseOrderLines": {
+      "rows": 8367,
+      "columns": 24,
+      "key": "PurchaseOrderLineID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "Invoices": {
+      "rows": 70510,
+      "columns": 27,
+      "key": "InvoiceID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "InvoiceLines": {
+      "rows": 228265,
+      "columns": 16,
+      "key": "InvoiceLineID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    },
+    "OrderLines": {
+      "rows": 231412,
+      "columns": 29,
+      "key": "OrderLineID",
+      "source_values": "PASS",
+      "correction_keys": [],
+      "missing_columns": [],
+      "extra_columns": [],
+      "type_errors": [],
+      "status": "PASS"
+    }
+  },
+  "integration": {
+    "invoice_projection_lossless": "PASS; all 35 canonical columns recoverable",
+    "output_count": 31,
+    "expected_output_count": 31,
+    "foreign_keys": {
+      "passed": 80,
+      "failed": [],
+      "outside_output_contract": 18
+    },
+    "gold_columns": {
+      "checked": 224,
+      "missing": []
+    },
+    "stock": {
+      "exact_cost": "475279296.3500",
+      "issues": "8950628.000",
+      "receipts": "139418326.000",
+      "unresolved_balances": 227
+    },
+    "bridge_grain_and_weight": "PASS; not a revenue-allocation approval"
+  }
+}

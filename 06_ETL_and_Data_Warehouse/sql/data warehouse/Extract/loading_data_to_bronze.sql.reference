@@ -1,0 +1,1693 @@
+USE SupplyChainWarehouse;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Cities
+)
+BEGIN
+    INSERT INTO bronze.Cities (
+        CityID,
+        CityName,
+        StateProvinceID,
+        Location,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CityID,
+        CityName,
+        StateProvinceID,
+        Location,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.Cities;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Cities_Archive
+)
+BEGIN
+    INSERT INTO bronze.Cities_Archive (
+        CityID,
+        CityName,
+        StateProvinceID,
+        Location,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CityID,
+        CityName,
+        StateProvinceID,
+        Location,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.Cities_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Countries
+)
+BEGIN
+    INSERT INTO bronze.Countries (
+        CountryID,
+        CountryName,
+        FormalName,
+        IsoAlpha3Code,
+        IsoNumericCode,
+        CountryType,
+        LatestRecordedPopulation,
+        Continent,
+        Region,
+        Subregion,
+        Border,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CountryID,
+        CountryName,
+        FormalName,
+        IsoAlpha3Code,
+        IsoNumericCode,
+        CountryType,
+        LatestRecordedPopulation,
+        Continent,
+        Region,
+        Subregion,
+        Border,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.Countries;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Countries_Archive
+)
+BEGIN
+    INSERT INTO bronze.Countries_Archive (
+        CountryID,
+        CountryName,
+        FormalName,
+        IsoAlpha3Code,
+        IsoNumericCode,
+        CountryType,
+        LatestRecordedPopulation,
+        Continent,
+        Region,
+        Subregion,
+        Border,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CountryID,
+        CountryName,
+        FormalName,
+        IsoAlpha3Code,
+        IsoNumericCode,
+        CountryType,
+        LatestRecordedPopulation,
+        Continent,
+        Region,
+        Subregion,
+        Border,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.Countries_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.DeliveryMethods
+)
+BEGIN
+    INSERT INTO bronze.DeliveryMethods (
+        DeliveryMethodID,
+        DeliveryMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        DeliveryMethodID,
+        DeliveryMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.DeliveryMethods;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.DeliveryMethods_Archive
+)
+BEGIN
+    INSERT INTO bronze.DeliveryMethods_Archive (
+        DeliveryMethodID,
+        DeliveryMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        DeliveryMethodID,
+        DeliveryMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.DeliveryMethods_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.PaymentMethods
+)
+BEGIN
+    INSERT INTO bronze.PaymentMethods (
+        PaymentMethodID,
+        PaymentMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        PaymentMethodID,
+        PaymentMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.PaymentMethods;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.PaymentMethods_Archive
+)
+BEGIN
+    INSERT INTO bronze.PaymentMethods_Archive (
+        PaymentMethodID,
+        PaymentMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        PaymentMethodID,
+        PaymentMethodName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.PaymentMethods_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.People
+)
+BEGIN
+    INSERT INTO bronze.People (
+        PersonID,
+        FullName,
+        PreferredName,
+        SearchName,
+        IsPermittedToLogon,
+        LogonName,
+        IsExternalLogonProvider,
+        HashedPassword,
+        IsSystemUser,
+        IsEmployee,
+        IsSalesperson,
+        UserPreferences,
+        PhoneNumber,
+        FaxNumber,
+        EmailAddress,
+        Photo,
+        CustomFields,
+        OtherLanguages,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        PersonID,
+        FullName,
+        PreferredName,
+        SearchName,
+        IsPermittedToLogon,
+        LogonName,
+        IsExternalLogonProvider,
+        HashedPassword,
+        IsSystemUser,
+        IsEmployee,
+        IsSalesperson,
+        UserPreferences,
+        PhoneNumber,
+        FaxNumber,
+        EmailAddress,
+        Photo,
+        CustomFields,
+        OtherLanguages,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.People;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.People_Archive
+)
+BEGIN
+    INSERT INTO bronze.People_Archive (
+        PersonID,
+        FullName,
+        PreferredName,
+        SearchName,
+        IsPermittedToLogon,
+        LogonName,
+        IsExternalLogonProvider,
+        HashedPassword,
+        IsSystemUser,
+        IsEmployee,
+        IsSalesperson,
+        UserPreferences,
+        PhoneNumber,
+        FaxNumber,
+        EmailAddress,
+        Photo,
+        CustomFields,
+        OtherLanguages,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        PersonID,
+        FullName,
+        PreferredName,
+        SearchName,
+        IsPermittedToLogon,
+        LogonName,
+        IsExternalLogonProvider,
+        HashedPassword,
+        IsSystemUser,
+        IsEmployee,
+        IsSalesperson,
+        UserPreferences,
+        PhoneNumber,
+        FaxNumber,
+        EmailAddress,
+        Photo,
+        CustomFields,
+        OtherLanguages,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.People_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StateProvinces
+)
+BEGIN
+    INSERT INTO bronze.StateProvinces (
+        StateProvinceID,
+        StateProvinceCode,
+        StateProvinceName,
+        CountryID,
+        SalesTerritory,
+        Border,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        StateProvinceID,
+        StateProvinceCode,
+        StateProvinceName,
+        CountryID,
+        SalesTerritory,
+        Border,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.StateProvinces;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StateProvinces_Archive
+)
+BEGIN
+    INSERT INTO bronze.StateProvinces_Archive (
+        StateProvinceID,
+        StateProvinceCode,
+        StateProvinceName,
+        CountryID,
+        SalesTerritory,
+        Border,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        StateProvinceID,
+        StateProvinceCode,
+        StateProvinceName,
+        CountryID,
+        SalesTerritory,
+        Border,
+        LatestRecordedPopulation,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.StateProvinces_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.SystemParameters
+)
+BEGIN
+    INSERT INTO bronze.SystemParameters (
+        SystemParameterID,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryCityID,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalCityID,
+        PostalPostalCode,
+        ApplicationSettings,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        SystemParameterID,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryCityID,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalCityID,
+        PostalPostalCode,
+        ApplicationSettings,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Application.SystemParameters;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.TransactionTypes
+)
+BEGIN
+    INSERT INTO bronze.TransactionTypes (
+        TransactionTypeID,
+        TransactionTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        TransactionTypeID,
+        TransactionTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.TransactionTypes;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.TransactionTypes_Archive
+)
+BEGIN
+    INSERT INTO bronze.TransactionTypes_Archive (
+        TransactionTypeID,
+        TransactionTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        TransactionTypeID,
+        TransactionTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Application.TransactionTypes_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.PurchaseOrderLines
+)
+BEGIN
+    INSERT INTO bronze.PurchaseOrderLines (
+        PurchaseOrderLineID,
+        PurchaseOrderID,
+        StockItemID,
+        OrderedOuters,
+        Description,
+        ReceivedOuters,
+        PackageTypeID,
+        ExpectedUnitPricePerOuter,
+        LastReceiptDate,
+        IsOrderLineFinalized,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        PurchaseOrderLineID,
+        PurchaseOrderID,
+        StockItemID,
+        OrderedOuters,
+        Description,
+        ReceivedOuters,
+        PackageTypeID,
+        ExpectedUnitPricePerOuter,
+        LastReceiptDate,
+        IsOrderLineFinalized,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Purchasing.PurchaseOrderLines;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.PurchaseOrders
+)
+BEGIN
+    INSERT INTO bronze.PurchaseOrders (
+        PurchaseOrderID,
+        SupplierID,
+        OrderDate,
+        DeliveryMethodID,
+        ContactPersonID,
+        ExpectedDeliveryDate,
+        SupplierReference,
+        IsOrderFinalized,
+        Comments,
+        InternalComments,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        PurchaseOrderID,
+        SupplierID,
+        OrderDate,
+        DeliveryMethodID,
+        ContactPersonID,
+        ExpectedDeliveryDate,
+        SupplierReference,
+        IsOrderFinalized,
+        Comments,
+        InternalComments,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Purchasing.PurchaseOrders;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.SupplierCategories
+)
+BEGIN
+    INSERT INTO bronze.SupplierCategories (
+        SupplierCategoryID,
+        SupplierCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        SupplierCategoryID,
+        SupplierCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Purchasing.SupplierCategories;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.SupplierCategories_Archive
+)
+BEGIN
+    INSERT INTO bronze.SupplierCategories_Archive (
+        SupplierCategoryID,
+        SupplierCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        SupplierCategoryID,
+        SupplierCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Purchasing.SupplierCategories_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Suppliers
+)
+BEGIN
+    INSERT INTO bronze.Suppliers (
+        SupplierID,
+        SupplierName,
+        SupplierCategoryID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        SupplierReference,
+        BankAccountName,
+        BankAccountBranch,
+        BankAccountCode,
+        BankAccountNumber,
+        BankInternationalCode,
+        PaymentDays,
+        InternalComments,
+        PhoneNumber,
+        FaxNumber,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        SupplierID,
+        SupplierName,
+        SupplierCategoryID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        SupplierReference,
+        BankAccountName,
+        BankAccountBranch,
+        BankAccountCode,
+        BankAccountNumber,
+        BankInternationalCode,
+        PaymentDays,
+        InternalComments,
+        PhoneNumber,
+        FaxNumber,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Purchasing.Suppliers;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Suppliers_Archive
+)
+BEGIN
+    INSERT INTO bronze.Suppliers_Archive (
+        SupplierID,
+        SupplierName,
+        SupplierCategoryID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        SupplierReference,
+        BankAccountName,
+        BankAccountBranch,
+        BankAccountCode,
+        BankAccountNumber,
+        BankInternationalCode,
+        PaymentDays,
+        InternalComments,
+        PhoneNumber,
+        FaxNumber,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        SupplierID,
+        SupplierName,
+        SupplierCategoryID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        SupplierReference,
+        BankAccountName,
+        BankAccountBranch,
+        BankAccountCode,
+        BankAccountNumber,
+        BankInternationalCode,
+        PaymentDays,
+        InternalComments,
+        PhoneNumber,
+        FaxNumber,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Purchasing.Suppliers_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.SupplierTransactions
+)
+BEGIN
+    INSERT INTO bronze.SupplierTransactions (
+        SupplierTransactionID,
+        SupplierID,
+        TransactionTypeID,
+        PurchaseOrderID,
+        PaymentMethodID,
+        SupplierInvoiceNumber,
+        TransactionDate,
+        AmountExcludingTax,
+        TaxAmount,
+        TransactionAmount,
+        OutstandingBalance,
+        FinalizationDate,
+        IsFinalized,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        SupplierTransactionID,
+        SupplierID,
+        TransactionTypeID,
+        PurchaseOrderID,
+        PaymentMethodID,
+        SupplierInvoiceNumber,
+        TransactionDate,
+        AmountExcludingTax,
+        TaxAmount,
+        TransactionAmount,
+        OutstandingBalance,
+        FinalizationDate,
+        IsFinalized,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Purchasing.SupplierTransactions;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.BuyingGroups
+)
+BEGIN
+    INSERT INTO bronze.BuyingGroups (
+        BuyingGroupID,
+        BuyingGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        BuyingGroupID,
+        BuyingGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Sales.BuyingGroups;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.BuyingGroups_Archive
+)
+BEGIN
+    INSERT INTO bronze.BuyingGroups_Archive (
+        BuyingGroupID,
+        BuyingGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        BuyingGroupID,
+        BuyingGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Sales.BuyingGroups_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.CustomerCategories
+)
+BEGIN
+    INSERT INTO bronze.CustomerCategories (
+        CustomerCategoryID,
+        CustomerCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CustomerCategoryID,
+        CustomerCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Sales.CustomerCategories;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.CustomerCategories_Archive
+)
+BEGIN
+    INSERT INTO bronze.CustomerCategories_Archive (
+        CustomerCategoryID,
+        CustomerCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CustomerCategoryID,
+        CustomerCategoryName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Sales.CustomerCategories_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Customers
+)
+BEGIN
+    INSERT INTO bronze.Customers (
+        CustomerID,
+        CustomerName,
+        BillToCustomerID,
+        CustomerCategoryID,
+        BuyingGroupID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        CreditLimit,
+        AccountOpenedDate,
+        StandardDiscountPercentage,
+        IsStatementSent,
+        IsOnCreditHold,
+        PaymentDays,
+        PhoneNumber,
+        FaxNumber,
+        DeliveryRun,
+        RunPosition,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CustomerID,
+        CustomerName,
+        BillToCustomerID,
+        CustomerCategoryID,
+        BuyingGroupID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        CreditLimit,
+        AccountOpenedDate,
+        StandardDiscountPercentage,
+        IsStatementSent,
+        IsOnCreditHold,
+        PaymentDays,
+        PhoneNumber,
+        FaxNumber,
+        DeliveryRun,
+        RunPosition,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Sales.Customers;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Customers_Archive
+)
+BEGIN
+    INSERT INTO bronze.Customers_Archive (
+        CustomerID,
+        CustomerName,
+        BillToCustomerID,
+        CustomerCategoryID,
+        BuyingGroupID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        CreditLimit,
+        AccountOpenedDate,
+        StandardDiscountPercentage,
+        IsStatementSent,
+        IsOnCreditHold,
+        PaymentDays,
+        PhoneNumber,
+        FaxNumber,
+        DeliveryRun,
+        RunPosition,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        CustomerID,
+        CustomerName,
+        BillToCustomerID,
+        CustomerCategoryID,
+        BuyingGroupID,
+        PrimaryContactPersonID,
+        AlternateContactPersonID,
+        DeliveryMethodID,
+        DeliveryCityID,
+        PostalCityID,
+        CreditLimit,
+        AccountOpenedDate,
+        StandardDiscountPercentage,
+        IsStatementSent,
+        IsOnCreditHold,
+        PaymentDays,
+        PhoneNumber,
+        FaxNumber,
+        DeliveryRun,
+        RunPosition,
+        WebsiteURL,
+        DeliveryAddressLine1,
+        DeliveryAddressLine2,
+        DeliveryPostalCode,
+        DeliveryLocation,
+        PostalAddressLine1,
+        PostalAddressLine2,
+        PostalPostalCode,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Sales.Customers_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.CustomerTransactions
+)
+BEGIN
+    INSERT INTO bronze.CustomerTransactions (
+        CustomerTransactionID,
+        CustomerID,
+        TransactionTypeID,
+        InvoiceID,
+        PaymentMethodID,
+        TransactionDate,
+        AmountExcludingTax,
+        TaxAmount,
+        TransactionAmount,
+        OutstandingBalance,
+        FinalizationDate,
+        IsFinalized,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        CustomerTransactionID,
+        CustomerID,
+        TransactionTypeID,
+        InvoiceID,
+        PaymentMethodID,
+        TransactionDate,
+        AmountExcludingTax,
+        TaxAmount,
+        TransactionAmount,
+        OutstandingBalance,
+        FinalizationDate,
+        IsFinalized,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Sales.CustomerTransactions;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.InvoiceLines
+)
+BEGIN
+    INSERT INTO bronze.InvoiceLines (
+        InvoiceLineID,
+        InvoiceID,
+        StockItemID,
+        Description,
+        PackageTypeID,
+        Quantity,
+        UnitPrice,
+        TaxRate,
+        TaxAmount,
+        LineProfit,
+        ExtendedPrice,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        InvoiceLineID,
+        InvoiceID,
+        StockItemID,
+        Description,
+        PackageTypeID,
+        Quantity,
+        UnitPrice,
+        TaxRate,
+        TaxAmount,
+        LineProfit,
+        ExtendedPrice,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Sales.InvoiceLines;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Invoices
+)
+BEGIN
+    INSERT INTO bronze.Invoices (
+        InvoiceID,
+        CustomerID,
+        BillToCustomerID,
+        OrderID,
+        DeliveryMethodID,
+        ContactPersonID,
+        AccountsPersonID,
+        SalespersonPersonID,
+        PackedByPersonID,
+        InvoiceDate,
+        CustomerPurchaseOrderNumber,
+        IsCreditNote,
+        CreditNoteReason,
+        Comments,
+        DeliveryInstructions,
+        InternalComments,
+        TotalDryItems,
+        TotalChillerItems,
+        DeliveryRun,
+        RunPosition,
+        ReturnedDeliveryData,
+        ConfirmedDeliveryTime,
+        ConfirmedReceivedBy,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        InvoiceID,
+        CustomerID,
+        BillToCustomerID,
+        OrderID,
+        DeliveryMethodID,
+        ContactPersonID,
+        AccountsPersonID,
+        SalespersonPersonID,
+        PackedByPersonID,
+        InvoiceDate,
+        CustomerPurchaseOrderNumber,
+        IsCreditNote,
+        CreditNoteReason,
+        Comments,
+        DeliveryInstructions,
+        InternalComments,
+        TotalDryItems,
+        TotalChillerItems,
+        DeliveryRun,
+        RunPosition,
+        ReturnedDeliveryData,
+        ConfirmedDeliveryTime,
+        ConfirmedReceivedBy,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Sales.Invoices;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.OrderLines
+)
+BEGIN
+    INSERT INTO bronze.OrderLines (
+        OrderLineID,
+        OrderID,
+        StockItemID,
+        Description,
+        PackageTypeID,
+        Quantity,
+        UnitPrice,
+        TaxRate,
+        PickedQuantity,
+        PickingCompletedWhen,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        OrderLineID,
+        OrderID,
+        StockItemID,
+        Description,
+        PackageTypeID,
+        Quantity,
+        UnitPrice,
+        TaxRate,
+        PickedQuantity,
+        PickingCompletedWhen,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Sales.OrderLines;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Orders
+)
+BEGIN
+    INSERT INTO bronze.Orders (
+        OrderID,
+        CustomerID,
+        SalespersonPersonID,
+        PickedByPersonID,
+        ContactPersonID,
+        BackorderOrderID,
+        OrderDate,
+        ExpectedDeliveryDate,
+        CustomerPurchaseOrderNumber,
+        IsUndersupplyBackordered,
+        Comments,
+        DeliveryInstructions,
+        InternalComments,
+        PickingCompletedWhen,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        OrderID,
+        CustomerID,
+        SalespersonPersonID,
+        PickedByPersonID,
+        ContactPersonID,
+        BackorderOrderID,
+        OrderDate,
+        ExpectedDeliveryDate,
+        CustomerPurchaseOrderNumber,
+        IsUndersupplyBackordered,
+        Comments,
+        DeliveryInstructions,
+        InternalComments,
+        PickingCompletedWhen,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Sales.Orders;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.SpecialDeals
+)
+BEGIN
+    INSERT INTO bronze.SpecialDeals (
+        SpecialDealID,
+        StockItemID,
+        CustomerID,
+        BuyingGroupID,
+        CustomerCategoryID,
+        StockGroupID,
+        DealDescription,
+        StartDate,
+        EndDate,
+        DiscountAmount,
+        DiscountPercentage,
+        UnitPrice,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        SpecialDealID,
+        StockItemID,
+        CustomerID,
+        BuyingGroupID,
+        CustomerCategoryID,
+        StockGroupID,
+        DealDescription,
+        StartDate,
+        EndDate,
+        DiscountAmount,
+        DiscountPercentage,
+        UnitPrice,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Sales.SpecialDeals;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.ColdRoomTemperatures
+)
+BEGIN
+    INSERT INTO bronze.ColdRoomTemperatures (
+        ColdRoomTemperatureID,
+        ColdRoomSensorNumber,
+        RecordedWhen,
+        Temperature,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        ColdRoomTemperatureID,
+        ColdRoomSensorNumber,
+        RecordedWhen,
+        Temperature,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.ColdRoomTemperatures;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.ColdRoomTemperatures_Archive
+)
+BEGIN
+    INSERT INTO bronze.ColdRoomTemperatures_Archive (
+        ColdRoomTemperatureID,
+        ColdRoomSensorNumber,
+        RecordedWhen,
+        Temperature,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        ColdRoomTemperatureID,
+        ColdRoomSensorNumber,
+        RecordedWhen,
+        Temperature,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.ColdRoomTemperatures_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Colors
+)
+BEGIN
+    INSERT INTO bronze.Colors (
+        ColorID,
+        ColorName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        ColorID,
+        ColorName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.Colors;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.Colors_Archive
+)
+BEGIN
+    INSERT INTO bronze.Colors_Archive (
+        ColorID,
+        ColorName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        ColorID,
+        ColorName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.Colors_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.PackageTypes
+)
+BEGIN
+    INSERT INTO bronze.PackageTypes (
+        PackageTypeID,
+        PackageTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        PackageTypeID,
+        PackageTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.PackageTypes;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.PackageTypes_Archive
+)
+BEGIN
+    INSERT INTO bronze.PackageTypes_Archive (
+        PackageTypeID,
+        PackageTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        PackageTypeID,
+        PackageTypeName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.PackageTypes_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockGroups
+)
+BEGIN
+    INSERT INTO bronze.StockGroups (
+        StockGroupID,
+        StockGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        StockGroupID,
+        StockGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.StockGroups;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockGroups_Archive
+)
+BEGIN
+    INSERT INTO bronze.StockGroups_Archive (
+        StockGroupID,
+        StockGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        StockGroupID,
+        StockGroupName,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.StockGroups_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockItemHoldings
+)
+BEGIN
+    INSERT INTO bronze.StockItemHoldings (
+        StockItemID,
+        QuantityOnHand,
+        BinLocation,
+        LastStocktakeQuantity,
+        LastCostPrice,
+        ReorderLevel,
+        TargetStockLevel,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        StockItemID,
+        QuantityOnHand,
+        BinLocation,
+        LastStocktakeQuantity,
+        LastCostPrice,
+        ReorderLevel,
+        TargetStockLevel,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Warehouse.StockItemHoldings;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockItems
+)
+BEGIN
+    INSERT INTO bronze.StockItems (
+        StockItemID,
+        StockItemName,
+        SupplierID,
+        ColorID,
+        UnitPackageID,
+        OuterPackageID,
+        Brand,
+        Size,
+        LeadTimeDays,
+        QuantityPerOuter,
+        IsChillerStock,
+        Barcode,
+        TaxRate,
+        UnitPrice,
+        RecommendedRetailPrice,
+        TypicalWeightPerUnit,
+        MarketingComments,
+        InternalComments,
+        Photo,
+        CustomFields,
+        Tags,
+        SearchDetails,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        StockItemID,
+        StockItemName,
+        SupplierID,
+        ColorID,
+        UnitPackageID,
+        OuterPackageID,
+        Brand,
+        Size,
+        LeadTimeDays,
+        QuantityPerOuter,
+        IsChillerStock,
+        Barcode,
+        TaxRate,
+        UnitPrice,
+        RecommendedRetailPrice,
+        TypicalWeightPerUnit,
+        MarketingComments,
+        InternalComments,
+        Photo,
+        CustomFields,
+        Tags,
+        SearchDetails,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.StockItems;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockItems_Archive
+)
+BEGIN
+    INSERT INTO bronze.StockItems_Archive (
+        StockItemID,
+        StockItemName,
+        SupplierID,
+        ColorID,
+        UnitPackageID,
+        OuterPackageID,
+        Brand,
+        Size,
+        LeadTimeDays,
+        QuantityPerOuter,
+        IsChillerStock,
+        Barcode,
+        TaxRate,
+        UnitPrice,
+        RecommendedRetailPrice,
+        TypicalWeightPerUnit,
+        MarketingComments,
+        InternalComments,
+        Photo,
+        CustomFields,
+        Tags,
+        SearchDetails,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    )
+    SELECT
+        StockItemID,
+        StockItemName,
+        SupplierID,
+        ColorID,
+        UnitPackageID,
+        OuterPackageID,
+        Brand,
+        Size,
+        LeadTimeDays,
+        QuantityPerOuter,
+        IsChillerStock,
+        Barcode,
+        TaxRate,
+        UnitPrice,
+        RecommendedRetailPrice,
+        TypicalWeightPerUnit,
+        MarketingComments,
+        InternalComments,
+        Photo,
+        CustomFields,
+        Tags,
+        SearchDetails,
+        LastEditedBy,
+        ValidFrom,
+        ValidTo
+    FROM WideWorldImporters.Warehouse.StockItems_Archive;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockItemStockGroups
+)
+BEGIN
+    INSERT INTO bronze.StockItemStockGroups (
+        StockItemStockGroupID,
+        StockItemID,
+        StockGroupID,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        StockItemStockGroupID,
+        StockItemID,
+        StockGroupID,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Warehouse.StockItemStockGroups;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.StockItemTransactions
+)
+BEGIN
+    INSERT INTO bronze.StockItemTransactions (
+        StockItemTransactionID,
+        StockItemID,
+        TransactionTypeID,
+        CustomerID,
+        InvoiceID,
+        SupplierID,
+        PurchaseOrderID,
+        TransactionOccurredWhen,
+        Quantity,
+        LastEditedBy,
+        LastEditedWhen
+    )
+    SELECT
+        StockItemTransactionID,
+        StockItemID,
+        TransactionTypeID,
+        CustomerID,
+        InvoiceID,
+        SupplierID,
+        PurchaseOrderID,
+        TransactionOccurredWhen,
+        Quantity,
+        LastEditedBy,
+        LastEditedWhen
+    FROM WideWorldImporters.Warehouse.StockItemTransactions;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM bronze.VehicleTemperatures
+)
+BEGIN
+    INSERT INTO bronze.VehicleTemperatures (
+        VehicleTemperatureID,
+        VehicleRegistration,
+        ChillerSensorNumber,
+        RecordedWhen,
+        Temperature,
+        FullSensorData,
+        IsCompressed,
+        CompressedSensorData
+    )
+    SELECT
+        VehicleTemperatureID,
+        VehicleRegistration,
+        ChillerSensorNumber,
+        RecordedWhen,
+        Temperature,
+        FullSensorData,
+        IsCompressed,
+        CompressedSensorData
+    FROM WideWorldImporters.Warehouse.VehicleTemperatures;
+END;
+GO
+

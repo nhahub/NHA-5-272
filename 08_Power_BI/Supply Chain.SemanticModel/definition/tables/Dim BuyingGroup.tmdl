@@ -1,0 +1,74 @@
+table 'Dim BuyingGroup'
+	lineageTag: b56bd0ed-38c7-46b7-a25d-7407ac9be346
+
+	column BuyingGroupID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b8ffc46-92cf-4194-89db-be3abbbf749d
+		summarizeBy: none
+		sourceColumn: BuyingGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuyingGroupName
+		dataType: string
+		lineageTag: 13485ae8-0d68-4db8-819e-c01c88846759
+		summarizeBy: none
+		sourceColumn: BuyingGroupName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastEditedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e0cfde8-e25e-48ae-b78b-d01f01a2d8d4
+		summarizeBy: sum
+		sourceColumn: LastEditedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 560b7b7f-c5b7-4567-ad62-0390dfc412f9
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		variation Variation
+			isDefault
+			relationship: cebf97b0-674f-4f22-af10-ce2f594a0096
+			defaultHierarchy: LocalDateTable_985ee495-1fd8-4054-8498-ab5f6262780f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ValidTo
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e012570b-59e7-4b43-839c-6100be61caf1
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		variation Variation
+			isDefault
+			relationship: 8fd3d21d-8816-4c30-8cd0-dca2fcb7b53c
+			defaultHierarchy: LocalDateTable_196c8fec-3edb-401b-bc5d-dfcfec11726c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Dim BuyingGroup' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_BuyingGroups"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidFrom", type date}, {"ValidTo", type date}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

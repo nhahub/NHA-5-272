@@ -1,0 +1,78 @@
+table 'Bridge ItemStockGroup'
+	lineageTag: 6be32d3e-c386-48cf-95fa-111fc0823884
+
+	column StockItemStockGroupID
+		dataType: int64
+		formatString: 0
+		lineageTag: fef85668-96b0-4317-b5b3-1a0729cdeed2
+		summarizeBy: count
+		sourceColumn: StockItemStockGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7407ea10-9f58-4112-9dd4-844af054f87b
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockGroupID
+		dataType: int64
+		formatString: 0
+		lineageTag: e722fdd5-fccb-4dcd-865f-737d1b99c32e
+		summarizeBy: none
+		sourceColumn: StockGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupsPerItem
+		dataType: int64
+		formatString: 0
+		lineageTag: a26e8f5e-31a6-4add-a171-dc0d57092a2a
+		summarizeBy: sum
+		sourceColumn: GroupsPerItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMultiGroupItem
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fb64fe04-b89a-4248-8231-f7444da0c184
+		summarizeBy: none
+		sourceColumn: IsMultiGroupItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupShare
+		dataType: double
+		lineageTag: 5f6efb94-d832-4f0b-891c-99d327fbb43c
+		summarizeBy: sum
+		sourceColumn: GroupShare
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockGroupName
+		dataType: string
+		lineageTag: 65617c9f-a3d4-489e-8b0e-f1933e1ff6d5
+		summarizeBy: none
+		sourceColumn: StockGroupName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bridge ItemStockGroup' = m
+		mode: import
+		queryGroup: silver
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "silver", Item = "StockItemStockGroups"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

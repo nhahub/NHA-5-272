@@ -1,0 +1,264 @@
+table 'Fact OrderLine'
+	lineageTag: dc76dee7-c8fa-41d8-98f3-73ed024bb173
+
+	column OrderLineID
+		dataType: int64
+		formatString: 0
+		lineageTag: b176077f-d976-43d5-8d3c-f9e72cbcfd00
+		summarizeBy: count
+		sourceColumn: OrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: f2327799-d904-49e2-af3b-13ce6d57171e
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9859b420-ff05-445e-8885-0b56dc099f54
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ExpectedDeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bb0934f5-ffc7-49d8-9f34-d6cbd89d2b8d
+		summarizeBy: none
+		sourceColumn: ExpectedDeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a1c5af4-1906-4062-8080-16d3eae02f60
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: b5c53963-a956-4235-96c9-d93c21973c45
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: d200dae1-2f2c-4218-973d-be943f296a31
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 9878b8a6-5e60-4bbb-a9d0-601da25256a9
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PackageTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1410566d-694c-4b01-a738-845ed736faca
+		summarizeBy: count
+		sourceColumn: PackageTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: fd6f7464-a7a8-46d1-8702-051f6c25703b
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickedQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 129495a8-30ff-4b83-a31f-eea4bb70a433
+		summarizeBy: sum
+		sourceColumn: PickedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnmetUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: a9df43ca-a48d-461e-9936-b4cfdad93202
+		summarizeBy: sum
+		sourceColumn: UnmetUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column FillRate
+		dataType: double
+		lineageTag: da25a3b2-c226-4480-b27d-deea024a037d
+		summarizeBy: sum
+		sourceColumn: FillRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: dc6a78e1-7888-4430-96ec-b4779181a062
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineValueNet
+		dataType: double
+		lineageTag: 441ee207-caa3-4088-bad6-81bc4d749b37
+		summarizeBy: sum
+		sourceColumn: LineValueNet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnmetRevenueNet
+		dataType: double
+		lineageTag: dd6a39af-63e0-4df0-9530-b850ccacd79b
+		summarizeBy: sum
+		sourceColumn: UnmetRevenueNet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnmetMarginEstimate
+		dataType: double
+		lineageTag: fec35865-6148-40a2-96e9-b0fa8a476a26
+		summarizeBy: sum
+		sourceColumn: UnmetMarginEstimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceCount
+		dataType: int64
+		formatString: 0
+		lineageTag: c0f3fbe5-c9c6-4c1a-9cd6-4e0a41aee536
+		summarizeBy: sum
+		sourceColumn: InvoiceCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInvoiced
+		dataType: double
+		lineageTag: 769d8510-82bc-4da8-840c-9195f74f78c9
+		summarizeBy: sum
+		sourceColumn: IsInvoiced
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsUnmet
+		dataType: double
+		lineageTag: 731aeb96-900d-4bc1-b8f8-60fb676e9436
+		summarizeBy: sum
+		sourceColumn: IsUnmet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsFullPick
+		dataType: double
+		lineageTag: 76a6e6df-cbea-4a68-925b-ee3a9e77c947
+		summarizeBy: sum
+		sourceColumn: IsFullPick
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsOpenDemand
+		dataType: double
+		lineageTag: 3ac0527f-4ed2-4966-a66d-5e5135811055
+		summarizeBy: sum
+		sourceColumn: IsOpenDemand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PickerMissing
+		dataType: double
+		lineageTag: fa7ae47c-418a-407c-87ec-19c77aaa2416
+		summarizeBy: sum
+		sourceColumn: PickerMissing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BackorderOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 028458f5-dfc8-4280-a0e4-9f95a4210edc
+		summarizeBy: count
+		sourceColumn: BackorderOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 33637a4a-42df-4029-ad00-c81dfd3e8a06
+		summarizeBy: count
+		sourceColumn: SalespersonPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickedByPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a26c6f6-eb10-4cbf-a0b7-5cdf41daaf5a
+		summarizeBy: count
+		sourceColumn: PickedByPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact OrderLine' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_OrderLine"]}[Data],
+				  #"Merged queries" = Table.NestedJoin(#"Navigation 1", {"OrderID"}, #"silver Orders", {"OrderID"}, "silver Orders", JoinKind.LeftOuter),
+				  #"Expanded silver Orders" = Table.ExpandTableColumn(#"Merged queries", "silver Orders", {"SalespersonPersonID", "PickedByPersonID"}, {"SalespersonPersonID", "PickedByPersonID"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded silver Orders", {{"IsInvoiced", type number}, {"IsUnmet", type number}, {"IsFullPick", type number}, {"IsOpenDemand", type number}, {"PickerMissing", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

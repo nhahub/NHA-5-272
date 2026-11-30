@@ -1,0 +1,122 @@
+expression 'silver Invoices' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "silver", Item = "Invoices"]}[Data],
+		  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"RunPosition", "DeliveryRun", "TotalChillerItems"}),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Removed columns", {{"ConfirmedDeliveryTime", type date}, {"IsPartialMonth", type number}, {"DeliveryNotObservable", type number}, {"IsOnTime", type number}, {"IsLate", type number}, {"IsBilledToGroupHead", type number}})
+		in
+		  #"Changed column type"
+	lineageTag: 70654163-48dd-4e55-95bc-177c4a47a513
+	queryGroup: silver
+
+	annotation PBI_ResultType = Table
+
+expression 'silver Orders' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "silver", Item = "Orders"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"PickingCompletedWhen", type date}, {"IsOpenDemand", type number}, {"RaisedBackorder", type number}, {"PickerMissing", type number}, {"IsPartialMonth", type number}, {"PromiseBeyondWindow", type number}})
+		in
+		  #"Changed column type"
+	lineageTag: 032498c4-cf70-42a6-b9a7-fd79fdab24fa
+	queryGroup: silver
+
+	annotation PBI_ResultType = Table
+
+expression employees =
+		let
+		  Source = #"Dim Person",
+		  #"Filtered rows" = Table.SelectRows(Source, each ([IsEmployee] = true)),
+		  #"Reordered columns" = Table.ReorderColumns(#"Filtered rows", {"PersonID", "FullName", "PreferredName", "PersonRole", "IsSalesperson", "IsSystemUser", "IsEmployee", "PhoneNumber", "FaxNumber", "EmailAddress", "ReferencedInFacts", "IsOperationalStaff"}),
+		  #"Choose columns" = Table.SelectColumns(#"Reordered columns", {"PersonID", "FullName", "PreferredName", "PersonRole", "IsSalesperson"})
+		in
+		  #"Choose columns"
+	lineageTag: a33fc7db-38f8-4d8c-8a10-fbfa7f942b3c
+	queryGroup: 'extracted tables'
+
+	annotation PBI_ResultType = Table
+
+expression 'gold vw_ColdRoomTemperatures' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_ColdRoomTemperatures"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidTo", type date}, {"ValidFrom", type date}, {"RecordedWhen", type date}})
+		in
+		  #"Changed column type"
+	lineageTag: 0fdceb36-ce67-409c-821a-a5b1e3564156
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+
+expression 'gold vw_DeliveryMethods' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_DeliveryMethods"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"UsedByCustomers", type number}})
+		in
+		  #"Changed column type"
+	lineageTag: 4a0294ba-5fbf-4bd1-9327-37bb95ba3a10
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+
+expression 'gold vw_SpecialDeals' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SpecialDeals"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"LastEditedWhen", type date}})
+		in
+		  #"Changed column type"
+	lineageTag: 61a75a1a-3a8c-462d-bd4e-472c88d3eaae
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+
+expression 'gold vw_SystemParameters' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SystemParameters"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"LastEditedWhen", type date}})
+		in
+		  #"Changed column type"
+	lineageTag: f89aab10-09e5-49da-8c33-0607c8d64188
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+
+expression 'gold vw_VehicleTemperatures' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_VehicleTemperatures"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"RecordedWhen", type date}, {"IsCompressed", type number}})
+		in
+		  #"Changed column type"
+	lineageTag: 210cf20d-ee47-47f6-8124-ca27c6819738
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+
+expression 'gold vw_SupplierCategories' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SupplierCategories"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ValidFrom", type date}, {"ValidTo", type date}})
+		in
+		  #"Changed column type"
+	lineageTag: 439eb04c-b305-47c5-80b9-888a1542d601
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Person' =
+		let
+		  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+		  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_People"]}[Data],
+		  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsSystemUser", type number}, {"IsEmployee", type number}, {"IsSalesperson", type number}, {"ReferencedInFacts", type number}, {"IsOperationalStaff", type number}})
+		in
+		  #"Changed column type"
+	lineageTag: 3908ebde-f073-49ef-92d4-379cc6f8265f
+	queryGroup: gold
+
+	annotation PBI_ResultType = Table
+

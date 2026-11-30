@@ -1,0 +1,126 @@
+table 'Fact SupplierLedger'
+	lineageTag: 942ccecc-cf10-48b8-80ac-aa80db331fc1
+
+	column SupplierTransactionID
+		dataType: int64
+		formatString: 0
+		lineageTag: ffc450ea-08fe-429e-97e7-ea931bc818d8
+		summarizeBy: count
+		sourceColumn: SupplierTransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: d56a757b-7c2f-4f17-b7c8-c9a75b59bb1e
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: ae2cc381-dff4-40a8-9d79-3afd5a0f7ad5
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e3dad6f0-b8b3-4ec7-b641-599ec06a6d8c
+		summarizeBy: none
+		sourceColumn: TransactionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransactionTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1acdf6c1-e76e-4a79-b59b-d84c061606a9
+		summarizeBy: count
+		sourceColumn: TransactionTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionTypeName
+		dataType: string
+		lineageTag: be2f8b4e-4371-4e1e-8da3-ffba67ba9c7d
+		summarizeBy: none
+		sourceColumn: TransactionTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: d24d0cc1-6107-4ca1-976d-8cb6d163ed4c
+		summarizeBy: count
+		sourceColumn: PurchaseOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodID
+		dataType: int64
+		formatString: 0
+		lineageTag: 313642ea-7dc7-4033-b5bf-1c69b5ff5efd
+		summarizeBy: count
+		sourceColumn: PaymentMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodName
+		dataType: string
+		lineageTag: df723ae8-2067-40a7-ada1-f0513d7657cb
+		summarizeBy: none
+		sourceColumn: PaymentMethodName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionAmount
+		dataType: double
+		lineageTag: 03a2aceb-99ef-465a-b76f-4d505d0c54ba
+		summarizeBy: sum
+		sourceColumn: TransactionAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OutstandingBalance
+		dataType: double
+		lineageTag: bea30399-465d-425b-87a9-f3d6cf2dd0e9
+		summarizeBy: sum
+		sourceColumn: OutstandingBalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsFinalized
+		dataType: double
+		lineageTag: 834d23ef-8c43-4565-af74-a759ef5aaa19
+		summarizeBy: sum
+		sourceColumn: IsFinalized
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact SupplierLedger' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_SupplierLedger"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsFinalized", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

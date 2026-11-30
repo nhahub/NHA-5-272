@@ -1,0 +1,135 @@
+table 'Fact CustomerLedger'
+	lineageTag: 3cd9fa99-09ea-4a1b-8b8e-36cce630c524
+
+	column CustomerTransactionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ca7892-4bd4-439b-b83c-d1b1c642f858
+		summarizeBy: count
+		sourceColumn: CustomerTransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: f3d67ad2-c4e7-4574-8926-55797eee37a7
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: e0643a7e-6b58-40f1-96eb-065d221d3e92
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e0a1c103-2479-4c12-8366-d938d645b275
+		summarizeBy: none
+		sourceColumn: TransactionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransactionTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: f384833b-bb2b-4679-aba3-4f371480e8e2
+		summarizeBy: count
+		sourceColumn: TransactionTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionTypeName
+		dataType: string
+		lineageTag: 070fc698-6db2-4539-a942-f2901aaad880
+		summarizeBy: none
+		sourceColumn: TransactionTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceID
+		dataType: int64
+		formatString: 0
+		lineageTag: e2ee00b5-d98a-41ca-a3f8-89ab9f6ca3a5
+		summarizeBy: count
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e572712-6953-408e-bbec-ceb10ace4882
+		summarizeBy: count
+		sourceColumn: PaymentMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodName
+		dataType: string
+		lineageTag: c3c3637f-bd22-427b-9352-6082053f260d
+		summarizeBy: none
+		sourceColumn: PaymentMethodName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionAmount
+		dataType: double
+		lineageTag: 03494792-c688-4750-b7c5-d716d7ccce76
+		summarizeBy: sum
+		sourceColumn: TransactionAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OutstandingBalance
+		dataType: double
+		lineageTag: e7421469-b964-4990-b3e0-af008378fb2b
+		summarizeBy: sum
+		sourceColumn: OutstandingBalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsFinalized
+		dataType: double
+		lineageTag: 4102fdfc-7e2a-43bf-b7b7-c3677a75f247
+		summarizeBy: sum
+		sourceColumn: IsFinalized
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Age Bucket' =
+			VAR _asOf = CALCULATE ( MAX ( 'Fact CustomerLedger'[TransactionDate] ), ALL ( 'Fact CustomerLedger' ) )
+			VAR _days = DATEDIFF ( 'Fact CustomerLedger'[TransactionDate], _asOf, DAY )
+			RETURN SWITCH ( TRUE (), _days <= 30, "0-30", _days <= 60, "31-60", _days <= 90, "61-90", ">90" )
+		lineageTag: 92da2610-1d46-4869-a8ae-38c2d14d6ab2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact CustomerLedger' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_CustomerLedger"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsFinalized", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

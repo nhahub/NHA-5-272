@@ -1,0 +1,793 @@
+{
+  "database": "WWI_Cleaning_Test",
+  "started_utc": "2026-11-11T10:25:32.089656+00:00",
+  "status": "PASS",
+  "components": {
+    "orders_cleaning": {
+      "status": "PASS",
+      "outputs": [
+        "Orders"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "people": {
+      "status": "PASS",
+      "outputs": [
+        "People"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "suppliers": {
+      "status": "PASS",
+      "outputs": [
+        "Suppliers"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "stock_items": {
+      "status": "PASS",
+      "outputs": [
+        "StockItems"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "stock_item_holdings": {
+      "status": "PASS",
+      "outputs": [
+        "StockItemHoldings"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "stock_item_stock_groups": {
+      "status": "PASS",
+      "outputs": [
+        "StockItemStockGroups"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "stock_item_transactions": {
+      "status": "PASS",
+      "outputs": [
+        "StockItemTransactions"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "support_dimensions": {
+      "status": "PASS",
+      "outputs": [
+        "DeliveryMethods",
+        "PackageTypes",
+        "TransactionTypes",
+        "StockGroups"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "pass_through": {
+      "status": "PASS",
+      "outputs": [
+        "SupplierTransactions",
+        "CustomerTransactions",
+        "Colors",
+        "SupplierCategories",
+        "CustomerCategories",
+        "BuyingGroups",
+        "SpecialDeals",
+        "PaymentMethods",
+        "Cities",
+        "StateProvinces",
+        "Countries",
+        "SystemParameters",
+        "ColdRoomTemperatures",
+        "VehicleTemperatures"
+      ],
+      "cells": [
+        5
+      ]
+    },
+    "customers": {
+      "status": "PASS",
+      "outputs": [
+        "Customers"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "purchase_orders": {
+      "status": "PASS",
+      "outputs": [
+        "PurchaseOrders"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "purchase_orderlines": {
+      "status": "PASS",
+      "outputs": [
+        "PurchaseOrderLines"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "invoices_cleaning": {
+      "status": "PASS",
+      "outputs": [
+        "Invoices",
+        "InvoiceLines"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "orderlines_cleaning": {
+      "status": "PASS",
+      "outputs": [
+        "OrderLines"
+      ],
+      "cells": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "silver": {
+    "Orders": {
+      "status": "PASS",
+      "rows": 73595,
+      "sha256": "1cc5cfa20e0b352dc916d94a3c2016fe1cfd3509dae88bdb333b211374a0c3c2",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "OrderID"
+      ]
+    },
+    "People": {
+      "status": "PASS",
+      "rows": 1111,
+      "sha256": "e95a9a297ddc6e9f3221e4c8656c2971408c983bb3888080f83258a82674a58a",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "PersonID"
+      ]
+    },
+    "Suppliers": {
+      "status": "PASS",
+      "rows": 13,
+      "sha256": "299c7133e9af0a6a2a4bd4653d3dc1585fce6f33b9428f415d86096bb2788042",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "SupplierID"
+      ]
+    },
+    "StockItems": {
+      "status": "PASS",
+      "rows": 227,
+      "sha256": "699b53f3c33d0219b7aa3d804a7365b7972fa1c4eaf4cf680d70fd8ccffb39e9",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "StockItemID"
+      ]
+    },
+    "StockItemHoldings": {
+      "status": "PASS",
+      "rows": 227,
+      "sha256": "6ec4cdff53601d76256a9013d3d2d55ddb54dcf17f28b7e77bdebe73b3d97c7f",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "StockItemID"
+      ]
+    },
+    "StockItemStockGroups": {
+      "status": "PASS",
+      "rows": 442,
+      "sha256": "0fb6fe9030bc69c2f8bdd3f8eedf016f8fff6da5427c36f8b7146b559dad9061",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "StockItemID",
+        "StockGroupID"
+      ]
+    },
+    "StockItemTransactions": {
+      "status": "PASS",
+      "rows": 236667,
+      "sha256": "1e711107d82e310af5605ee07b7fb72a74b49bd21e15bc025d03ff1c175738e3",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "StockItemTransactionID"
+      ]
+    },
+    "DeliveryMethods": {
+      "status": "PASS",
+      "rows": 10,
+      "sha256": "10335dd2fc9f5156035cb98c1e5f7d1199aedb5300ccfa996c5ea0f2de739518",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "DeliveryMethodID"
+      ]
+    },
+    "PackageTypes": {
+      "status": "PASS",
+      "rows": 14,
+      "sha256": "9a93e7036689647be298da40f1812825e060f4734f0f54772a92c568abf30de5",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "PackageTypeID"
+      ]
+    },
+    "TransactionTypes": {
+      "status": "PASS",
+      "rows": 13,
+      "sha256": "d161579e9d7cc9859023938cb55643311990548f2ec85c617bf7388630fcd517",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "TransactionTypeID"
+      ]
+    },
+    "StockGroups": {
+      "status": "PASS",
+      "rows": 10,
+      "sha256": "f94a3361c29f9f49e5d15934f7823ce04596a60b0f898b75b642c925135c2873",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "StockGroupID"
+      ]
+    },
+    "SupplierTransactions": {
+      "status": "PASS",
+      "rows": 2438,
+      "sha256": "9c1d1202fa915e200868d1e1f9d6ad2b660baf5019095580ecd32a12c391157c",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "SupplierTransactionID"
+      ]
+    },
+    "CustomerTransactions": {
+      "status": "PASS",
+      "rows": 97147,
+      "sha256": "43017a8f36c22f132e7a7c04cab9c33c2f864d0e533ee70cdb1c4872baf4ee7a",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "CustomerTransactionID"
+      ]
+    },
+    "Colors": {
+      "status": "PASS",
+      "rows": 36,
+      "sha256": "a3fd81ee563cbf6fef8b62542f1bc906ffc249cec63c12f3009bbf64275692e2",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "ColorID"
+      ]
+    },
+    "SupplierCategories": {
+      "status": "PASS",
+      "rows": 9,
+      "sha256": "6d1f04008a39b14cce156cdab29771befa764f2386bbb1e90eeaf026db418e74",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "SupplierCategoryID"
+      ]
+    },
+    "CustomerCategories": {
+      "status": "PASS",
+      "rows": 8,
+      "sha256": "6ce56fc0217e0e1134d2f2ee13fd5de6106ae640b81f58eccbade528b9840503",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "CustomerCategoryID"
+      ]
+    },
+    "BuyingGroups": {
+      "status": "PASS",
+      "rows": 2,
+      "sha256": "a0bfceae005547808350720defc878122dad1623ebc81ca62d16357a3a7e4cc0",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "BuyingGroupID"
+      ]
+    },
+    "SpecialDeals": {
+      "status": "PASS",
+      "rows": 2,
+      "sha256": "ebc203e2343f100770657d9b22880b12e2a754d2c2578ebe2dbc795b90a518bd",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "SpecialDealID"
+      ]
+    },
+    "PaymentMethods": {
+      "status": "PASS",
+      "rows": 4,
+      "sha256": "8e3d39c5ac312c4cfda8728cf67a17406b8c2de1360fdf0bbcf68c77c79b5c60",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "PaymentMethodID"
+      ]
+    },
+    "Cities": {
+      "status": "PASS",
+      "rows": 37940,
+      "sha256": "7eec4f9b951bef6aa1e4fd1c3c044e36fc514926f7eac9db1e6147e5408b93c8",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "CityID"
+      ]
+    },
+    "StateProvinces": {
+      "status": "PASS",
+      "rows": 53,
+      "sha256": "8a517ccee9c8f8bebe5782bf8ba56514c57fda0677075ebca632d4d9702d2837",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "StateProvinceID"
+      ]
+    },
+    "Countries": {
+      "status": "PASS",
+      "rows": 190,
+      "sha256": "af4dbdb7b1ffcd009e39e371f5cee191bcfb4f38d51ca75786d62337ef77b9a2",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "CountryID"
+      ]
+    },
+    "SystemParameters": {
+      "status": "PASS",
+      "rows": 1,
+      "sha256": "ec174cf0274c34baa7298e6ef26f268909959253df402b80473f829625efe808",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "SystemParameterID"
+      ]
+    },
+    "ColdRoomTemperatures": {
+      "status": "PASS",
+      "rows": 4,
+      "sha256": "e1f4f12045454c9e960750a94b18cdb9e5290794e3b0545f51c5e814451d4a15",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "ColdRoomTemperatureID"
+      ]
+    },
+    "VehicleTemperatures": {
+      "status": "PASS",
+      "rows": 65998,
+      "sha256": "7b5d6f9040470c5d688a6a06f230bd00f5b39487a2c84a568afc346329a18f16",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "VehicleTemperatureID"
+      ]
+    },
+    "Customers": {
+      "status": "PASS",
+      "rows": 663,
+      "sha256": "83af6ea72aeb0ecf260da3a7ddf8917eaff2f1a88754e7a001790be3250336f0",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "CustomerID"
+      ]
+    },
+    "PurchaseOrders": {
+      "status": "PASS",
+      "rows": 2074,
+      "sha256": "9826a90b19292e93c2a4c993f224427d97453cacbd2b9b90d9c177de77e1d79c",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "PurchaseOrderID"
+      ]
+    },
+    "PurchaseOrderLines": {
+      "status": "PASS",
+      "rows": 8367,
+      "sha256": "3c8c6b42dd8cd0519571bd600535e0bf545bfc4c122ea3f82631add9727f6a0d",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "PurchaseOrderLineID"
+      ]
+    },
+    "Invoices": {
+      "status": "PASS",
+      "rows": 70510,
+      "sha256": "5461b02f3ac602c5fe6a4f0c796b77cd3f89d335cd6b3a50f6e18957e2b7b5a8",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "InvoiceID"
+      ]
+    },
+    "InvoiceLines": {
+      "status": "PASS",
+      "rows": 228265,
+      "sha256": "8da666cbf974a83e805ac1970e0d66ca356e46fc25fd3eb5d09a850bbaafcf12",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "InvoiceLineID"
+      ]
+    },
+    "OrderLines": {
+      "status": "PASS",
+      "rows": 231412,
+      "sha256": "b13099fcc6ade0b0f93498b00d837ff5a18a76379fb86645e689784da7ec67af",
+      "load": "LOADED_AND_RECONCILED",
+      "key": [
+        "OrderLineID"
+      ]
+    }
+  },
+  "gold": {
+    "vw_BuyingGroups": {
+      "status": "PASS",
+      "rows": 2,
+      "grain": "BuyingGroupID"
+    },
+    "vw_SupplierCategories": {
+      "status": "PASS",
+      "rows": 9,
+      "grain": "SupplierCategoryID"
+    },
+    "vw_DeliveryMethods": {
+      "status": "PASS",
+      "rows": 10,
+      "grain": "DeliveryMethodID"
+    },
+    "vw_StockGroups": {
+      "status": "PASS",
+      "rows": 10,
+      "grain": "StockGroupID"
+    },
+    "vw_SpecialDeals": {
+      "status": "PASS",
+      "rows": 2,
+      "grain": "SpecialDealID"
+    },
+    "vw_SystemParameters": {
+      "status": "PASS",
+      "rows": 1,
+      "grain": "SystemParameterID"
+    },
+    "vw_VehicleTemperatures": {
+      "status": "PASS",
+      "rows": 65998,
+      "grain": "VehicleTemperatureID"
+    },
+    "vw_ColdRoomTemperatures": {
+      "status": "PASS",
+      "rows": 4,
+      "grain": "ColdRoomTemperatureID"
+    },
+    "vw_OrderLine": {
+      "status": "PASS",
+      "rows": 231412,
+      "grain": "OrderLineID"
+    },
+    "vw_InvoiceLine": {
+      "status": "PASS",
+      "rows": 228265,
+      "grain": "InvoiceLineID"
+    },
+    "vw_PurchaseLine": {
+      "status": "PASS",
+      "rows": 8367,
+      "grain": "PurchaseOrderLineID"
+    },
+    "vw_ItemMaster": {
+      "status": "PASS",
+      "rows": 227,
+      "grain": "StockItemID"
+    },
+    "vw_StockMovement": {
+      "status": "PASS",
+      "rows": 236667,
+      "grain": "StockItemTransactionID"
+    },
+    "vw_CustomerLedger": {
+      "status": "PASS",
+      "rows": 97147,
+      "grain": "CustomerTransactionID"
+    },
+    "vw_SupplierLedger": {
+      "status": "PASS",
+      "rows": 2438,
+      "grain": "SupplierTransactionID"
+    },
+    "vw_Geography": {
+      "status": "PASS",
+      "rows": 37940,
+      "grain": "CityID"
+    },
+    "vw_People": {
+      "status": "PASS",
+      "rows": 1111,
+      "grain": "PersonID"
+    },
+    "vw_CustomerCategories": {
+      "status": "PASS",
+      "rows": 8,
+      "grain": "CustomerCategoryID"
+    }
+  },
+  "metrics": {
+    "invoice_net": {
+      "status": "PASS",
+      "value": "172261341.2000"
+    },
+    "profit": {
+      "status": "PASS",
+      "value": "85729180.90"
+    },
+    "invoice_gross": {
+      "status": "PASS",
+      "value": "198043439.45"
+    },
+    "invoice_tax": {
+      "status": "PASS",
+      "value": "25782098.25"
+    },
+    "order_net": {
+      "status": "PASS",
+      "value": "177634276.4000"
+    },
+    "purchase_ordered_net": {
+      "status": "PASS",
+      "value": "946715166.5000"
+    },
+    "purchase_received_net": {
+      "status": "PASS",
+      "value": "944343271.9000"
+    },
+    "stock_cost": {
+      "status": "PASS",
+      "value": "475279296.3500"
+    },
+    "signed_stock_quantity": {
+      "status": "PASS",
+      "value": "130467680.000"
+    },
+    "negative_profit_count": {
+      "status": "PASS",
+      "value": "4626"
+    },
+    "observed_deliveries": {
+      "status": "PASS",
+      "value": "70426"
+    },
+    "on_time_deliveries": {
+      "status": "PASS",
+      "value": "65956"
+    }
+  },
+  "previous_attempts": [
+    {
+      "started_utc": "2026-11-10T16:26:14.079602+00:00",
+      "finished_utc": "2026-11-10T16:33:51.845631+00:00",
+      "status": "FAIL",
+      "committed": false,
+      "error": "ValueError: ReferencedInFacts must be an integer; no implicit rounding"
+    },
+    {
+      "started_utc": "2026-11-10T16:35:05.217814+00:00",
+      "finished_utc": "2026-11-10T16:55:54.506366+00:00",
+      "status": "FAIL",
+      "committed": false,
+      "error": "ValueError: OrderLines: SQL roundtrip mismatch; transaction must roll back"
+    }
+  ],
+  "invoice_evidence": {
+    "status": "PASS",
+    "rows": 70510,
+    "sha256": "a4a56233939473264106a27b23128a8a78862ebd41758a8e4525d4535d9a2ae9"
+  },
+  "foreign_keys": {
+    "trusted_enabled": 80,
+    "outside_projection": 18
+  },
+  "unknown_supplier_invoices": [
+    2073,
+    2074
+  ],
+  "inventory_business_confirmation": 227,
+  "loader_repeatability": "PASS: 31 identical no-op reload requests",
+  "transform_repeatability": "PASS: all 14 components repeated from unchanged input snapshot",
+  "baseline_preservation": "PASS: 31 complete baseline content hashes, object metadata and 18 view definitions unchanged",
+  "committed": true,
+  "limitations": [
+    "Technical test only; scope and business semantics require team approval.",
+    "Guarded notebook setup/save cells were not executed; controlled runner reused their transformation cells.",
+    "Only WWI_Cleaning_Test received writes. Existing source/audit databases were not written."
+  ],
+  "finished_utc": "2026-11-11T10:54:01.552369+00:00",
+  "post_commit_verification": {
+    "status": "PASS",
+    "checked_utc": "2026-11-13T09:41:20.724365+00:00",
+    "silver": "PASS: 31 persisted hashes, row counts, schemas and primary keys",
+    "foreign_keys": "PASS: 80 enabled and trusted",
+    "gold": "PASS: all 18 persisted views execute; definitions and row counts match",
+    "transaction_type_labels": {
+      "10": "Stock Issue",
+      "11": "Stock Receipt"
+    },
+    "quantity_reconciliation": {
+      "ordered_sales_units": {
+        "status": "PASS",
+        "value": "9310904"
+      },
+      "picked_sales_units": {
+        "status": "PASS",
+        "value": "8950628"
+      },
+      "unmet_sales_units": {
+        "status": "PASS",
+        "value": "360276"
+      },
+      "ordered_purchase_units": {
+        "status": "PASS",
+        "value": "139778604"
+      },
+      "received_purchase_units": {
+        "status": "PASS",
+        "value": "139418326"
+      },
+      "stock_issues_vs_invoiced_units": {
+        "status": "PASS",
+        "value": "8950628.000"
+      },
+      "stock_receipts_vs_received_units": {
+        "status": "PASS",
+        "value": "139418326.000"
+      }
+    },
+    "invoice_evidence": "PASS: persisted keyed evidence hash and row count"
+  },
+  "restore_verification": {
+    "backup": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\data\\final\\SupplyChainWarehouse",
+    "bytes": 451608576,
+    "sha256": "0bc88ec290a8206c3177eb6686e4658faa1ab7e83fe32cdbb69d4a00c23d7d10",
+    "restore_date_server_local": "2026-11-10 18:18:36.610000",
+    "replace": false,
+    "recovered": true,
+    "files": [
+      {
+        "logical_name": "SupplyChainWarehouse",
+        "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL17.SQLEXPRESS\\MSSQL\\DATA\\WWI_Cleaning_Test.mdf"
+      },
+      {
+        "logical_name": "SupplyChainWarehouse_log",
+        "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL17.SQLEXPRESS\\MSSQL\\DATA\\WWI_Cleaning_Test_log.ldf"
+      }
+    ],
+    "database_states": {
+      "WideWorldImportersDW": "ONLINE",
+      "WideWorldImporters": "ONLINE",
+      "WWI_Ahmed_Audit": "ONLINE",
+      "WWI_Cleaning_Test": "ONLINE"
+    }
+  },
+  "final_object_counts": {
+    "bronze": 48,
+    "silver": 31,
+    "gold": 18,
+    "candidate_silver": 31,
+    "candidate_gold": 18,
+    "candidate_evidence": 1
+  },
+  "technical_fixes": [
+    {
+      "issue": "pandas nullable boolean scalars were rejected by integer/bit validation",
+      "fix": "Accept validated boolean scalars and bind exact 0/1; no source-value change"
+    },
+    {
+      "issue": "Decimal signed zero produced a false OrderLines roundtrip mismatch",
+      "column": "UnmetMarginEstimate",
+      "example_OrderLineIDs": [
+        80,
+        179,
+        205,
+        465,
+        499
+      ],
+      "expected_representation": "-0.0000",
+      "sql_representation": "0.0000",
+      "fix": "Canonicalize numerically equal decimal zero only; retain exact nonzero values and formulas"
+    }
+  ],
+  "offline_validation": {
+    "candidate_regressions": {
+      "status": "PASS",
+      "tests": 17
+    },
+    "loader_tests": {
+      "status": "PASS",
+      "tests": 10
+    },
+    "project_integrity": {
+      "status": "PASS",
+      "tests": 4
+    }
+  }
+}

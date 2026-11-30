@@ -1,0 +1,691 @@
+table 'Model Measures'
+	lineageTag: 9adc0138-d1a2-4c68-b9fe-00823c67856e
+
+	measure 'Stock Value' = SUM ( 'Dim Item'[StockValueAtCost] )
+		displayFolder: Inventory & Stock
+		lineageTag: 237d71d0-12df-41bb-99b3-4199b2b32c3d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock Units' = ```
+			SUM ( 'Dim Item'[QuantityOnHand] )
+			
+			```
+		formatString: 0
+		displayFolder: Inventory & Stock
+		lineageTag: 9c8b84eb-5975-4d9d-b54f-53f41557a7ba
+
+	measure 'Years Of Demand' = DIVIDE ( [Stock Units], [Monthly Demand] * 12 )
+		displayFolder: Inventory & Stock
+		lineageTag: c3a0f955-d77e-4371-b68c-0fe7066c0ace
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'At/Below Reorder' = CALCULATE ( COUNTROWS ( 'Dim Item' ), 'Dim Item'[AtOrBelowReorderLevel] = 1 )
+		formatString: 0
+		displayFolder: Inventory & Stock
+		lineageTag: e1bd99ce-7257-4153-aed4-801dbf4718a3
+
+	measure 'Items In Depth' =
+			VAR _limit = SWITCH ( SELECTEDVALUE ( 'Cover Stages'[Stage] ),
+			    "All Items", 0, ">1 Year", 1, ">3 Years", 3, ">6 Years", 6 )
+			RETURN COUNTROWS ( FILTER ( VALUES ( 'Dim Item'[StockItemID] ), [Years of Demand] > _limit ) )
+		formatString: 0
+		displayFolder: Inventory & Stock
+		lineageTag: 35d501c0-706f-453b-ba3f-b4e66ca71ef2
+
+	measure 'Open Balance' =
+			SUMX (
+			    VALUES ( 'Fact CustomerLedger'[CustomerID] ),
+			    CALCULATE (
+			        SUMX (
+			            TOPN ( 1, 'Fact CustomerLedger',
+			                'Fact CustomerLedger'[TransactionDate], DESC,
+			                'Fact CustomerLedger'[CustomerTransactionID], DESC ),
+			            'Fact CustomerLedger'[OutstandingBalance] ) ) )
+		displayFolder: Financial Transactions
+		lineageTag: 013a416c-b1a8-4936-bf2b-0d44406a418a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Settled %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( 'Fact CustomerLedger' ), 'Fact CustomerLedger'[OutstandingBalance] = 0 ),
+			    COUNTROWS ( 'Fact CustomerLedger' ) ) * 100
+		displayFolder: Financial Transactions
+		lineageTag: c7978216-7398-4eab-9f34-80c13f463d00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Customers' = ```
+			CALCULATE ( DISTINCTCOUNT ( 'Fact CustomerLedger'[CustomerID] ), 'Fact CustomerLedger'[OutstandingBalance] <> 0 )
+			
+			```
+		formatString: 0
+		displayFolder: Financial Transactions
+		lineageTag: d7ba5207-7cf7-40b8-9ae4-be063eefc4b9
+
+	measure 'Ledger Transactions' = ```
+			COUNTROWS ( 'Fact CustomerLedger' )
+			
+			```
+		formatString: 0
+		displayFolder: Financial Transactions
+		lineageTag: aaf2de9f-13cb-433f-b51f-eb933947000e
+
+	measure 'Open Transactions' = ```
+			CALCULATE ( COUNTROWS ( 'Fact CustomerLedger' ), 'Fact CustomerLedger'[OutstandingBalance] <> 0 )
+			
+			```
+		formatString: 0
+		displayFolder: Financial Transactions
+		lineageTag: d2762d32-1af8-4d02-977d-7d2d82a342ee
+
+	measure 'On-Time %' =
+			
+			VAR ObservableInvoices =
+			    CALCULATE(
+			        DISTINCTCOUNT('Fact InvoiceLine'[InvoiceID]),
+			        'Fact InvoiceLine'[DeliveryNotObservable] = 0
+			    )
+			
+			VAR LateInvoices =
+			    CALCULATE(
+			        DISTINCTCOUNT('Fact InvoiceLine'[InvoiceID]),
+			        'Fact InvoiceLine'[IsLate] = 1,
+			        'Fact InvoiceLine'[DeliveryNotObservable] = 0
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        ObservableInvoices - LateInvoices,
+			        ObservableInvoices
+			    ) * 100
+		displayFolder: Delivery Performance
+		lineageTag: 0febd8bd-31f6-47d7-af23-0377694396a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Billed Value' = SUM ( 'Fact InvoiceLine'[BilledNet] )
+		displayFolder: Sales & Revenue
+		lineageTag: 25a0ea7e-9a45-4a46-a4e5-408cda6b81fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Invoices' = ```
+			CALCULATE ( DISTINCTCOUNT ( 'Fact InvoiceLine'[InvoiceID] ), 'Fact InvoiceLine'[IsLate] = 1 )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: c2211527-534e-4b58-ad28-5f6098eae7c2
+
+	measure 'Observable Invoices' = ```
+			CALCULATE ( DISTINCTCOUNT ( 'Fact InvoiceLine'[InvoiceID] ), 'Fact InvoiceLine'[DeliveryNotObservable] = 0 )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: 553523c3-70e4-4e51-a920-c2a3cc3a3c54
+
+	measure 'Late %' = ```
+			DIVIDE ( [Late Invoices], [Observable Invoices] ) * 100
+			
+			```
+		displayFolder: Delivery Performance
+		lineageTag: 3dcf0760-e073-45a6-ad2e-6aca6f928495
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time % Ly' = ```
+			CALCULATE ( [On-Time %], SAMEPERIODLASTYEAR ( 'DimDate'[DateKey] ) )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: b3a0e0cc-34a4-4e33-8b87-7f45730d736c
+
+	measure 'Avg Late Days' = ```
+			CALCULATE ( AVERAGE ( 'Fact InvoiceLine'[LateDays] ), 'Fact InvoiceLine'[IsLate] = 1 )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: c7ba9334-e4bd-4646-b31c-2affe71cdfe8
+
+	measure 'Late Lines 30+' = ```
+			CALCULATE ( COUNTROWS ( 'Fact InvoiceLine' ), 'Fact InvoiceLine'[LateDays] > 30 )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: c21fd946-0362-4a55-8a6e-1c2dc30a9436
+
+	measure 'Late Value' = ```
+			CALCULATE ( SUM ( 'Fact InvoiceLine'[BilledNet] ), 'Fact InvoiceLine'[IsLate] = 1 )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: 683db844-85fc-4ffd-aec0-17325c055d7b
+
+	measure 'Late Lines' = ```
+			CALCULATE ( COUNTROWS ( 'Fact InvoiceLine' ), 'Fact InvoiceLine'[IsLate] = 1 )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery Performance
+		lineageTag: 1055bf5a-1675-469a-91f7-252ac89ac21c
+
+	measure 'Margin %' = DIVIDE ( SUM ( 'Fact InvoiceLine'[LineProfit] ), SUM ( 'Fact InvoiceLine'[BilledNet] ) ) * 100
+		displayFolder: Profitability & Pricing
+		lineageTag: b5efc85d-8daa-4244-8da6-00c3dc119f8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Line Profit' = ```
+			SUM ( 'Fact InvoiceLine'[LineProfit] )
+			
+			```
+		displayFolder: Profitability & Pricing
+		lineageTag: 44ed0769-c9f8-4c9a-b0c9-706ee1f0095c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Loss Profit' = ```
+			CALCULATE ( SUM ( 'Fact InvoiceLine'[LineProfit] ), 'Fact InvoiceLine'[LineProfit] < 0 )
+			
+			```
+		displayFolder: Profitability & Pricing
+		lineageTag: 5ecffe86-7d93-4d27-9f00-4f539917d409
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Loss Lines' = ```
+			CALCULATE ( COUNTROWS ( 'Fact InvoiceLine' ), 'Fact InvoiceLine'[LineProfit] < 0 )
+			
+			```
+		formatString: 0
+		displayFolder: Profitability & Pricing
+		lineageTag: d380a74d-186c-41d9-8449-8977e65b93a7
+
+	measure 'Loss Billed' = CALCULATE ( SUM ( 'Fact InvoiceLine'[BilledNet] ), 'Fact InvoiceLine'[LineProfit] < 0 )
+		displayFolder: Profitability & Pricing
+		lineageTag: 36633350-1c2e-4e72-be8e-d020d062ac37
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 4 Loss Share' =
+			DIVIDE (
+			    CALCULATE ( [Loss Profit], TOPN ( 4, VALUES ( 'Fact InvoiceLine'[Description] ), [Loss Profit], ASC ) ),
+			    [Loss Profit] )
+		displayFolder: Profitability & Pricing
+		lineageTag: 6ba0151e-75ec-4385-8210-6e35c1a445b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bridge value' =
+			SWITCH ( SELECTEDVALUE ( 'Bridge Steps'[Step] ),
+			    "Billed", [Billed Value],
+			    "Cost", - ( [Billed Value] - [Line Profit] ),
+			    "Profit", [Line Profit] )
+		displayFolder: Profitability & Pricing
+		lineageTag: 537ce537-4300-442f-817e-fad4c532e167
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unmet Value' = SUM ( 'Fact OrderLine'[UnmetRevenueNet] )
+		displayFolder: Orders & Fulfillment
+		lineageTag: 3cea5617-cc08-46eb-8286-436b7f375cd3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unmet Value LY' = CALCULATE ( [Unmet Value], SAMEPERIODLASTYEAR ( 'DimDate'[DateKey] ) )
+		displayFolder: Orders & Fulfillment
+		lineageTag: b1d2338c-97c6-4bf2-8a12-9ce9a53e953d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unmet YOY %' = DIVIDE ( [Unmet Value] - [Unmet Value LY], [Unmet Value LY] )
+		displayFolder: Orders & Fulfillment
+		lineageTag: 7b7de692-880a-4dc7-979b-74a1878fb0c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unmet Value YTD' = TOTALYTD ( [Unmet Value], 'DimDate'[DateKey] )
+		displayFolder: Orders & Fulfillment
+		lineageTag: 1884c41b-d4dc-40d2-a95b-8e328f2fea65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fill %' = DIVIDE ( SUM ( 'Fact OrderLine'[PickedQuantity] ), SUM ( 'Fact OrderLine'[Quantity] ) ) * 100
+		displayFolder: Orders & Fulfillment
+		lineageTag: 47e74867-1b71-4ba9-a691-c483c444c3d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fill % LY' = CALCULATE ( [Fill %], SAMEPERIODLASTYEAR ( 'DimDate'[DateKey] ) )
+		displayFolder: Orders & Fulfillment
+		lineageTag: 81f45232-5107-4b89-98f7-b10452232fbd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fill % 3M' = CALCULATE ( [Fill %], DATESINPERIOD ( 'DimDate'[DateKey], MAX ( 'DimDate'[DateKey] ), -3, MONTH ) )
+		displayFolder: Orders & Fulfillment
+		lineageTag: 0d6355a8-a404-4c99-886b-5207ac758b4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unmet Units' = SUM ( 'Fact OrderLine'[UnmetUnits] )
+		formatString: 0
+		displayFolder: Orders & Fulfillment
+		lineageTag: ae3db96c-78ef-4970-83d2-ae9c898a55b6
+
+	measure 'Unmet Orders' = CALCULATE ( DISTINCTCOUNT ( 'Fact OrderLine'[OrderID] ), 'Fact OrderLine'[IsUnmet] = 1 )
+		formatString: 0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 4e33b865-c9f8-4b90-8881-eb6d094cccce
+
+	measure 'Unmet Lines %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( 'Fact OrderLine' ), 'Fact OrderLine'[IsUnmet] = 1 ),
+			    COUNTROWS ( 'Fact OrderLine' ) ) * 100
+		formatString: 0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 6b366d5d-7122-46cd-9963-7d763babf777
+
+	measure Backorders = ```
+			CALCULATE ( DISTINCTCOUNT ( 'Fact OrderLine'[BackorderOrderID] ), 'Fact OrderLine'[BackorderOrderID] <> BLANK () )
+			
+			```
+		formatString: 0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 769742fc-8f2d-49e5-9f51-8b10598e60af
+
+	measure 'Ordered Units' = ```
+			SUM ( 'Fact OrderLine'[Quantity] )
+			
+			```
+		formatString: 0
+		displayFolder: Orders & Fulfillment
+		lineageTag: c30b4726-b206-47d8-ba5e-3ea41f9b37ad
+
+	measure 'Picked Units' = ```
+			SUM ( 'Fact OrderLine'[PickedQuantity] )
+			
+			```
+		formatString: 0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 7309c334-1e3a-4085-999d-ec07cc073a68
+
+	measure 'Unmet Share %' = ```
+			DIVIDE ( [Unmet Units], [Ordered Units] )
+			
+			```
+		displayFolder: Orders & Fulfillment
+		lineageTag: daba8923-663b-4741-8749-9f9d99c2d039
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Monthly Demand' = ```
+			DIVIDE ( SUM ( 'Fact OrderLine'[Quantity] ), 41 )
+			
+			```
+		displayFolder: Inventory & Stock
+		lineageTag: 96e38bcb-545a-4524-b77d-e1ee25a3a459
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Purchace To Demand' = DIVIDE ( SUM ( 'Fact PurchaseLine'[OrderedUnits] ), SUM ( 'Fact OrderLine'[Quantity] ) )
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 176afbf4-b280-4c13-bfe3-8b98aa42d690
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ordered Value' = SUM ( 'Fact PurchaseLine'[OrderedValueNet] )
+		displayFolder: Purchasing & Suppliers
+		lineageTag: f9f7af91-7509-44e3-98e9-52e6d9f3783c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recieved Value' = ```
+			[Ordered Value] - [Unreceived Value]
+			
+			```
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 2206bb92-5f6a-460d-b77d-58dd11ee2ff9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buy To Sell' = DIVIDE ( [Ordered Value], [Billed Value] )
+		displayFolder: Purchasing & Suppliers
+		lineageTag: b230a5cd-da66-49ad-b3f2-0af619446179
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unreceived Value' = ```
+			SUM ( 'Fact PurchaseLine'[UnreceivedValueNet] )
+			
+			```
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 5afcda09-b7b2-4bc1-84d3-bcf56a00a721
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Received %' = ```
+			DIVIDE ( SUM ( 'Fact PurchaseLine'[ReceivedUnits] ), SUM ( 'Fact PurchaseLine'[OrderedUnits] ) ) * 100
+			
+			```
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 8ed9c6f8-2bc7-479b-aa3e-d1845b92e43e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 2 Supplier Share' =
+			DIVIDE (
+			    CALCULATE ( [Ordered Value], TOPN ( 2, VALUES ( 'Dim Supplier'[SupplierName] ), [Ordered Value], DESC ) ),
+			    [Ordered Value] ) * 100
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 5fd3c2c0-5dba-4d71-9be8-db0a017539c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Share %' = ```
+			DIVIDE ( [Ordered Value], CALCULATE ( [Ordered Value], ALLSELECTED ( 'Dim Supplier' ) ) )
+			
+			```
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 2b629b7a-00e7-4821-a392-de4eaa452336
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Lead Days' = ```
+			CALCULATE ( AVERAGE ( 'Fact PurchaseLine'[ActualLeadDays] ), 'Fact PurchaseLine'[ReceiptNotObservable] = 0 )
+			
+			```
+		formatString: 0
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 805bb816-1c25-4404-bf03-40ebe1c70294
+
+	measure 'Open PO Lines' = ```
+			CALCULATE ( COUNTROWS ( 'Fact PurchaseLine' ), 'Fact PurchaseLine'[IsOpenOrder] = 1 )
+			
+			```
+		formatString: 0
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 7dd87165-f0cc-4a56-b5a4-1e8a9e3f0ba5
+
+	measure 'Item Share %' =
+			DIVIDE (
+			    [Ordered Value],
+			    CALCULATE ( [Ordered Value], ALLSELECTED ( 'Fact PurchaseLine'[StockItemName] ) ) )
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 2192c05c-2040-4158-a1cf-2e2fc2de1aae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PO Lines' = ```
+			COUNTROWS ( 'Fact PurchaseLine' )
+			
+			```
+		formatString: 0
+		displayFolder: Purchasing & Suppliers
+		lineageTag: 8b0f8e3e-03ae-46a3-abc4-92705ce27293
+
+	measure 'Outbound Units' = ```
+			- SUM ( 'Fact StockMovement'[Quantity] )
+			
+			```
+		displayFolder: Inventory & Stock
+		lineageTag: 7663c864-8057-43ed-b741-8403e8580e5d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'In Units' =
+			
+			CALCULATE (
+			    SUM ( 'Fact StockMovement'[Quantity] ),
+			    'Fact StockMovement'[Quantity] > 0
+			)
+		displayFolder: Inventory & Stock
+		lineageTag: 799485e1-32c3-4fa6-8cc7-46260df63495
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Out Units' =
+			
+			- CALCULATE (
+			    SUM ( 'Fact StockMovement'[Quantity] ),
+			    'Fact StockMovement'[Quantity] < 0
+			)
+		displayFolder: Inventory & Stock
+		lineageTag: 41178233-1daf-4c30-90b5-7768f1ec687c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure blob =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/blob/'
+			    width='100%'
+			    height='100%'
+			    style='
+			        width:100%;
+			        height:100vh;
+			        min-height:100vh;
+			        border:none;
+			        display:block;
+			    '
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 6fb315b2-c1cb-4159-93a3-4974c8c234d0
+
+	measure folder_animated =
+			
+			"
+			<iframe
+			    src='https://animatedfolder.vercel.app/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 7c4c1546-c833-46ec-8039-28d178b95f8c
+
+	measure folder_animated_blue =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/folder_animation_blue/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 6bb95ab7-5e95-4a25-a43a-3e636a4d709b
+
+	measure folder_animated_green =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_green/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 78c7e487-de89-48ff-85bb-4d183fbfe756
+
+	measure folder_animated_orange =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_orange/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 89fadcba-4293-484d-ab16-0c0df2d50cc2
+
+	measure folder_animated_peach =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_peach/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 59663b1d-5b9b-4577-b500-9b2f5491745b
+
+	measure folder_animated_purple =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_purpule/'
+			    width='100%'
+			    height='100%'
+			    style='border:none; background:transparent;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 8ffcd7db-310f-45ac-9518-b876b15bfe8b
+
+	measure folder_animated_red =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_red/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: d18f429d-e588-453e-99e1-e42d5a84bf40
+
+	measure folder_animated_sky =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_sky/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 5199978e-b442-4075-bd89-ca34dd4dd304
+
+	measure folder_animated_teal =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_teal/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: a2b69012-f16c-4588-9736-87c5abcd13ee
+
+	measure folder_animated_yellow =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/animated_folder_yellow/'
+			    width='100%'
+			    height='100%'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: d8f8ea4a-5ed8-4ff1-b45a-81273d435061
+
+	measure team_view =
+			
+			"
+			<iframe
+			    src='https://ahmedbusinessanalytics-spec.github.io/team_view/'
+			    width='100%'
+			    height='100%'
+			    style='
+			        width:100%;
+			        height:100vh;
+			        min-height:100vh;
+			        border:none;
+			        display:block;
+			    '
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: d70fe734-d305-497b-b593-6ef431bfb425
+
+	measure web_BG =
+			
+			"
+			<iframe
+			    src='https://logistecbg.vercel.app/'
+			    width='100%'
+			    height='100%'
+			    style='
+			        width:100%;
+			        height:100vh;
+			        min-height:100vh;
+			        border:none;
+			        display:block;
+			    '
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: a1e58ad0-bb6d-4e13-8776-c6486b3142d1
+
+	measure web =
+			
+			"
+			<iframe
+			    src='https://logistecbg.vercel.app/'
+			    width='100%'
+			    height='700'
+			    style='border:none;'
+			    allowfullscreen>
+			</iframe>
+			"
+		displayFolder: UI Measures
+		lineageTag: 2efa45ea-ba75-4818-9902-dad6ccf89117
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: b39ce1c0-61fb-4264-abe1-99be5188e603
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition 'Model Measures' = calculated
+		mode: import
+		source = ROW("Placeholder", 0)

@@ -1,0 +1,131 @@
+table 'Fact StockMovement'
+	lineageTag: ec3d42b6-0e56-4c75-9219-c397913b75c4
+
+	column StockItemTransactionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 349d59d5-af4c-4085-b4e9-143300a6358b
+		summarizeBy: count
+		sourceColumn: StockItemTransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8bd0e65f-32c1-45b3-bd0e-6fb5bf4f118d
+		summarizeBy: none
+		sourceColumn: TransactionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: f0c24c4d-7410-4cbd-8961-f9241ccad702
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemName
+		dataType: string
+		lineageTag: 1ad3660c-4728-4085-9ad1-7752673b37d6
+		summarizeBy: none
+		sourceColumn: StockItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 50d35b0d-b9f3-4eb4-9453-4e3395b88929
+		summarizeBy: count
+		sourceColumn: TransactionTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionTypeName
+		dataType: string
+		lineageTag: 6746f6c5-d68f-447f-a376-9c8dfdac5c1a
+		summarizeBy: none
+		sourceColumn: TransactionTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 2b27a2de-a473-45a0-a1a1-7cefaa73b146
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovementDirection
+		dataType: string
+		lineageTag: 5e6e5187-b4bb-4ebd-b6ef-fcba938d31de
+		summarizeBy: none
+		sourceColumn: MovementDirection
+
+		annotation SummarizationSetBy = Automatic
+
+	column MovementSource
+		dataType: string
+		lineageTag: ab7f59aa-6ad7-450c-a637-595357290e5c
+		summarizeBy: none
+		sourceColumn: MovementSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceID
+		dataType: int64
+		formatString: 0
+		lineageTag: c6df5595-4d49-4568-aadc-6af3c41706e6
+		summarizeBy: count
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 49976111-14db-43f7-af00-808b7f4825ab
+		summarizeBy: count
+		sourceColumn: PurchaseOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: cbfd806d-223d-48c1-8dd6-1b5ee992322d
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f4c93b5-1e90-4ad1-b92a-f971e61a2805
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact StockMovement' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_StockMovement"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

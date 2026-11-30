@@ -1,0 +1,253 @@
+table 'Dim Customer'
+	lineageTag: 4003db15-39e8-48a3-8ada-f6f12b6be48f
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: a4f7a46d-f75d-4a4c-bf72-9dbb6191b743
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: a54cf72b-dd3a-49c6-9e22-71342c356ec5
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillToCustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f394bec-6660-4c09-a0b6-1f2e45940c17
+		summarizeBy: count
+		sourceColumn: BillToCustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 04f1f4c6-ce1f-4cff-ab1d-49aa41618ecd
+		summarizeBy: none
+		sourceColumn: CustomerCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuyingGroupID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a9c2121-372c-462a-bb26-521d31212d20
+		summarizeBy: none
+		sourceColumn: BuyingGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b82de8f-0398-449d-929d-f45c0cc9070e
+		summarizeBy: count
+		sourceColumn: PrimaryContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlternateContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 26009620-8954-449d-800a-259ea34c900f
+		summarizeBy: count
+		sourceColumn: AlternateContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 00ae432c-a996-4657-9a2c-09eb21e38e8b
+		summarizeBy: none
+		sourceColumn: PostalCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditLimit
+		dataType: double
+		lineageTag: 4bd2e249-f3b7-483f-bbb2-fce067ea356f
+		summarizeBy: sum
+		sourceColumn: CreditLimit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AccountOpenedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 93b6fc85-be59-446b-8315-8cf429d848cc
+		summarizeBy: none
+		sourceColumn: AccountOpenedDate
+
+		variation Variation
+			isDefault
+			relationship: aff664b8-4a63-4c99-926b-1244a6537b4d
+			defaultHierarchy: LocalDateTable_1160fbc4-e6df-4c70-8dd1-cc267a131256.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PhoneNumber
+		dataType: string
+		lineageTag: 9cd18abd-538e-41cf-b5b1-8b3dffc477d6
+		summarizeBy: none
+		sourceColumn: PhoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaxNumber
+		dataType: string
+		lineageTag: 91765a6f-5f7f-4058-920f-f05027ac9ef2
+		summarizeBy: none
+		sourceColumn: FaxNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WebsiteURL
+		dataType: string
+		lineageTag: 4b8ee3f8-7170-4033-85e9-0bbe6aa3fb25
+		summarizeBy: none
+		sourceColumn: WebsiteURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine1
+		dataType: string
+		lineageTag: 23ad906a-fb8b-4215-b18f-5dcefddebd4b
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine2
+		dataType: string
+		lineageTag: 03a9e914-da94-40eb-9d0d-f5221abee022
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryPostalCode
+		dataType: string
+		lineageTag: e278b3db-5d67-46c2-ac84-e23ef1310d0b
+		summarizeBy: none
+		sourceColumn: DeliveryPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine1
+		dataType: string
+		lineageTag: 62a965f7-1e53-488d-8f14-dc0b515fa22f
+		summarizeBy: none
+		sourceColumn: PostalAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine2
+		dataType: string
+		lineageTag: f7d351ae-875c-4a64-a2b8-8adf3828bcbe
+		summarizeBy: none
+		sourceColumn: PostalAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalPostalCode
+		dataType: string
+		lineageTag: f146688f-55d9-4034-b70a-13776f25d94b
+		summarizeBy: none
+		sourceColumn: PostalPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasCreditLimit
+		dataType: double
+		lineageTag: 43ef3a3a-7311-4ef4-9113-0e68e5986bdc
+		summarizeBy: sum
+		sourceColumn: HasCreditLimit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsSelfBilling
+		dataType: double
+		lineageTag: 6db8f05b-968d-4b48-866b-de3dd7c060e9
+		summarizeBy: sum
+		sourceColumn: IsSelfBilling
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsBilledToGroupHead
+		dataType: double
+		lineageTag: 25dd2074-c226-4da2-bef1-96389f337dae
+		summarizeBy: sum
+		sourceColumn: IsBilledToGroupHead
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsBuyingGroupMember
+		dataType: double
+		lineageTag: 913f4ea1-1fdf-4446-8454-c61b1336ae70
+		summarizeBy: sum
+		sourceColumn: IsBuyingGroupMember
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AccountAgeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 86aa33a1-876c-4a7a-967f-01760e973aba
+		summarizeBy: sum
+		sourceColumn: AccountAgeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 0783175a-8947-4ee8-86c5-9c1addefa49e
+		summarizeBy: sum
+		sourceColumn: InvoiceCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActiveInWindow
+		dataType: double
+		lineageTag: cb56f13c-249d-4d21-8094-ce3320a645fd
+		summarizeBy: sum
+		sourceColumn: IsActiveInWindow
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dim Customer' = m
+		mode: import
+		queryGroup: silver
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "silver", Item = "Customers"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"HasCreditLimit", type number}, {"IsSelfBilling", type number}, {"IsBilledToGroupHead", type number}, {"IsBuyingGroupMember", type number}, {"IsActiveInWindow", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

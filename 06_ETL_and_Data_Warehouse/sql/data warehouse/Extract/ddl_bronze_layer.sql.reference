@@ -1,0 +1,897 @@
+
+USE SupplyChainWarehouse;
+GO
+
+IF OBJECT_ID('bronze.Cities', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Cities (
+        CityID INT PRIMARY KEY,
+        CityName NVARCHAR(50) NOT NULL,
+        StateProvinceID INT NOT NULL,
+        Location GEOGRAPHY NULL,
+        LatestRecordedPopulation BIGINT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Cities_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Cities_Archive (
+        CityID INT NOT NULL,
+        CityName NVARCHAR(50) NOT NULL,
+        StateProvinceID INT NOT NULL,
+        Location GEOGRAPHY NULL,
+        LatestRecordedPopulation BIGINT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Countries', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Countries (
+        CountryID INT PRIMARY KEY,
+        CountryName NVARCHAR(60) NOT NULL,
+        FormalName NVARCHAR(60) NOT NULL,
+        IsoAlpha3Code NVARCHAR(3) NULL,
+        IsoNumericCode INT NULL,
+        CountryType NVARCHAR(20) NULL,
+        LatestRecordedPopulation BIGINT NULL,
+        Continent NVARCHAR(30) NOT NULL,
+        Region NVARCHAR(30) NOT NULL,
+        Subregion NVARCHAR(30) NOT NULL,
+        Border GEOGRAPHY NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Countries_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Countries_Archive (
+        CountryID INT NOT NULL,
+        CountryName NVARCHAR(60) NOT NULL,
+        FormalName NVARCHAR(60) NOT NULL,
+        IsoAlpha3Code NVARCHAR(3) NULL,
+        IsoNumericCode INT NULL,
+        CountryType NVARCHAR(20) NULL,
+        LatestRecordedPopulation BIGINT NULL,
+        Continent NVARCHAR(30) NOT NULL,
+        Region NVARCHAR(30) NOT NULL,
+        Subregion NVARCHAR(30) NOT NULL,
+        Border GEOGRAPHY NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.DeliveryMethods', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.DeliveryMethods (
+        DeliveryMethodID INT PRIMARY KEY,
+        DeliveryMethodName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.DeliveryMethods_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.DeliveryMethods_Archive (
+        DeliveryMethodID INT NOT NULL,
+        DeliveryMethodName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.PaymentMethods', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.PaymentMethods (
+        PaymentMethodID INT PRIMARY KEY,
+        PaymentMethodName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.PaymentMethods_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.PaymentMethods_Archive (
+        PaymentMethodID INT NOT NULL,
+        PaymentMethodName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.People', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.People (
+        PersonID INT PRIMARY KEY,
+        FullName NVARCHAR(50) NOT NULL,
+        PreferredName NVARCHAR(50) NOT NULL,
+        SearchName NVARCHAR(101) NOT NULL,
+        IsPermittedToLogon BIT NOT NULL,
+        LogonName NVARCHAR(50) NULL,
+        IsExternalLogonProvider BIT NOT NULL,
+        HashedPassword VARBINARY(MAX) NULL,
+        IsSystemUser BIT NOT NULL,
+        IsEmployee BIT NOT NULL,
+        IsSalesperson BIT NOT NULL,
+        UserPreferences NVARCHAR(MAX) NULL,
+        PhoneNumber NVARCHAR(20) NULL,
+        FaxNumber NVARCHAR(20) NULL,
+        EmailAddress NVARCHAR(256) NULL,
+        Photo VARBINARY(MAX) NULL,
+        CustomFields NVARCHAR(MAX) NULL,
+        OtherLanguages NVARCHAR(MAX) NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.People_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.People_Archive (
+        PersonID INT NOT NULL,
+        FullName NVARCHAR(50) NOT NULL,
+        PreferredName NVARCHAR(50) NOT NULL,
+        SearchName NVARCHAR(101) NOT NULL,
+        IsPermittedToLogon BIT NOT NULL,
+        LogonName NVARCHAR(50) NULL,
+        IsExternalLogonProvider BIT NOT NULL,
+        HashedPassword VARBINARY(MAX) NULL,
+        IsSystemUser BIT NOT NULL,
+        IsEmployee BIT NOT NULL,
+        IsSalesperson BIT NOT NULL,
+        UserPreferences NVARCHAR(MAX) NULL,
+        PhoneNumber NVARCHAR(20) NULL,
+        FaxNumber NVARCHAR(20) NULL,
+        EmailAddress NVARCHAR(256) NULL,
+        Photo VARBINARY(MAX) NULL,
+        CustomFields NVARCHAR(MAX) NULL,
+        OtherLanguages NVARCHAR(MAX) NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StateProvinces', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StateProvinces (
+        StateProvinceID INT PRIMARY KEY,
+        StateProvinceCode NVARCHAR(5) NOT NULL,
+        StateProvinceName NVARCHAR(50) NOT NULL,
+        CountryID INT NOT NULL,
+        SalesTerritory NVARCHAR(50) NOT NULL,
+        Border GEOGRAPHY NULL,
+        LatestRecordedPopulation BIGINT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StateProvinces_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StateProvinces_Archive (
+        StateProvinceID INT NOT NULL,
+        StateProvinceCode NVARCHAR(5) NOT NULL,
+        StateProvinceName NVARCHAR(50) NOT NULL,
+        CountryID INT NOT NULL,
+        SalesTerritory NVARCHAR(50) NOT NULL,
+        Border GEOGRAPHY NULL,
+        LatestRecordedPopulation BIGINT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.SystemParameters', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.SystemParameters (
+        SystemParameterID INT PRIMARY KEY,
+        DeliveryAddressLine1 NVARCHAR(60) NOT NULL,
+        DeliveryAddressLine2 NVARCHAR(60) NULL,
+        DeliveryCityID INT NOT NULL,
+        DeliveryPostalCode NVARCHAR(10) NOT NULL,
+        DeliveryLocation GEOGRAPHY NOT NULL,
+        PostalAddressLine1 NVARCHAR(60) NOT NULL,
+        PostalAddressLine2 NVARCHAR(60) NULL,
+        PostalCityID INT NOT NULL,
+        PostalPostalCode NVARCHAR(10) NOT NULL,
+        ApplicationSettings NVARCHAR(MAX) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.TransactionTypes', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.TransactionTypes (
+        TransactionTypeID INT PRIMARY KEY,
+        TransactionTypeName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.TransactionTypes_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.TransactionTypes_Archive (
+        TransactionTypeID INT NOT NULL,
+        TransactionTypeName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.PurchaseOrderLines', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.PurchaseOrderLines (
+        PurchaseOrderLineID INT PRIMARY KEY,
+        PurchaseOrderID INT NOT NULL,
+        StockItemID INT NOT NULL,
+        OrderedOuters INT NOT NULL,
+        Description NVARCHAR(100) NOT NULL,
+        ReceivedOuters INT NOT NULL,
+        PackageTypeID INT NOT NULL,
+        ExpectedUnitPricePerOuter DECIMAL(18,2) NULL,
+        LastReceiptDate DATE NULL,
+        IsOrderLineFinalized BIT NOT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.PurchaseOrders', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.PurchaseOrders (
+        PurchaseOrderID INT PRIMARY KEY,
+        SupplierID INT NOT NULL,
+        OrderDate DATE NOT NULL,
+        DeliveryMethodID INT NOT NULL,
+        ContactPersonID INT NOT NULL,
+        ExpectedDeliveryDate DATE NULL,
+        SupplierReference NVARCHAR(20) NULL,
+        IsOrderFinalized BIT NOT NULL,
+        Comments NVARCHAR(MAX) NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.SupplierCategories', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.SupplierCategories (
+        SupplierCategoryID INT PRIMARY KEY,
+        SupplierCategoryName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.SupplierCategories_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.SupplierCategories_Archive (
+        SupplierCategoryID INT NOT NULL,
+        SupplierCategoryName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Suppliers', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Suppliers (
+        SupplierID INT PRIMARY KEY,
+        SupplierName NVARCHAR(100) NOT NULL,
+        SupplierCategoryID INT NOT NULL,
+        PrimaryContactPersonID INT NOT NULL,
+        AlternateContactPersonID INT NOT NULL,
+        DeliveryMethodID INT NULL,
+        DeliveryCityID INT NOT NULL,
+        PostalCityID INT NOT NULL,
+        SupplierReference NVARCHAR(20) NULL,
+        BankAccountName NVARCHAR(50) NULL,
+        BankAccountBranch NVARCHAR(50) NULL,
+        BankAccountCode NVARCHAR(20) NULL,
+        BankAccountNumber NVARCHAR(20) NULL,
+        BankInternationalCode NVARCHAR(20) NULL,
+        PaymentDays INT NOT NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        PhoneNumber NVARCHAR(20) NOT NULL,
+        FaxNumber NVARCHAR(20) NOT NULL,
+        WebsiteURL NVARCHAR(256) NOT NULL,
+        DeliveryAddressLine1 NVARCHAR(60) NOT NULL,
+        DeliveryAddressLine2 NVARCHAR(60) NULL,
+        DeliveryPostalCode NVARCHAR(10) NOT NULL,
+        DeliveryLocation GEOGRAPHY NULL,
+        PostalAddressLine1 NVARCHAR(60) NOT NULL,
+        PostalAddressLine2 NVARCHAR(60) NULL,
+        PostalPostalCode NVARCHAR(10) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Suppliers_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Suppliers_Archive (
+        SupplierID INT NOT NULL,
+        SupplierName NVARCHAR(100) NOT NULL,
+        SupplierCategoryID INT NOT NULL,
+        PrimaryContactPersonID INT NOT NULL,
+        AlternateContactPersonID INT NOT NULL,
+        DeliveryMethodID INT NULL,
+        DeliveryCityID INT NOT NULL,
+        PostalCityID INT NOT NULL,
+        SupplierReference NVARCHAR(20) NULL,
+        BankAccountName NVARCHAR(50) NULL,
+        BankAccountBranch NVARCHAR(50) NULL,
+        BankAccountCode NVARCHAR(20) NULL,
+        BankAccountNumber NVARCHAR(20) NULL,
+        BankInternationalCode NVARCHAR(20) NULL,
+        PaymentDays INT NOT NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        PhoneNumber NVARCHAR(20) NOT NULL,
+        FaxNumber NVARCHAR(20) NOT NULL,
+        WebsiteURL NVARCHAR(256) NOT NULL,
+        DeliveryAddressLine1 NVARCHAR(60) NOT NULL,
+        DeliveryAddressLine2 NVARCHAR(60) NULL,
+        DeliveryPostalCode NVARCHAR(10) NOT NULL,
+        DeliveryLocation GEOGRAPHY NULL,
+        PostalAddressLine1 NVARCHAR(60) NOT NULL,
+        PostalAddressLine2 NVARCHAR(60) NULL,
+        PostalPostalCode NVARCHAR(10) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.SupplierTransactions', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.SupplierTransactions (
+        SupplierTransactionID INT PRIMARY KEY,
+        SupplierID INT NOT NULL,
+        TransactionTypeID INT NOT NULL,
+        PurchaseOrderID INT NULL,
+        PaymentMethodID INT NULL,
+        SupplierInvoiceNumber NVARCHAR(20) NULL,
+        TransactionDate DATE NOT NULL,
+        AmountExcludingTax DECIMAL(18,2) NOT NULL,
+        TaxAmount DECIMAL(18,2) NOT NULL,
+        TransactionAmount DECIMAL(18,2) NOT NULL,
+        OutstandingBalance DECIMAL(18,2) NOT NULL,
+        FinalizationDate DATE NULL,
+        IsFinalized BIT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.BuyingGroups', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.BuyingGroups (
+        BuyingGroupID INT PRIMARY KEY,
+        BuyingGroupName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.BuyingGroups_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.BuyingGroups_Archive (
+        BuyingGroupID INT NOT NULL,
+        BuyingGroupName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.CustomerCategories', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.CustomerCategories (
+        CustomerCategoryID INT PRIMARY KEY,
+        CustomerCategoryName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.CustomerCategories_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.CustomerCategories_Archive (
+        CustomerCategoryID INT NOT NULL,
+        CustomerCategoryName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Customers', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Customers (
+        CustomerID INT PRIMARY KEY,
+        CustomerName NVARCHAR(100) NOT NULL,
+        BillToCustomerID INT NOT NULL,
+        CustomerCategoryID INT NOT NULL,
+        BuyingGroupID INT NULL,
+        PrimaryContactPersonID INT NOT NULL,
+        AlternateContactPersonID INT NULL,
+        DeliveryMethodID INT NOT NULL,
+        DeliveryCityID INT NOT NULL,
+        PostalCityID INT NOT NULL,
+        CreditLimit DECIMAL(18,2) NULL,
+        AccountOpenedDate DATE NOT NULL,
+        StandardDiscountPercentage DECIMAL(18,3) NOT NULL,
+        IsStatementSent BIT NOT NULL,
+        IsOnCreditHold BIT NOT NULL,
+        PaymentDays INT NOT NULL,
+        PhoneNumber NVARCHAR(20) NOT NULL,
+        FaxNumber NVARCHAR(20) NOT NULL,
+        DeliveryRun NVARCHAR(5) NULL,
+        RunPosition NVARCHAR(5) NULL,
+        WebsiteURL NVARCHAR(256) NOT NULL,
+        DeliveryAddressLine1 NVARCHAR(60) NOT NULL,
+        DeliveryAddressLine2 NVARCHAR(60) NULL,
+        DeliveryPostalCode NVARCHAR(10) NOT NULL,
+        DeliveryLocation GEOGRAPHY NULL,
+        PostalAddressLine1 NVARCHAR(60) NOT NULL,
+        PostalAddressLine2 NVARCHAR(60) NULL,
+        PostalPostalCode NVARCHAR(10) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Customers_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Customers_Archive (
+        CustomerID INT NOT NULL,
+        CustomerName NVARCHAR(100) NOT NULL,
+        BillToCustomerID INT NOT NULL,
+        CustomerCategoryID INT NOT NULL,
+        BuyingGroupID INT NULL,
+        PrimaryContactPersonID INT NOT NULL,
+        AlternateContactPersonID INT NULL,
+        DeliveryMethodID INT NOT NULL,
+        DeliveryCityID INT NOT NULL,
+        PostalCityID INT NOT NULL,
+        CreditLimit DECIMAL(18,2) NULL,
+        AccountOpenedDate DATE NOT NULL,
+        StandardDiscountPercentage DECIMAL(18,3) NOT NULL,
+        IsStatementSent BIT NOT NULL,
+        IsOnCreditHold BIT NOT NULL,
+        PaymentDays INT NOT NULL,
+        PhoneNumber NVARCHAR(20) NOT NULL,
+        FaxNumber NVARCHAR(20) NOT NULL,
+        DeliveryRun NVARCHAR(5) NULL,
+        RunPosition NVARCHAR(5) NULL,
+        WebsiteURL NVARCHAR(256) NOT NULL,
+        DeliveryAddressLine1 NVARCHAR(60) NOT NULL,
+        DeliveryAddressLine2 NVARCHAR(60) NULL,
+        DeliveryPostalCode NVARCHAR(10) NOT NULL,
+        DeliveryLocation GEOGRAPHY NULL,
+        PostalAddressLine1 NVARCHAR(60) NOT NULL,
+        PostalAddressLine2 NVARCHAR(60) NULL,
+        PostalPostalCode NVARCHAR(10) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.CustomerTransactions', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.CustomerTransactions (
+        CustomerTransactionID INT PRIMARY KEY,
+        CustomerID INT NOT NULL,
+        TransactionTypeID INT NOT NULL,
+        InvoiceID INT NULL,
+        PaymentMethodID INT NULL,
+        TransactionDate DATE NOT NULL,
+        AmountExcludingTax DECIMAL(18,2) NOT NULL,
+        TaxAmount DECIMAL(18,2) NOT NULL,
+        TransactionAmount DECIMAL(18,2) NOT NULL,
+        OutstandingBalance DECIMAL(18,2) NOT NULL,
+        FinalizationDate DATE NULL,
+        IsFinalized BIT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.InvoiceLines', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.InvoiceLines (
+        InvoiceLineID INT PRIMARY KEY,
+        InvoiceID INT NOT NULL,
+        StockItemID INT NOT NULL,
+        Description NVARCHAR(100) NOT NULL,
+        PackageTypeID INT NOT NULL,
+        Quantity INT NOT NULL,
+        UnitPrice DECIMAL(18,2) NULL,
+        TaxRate DECIMAL(18,3) NOT NULL,
+        TaxAmount DECIMAL(18,2) NOT NULL,
+        LineProfit DECIMAL(18,2) NOT NULL,
+        ExtendedPrice DECIMAL(18,2) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Invoices', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Invoices (
+        InvoiceID INT PRIMARY KEY,
+        CustomerID INT NOT NULL,
+        BillToCustomerID INT NOT NULL,
+        OrderID INT NULL,
+        DeliveryMethodID INT NOT NULL,
+        ContactPersonID INT NOT NULL,
+        AccountsPersonID INT NOT NULL,
+        SalespersonPersonID INT NOT NULL,
+        PackedByPersonID INT NOT NULL,
+        InvoiceDate DATE NOT NULL,
+        CustomerPurchaseOrderNumber NVARCHAR(20) NULL,
+        IsCreditNote BIT NOT NULL,
+        CreditNoteReason NVARCHAR(MAX) NULL,
+        Comments NVARCHAR(MAX) NULL,
+        DeliveryInstructions NVARCHAR(MAX) NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        TotalDryItems INT NOT NULL,
+        TotalChillerItems INT NOT NULL,
+        DeliveryRun NVARCHAR(5) NULL,
+        RunPosition NVARCHAR(5) NULL,
+        ReturnedDeliveryData NVARCHAR(MAX) NULL,
+        ConfirmedDeliveryTime DATETIME2(7) NULL,
+        ConfirmedReceivedBy NVARCHAR(4000) NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.OrderLines', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.OrderLines (
+        OrderLineID INT PRIMARY KEY,
+        OrderID INT NOT NULL,
+        StockItemID INT NOT NULL,
+        Description NVARCHAR(100) NOT NULL,
+        PackageTypeID INT NOT NULL,
+        Quantity INT NOT NULL,
+        UnitPrice DECIMAL(18,2) NULL,
+        TaxRate DECIMAL(18,3) NOT NULL,
+        PickedQuantity INT NOT NULL,
+        PickingCompletedWhen DATETIME2(7) NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Orders', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Orders (
+        OrderID INT PRIMARY KEY,
+        CustomerID INT NOT NULL,
+        SalespersonPersonID INT NOT NULL,
+        PickedByPersonID INT NULL,
+        ContactPersonID INT NOT NULL,
+        BackorderOrderID INT NULL,
+        OrderDate DATE NOT NULL,
+        ExpectedDeliveryDate DATE NOT NULL,
+        CustomerPurchaseOrderNumber NVARCHAR(20) NULL,
+        IsUndersupplyBackordered BIT NOT NULL,
+        Comments NVARCHAR(MAX) NULL,
+        DeliveryInstructions NVARCHAR(MAX) NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        PickingCompletedWhen DATETIME2(7) NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.SpecialDeals', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.SpecialDeals (
+        SpecialDealID INT PRIMARY KEY,
+        StockItemID INT NULL,
+        CustomerID INT NULL,
+        BuyingGroupID INT NULL,
+        CustomerCategoryID INT NULL,
+        StockGroupID INT NULL,
+        DealDescription NVARCHAR(30) NOT NULL,
+        StartDate DATE NOT NULL,
+        EndDate DATE NOT NULL,
+        DiscountAmount DECIMAL(18,2) NULL,
+        DiscountPercentage DECIMAL(18,3) NULL,
+        UnitPrice DECIMAL(18,2) NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.ColdRoomTemperatures', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.ColdRoomTemperatures (
+        ColdRoomTemperatureID BIGINT PRIMARY KEY,
+        ColdRoomSensorNumber INT NOT NULL,
+        RecordedWhen DATETIME2(7) NOT NULL,
+        Temperature DECIMAL(10,2) NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.ColdRoomTemperatures_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.ColdRoomTemperatures_Archive (
+        ColdRoomTemperatureID BIGINT NOT NULL,
+        ColdRoomSensorNumber INT NOT NULL,
+        RecordedWhen DATETIME2(7) NOT NULL,
+        Temperature DECIMAL(10,2) NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Colors', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Colors (
+        ColorID INT PRIMARY KEY,
+        ColorName NVARCHAR(20) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.Colors_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.Colors_Archive (
+        ColorID INT NOT NULL,
+        ColorName NVARCHAR(20) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.PackageTypes', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.PackageTypes (
+        PackageTypeID INT PRIMARY KEY,
+        PackageTypeName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.PackageTypes_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.PackageTypes_Archive (
+        PackageTypeID INT NOT NULL,
+        PackageTypeName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockGroups', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockGroups (
+        StockGroupID INT PRIMARY KEY,
+        StockGroupName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockGroups_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockGroups_Archive (
+        StockGroupID INT NOT NULL,
+        StockGroupName NVARCHAR(50) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockItemHoldings', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockItemHoldings (
+        StockItemID INT PRIMARY KEY,
+        QuantityOnHand INT NOT NULL,
+        BinLocation NVARCHAR(20) NOT NULL,
+        LastStocktakeQuantity INT NOT NULL,
+        LastCostPrice DECIMAL(18,2) NOT NULL,
+        ReorderLevel INT NOT NULL,
+        TargetStockLevel INT NOT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockItems', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockItems (
+        StockItemID INT PRIMARY KEY,
+        StockItemName NVARCHAR(100) NOT NULL,
+        SupplierID INT NOT NULL,
+        ColorID INT NULL,
+        UnitPackageID INT NOT NULL,
+        OuterPackageID INT NOT NULL,
+        Brand NVARCHAR(50) NULL,
+        Size NVARCHAR(20) NULL,
+        LeadTimeDays INT NOT NULL,
+        QuantityPerOuter INT NOT NULL,
+        IsChillerStock BIT NOT NULL,
+        Barcode NVARCHAR(50) NULL,
+        TaxRate DECIMAL(18,3) NOT NULL,
+        UnitPrice DECIMAL(18,2) NOT NULL,
+        RecommendedRetailPrice DECIMAL(18,2) NULL,
+        TypicalWeightPerUnit DECIMAL(18,3) NOT NULL,
+        MarketingComments NVARCHAR(MAX) NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        Photo VARBINARY(MAX) NULL,
+        CustomFields NVARCHAR(MAX) NULL,
+        Tags NVARCHAR(MAX) NULL,
+        SearchDetails NVARCHAR(MAX) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockItems_Archive', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockItems_Archive (
+        StockItemID INT NOT NULL,
+        StockItemName NVARCHAR(100) NOT NULL,
+        SupplierID INT NOT NULL,
+        ColorID INT NULL,
+        UnitPackageID INT NOT NULL,
+        OuterPackageID INT NOT NULL,
+        Brand NVARCHAR(50) NULL,
+        Size NVARCHAR(20) NULL,
+        LeadTimeDays INT NOT NULL,
+        QuantityPerOuter INT NOT NULL,
+        IsChillerStock BIT NOT NULL,
+        Barcode NVARCHAR(50) NULL,
+        TaxRate DECIMAL(18,3) NOT NULL,
+        UnitPrice DECIMAL(18,2) NOT NULL,
+        RecommendedRetailPrice DECIMAL(18,2) NULL,
+        TypicalWeightPerUnit DECIMAL(18,3) NOT NULL,
+        MarketingComments NVARCHAR(MAX) NULL,
+        InternalComments NVARCHAR(MAX) NULL,
+        Photo VARBINARY(MAX) NULL,
+        CustomFields NVARCHAR(MAX) NULL,
+        Tags NVARCHAR(MAX) NULL,
+        SearchDetails NVARCHAR(MAX) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        ValidFrom DATETIME2(7) NOT NULL,
+        ValidTo DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockItemStockGroups', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockItemStockGroups (
+        StockItemStockGroupID INT PRIMARY KEY,
+        StockItemID INT NOT NULL,
+        StockGroupID INT NOT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.StockItemTransactions', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.StockItemTransactions (
+        StockItemTransactionID INT PRIMARY KEY,
+        StockItemID INT NOT NULL,
+        TransactionTypeID INT NOT NULL,
+        CustomerID INT NULL,
+        InvoiceID INT NULL,
+        SupplierID INT NULL,
+        PurchaseOrderID INT NULL,
+        TransactionOccurredWhen DATETIME2(7) NOT NULL,
+        Quantity DECIMAL(18,3) NOT NULL,
+        LastEditedBy INT NOT NULL,
+        LastEditedWhen DATETIME2(7) NOT NULL
+    );
+END;
+GO
+
+IF OBJECT_ID('bronze.VehicleTemperatures', 'U') IS NULL
+BEGIN
+    CREATE TABLE bronze.VehicleTemperatures (
+        VehicleTemperatureID BIGINT PRIMARY KEY,
+        VehicleRegistration NVARCHAR(20) NOT NULL,
+        ChillerSensorNumber INT NOT NULL,
+        RecordedWhen DATETIME2(7) NOT NULL,
+        Temperature DECIMAL(10,2) NOT NULL,
+        FullSensorData NVARCHAR(1000) NULL,
+        IsCompressed BIT NOT NULL,
+        CompressedSensorData VARBINARY(MAX) NULL
+    );
+END;
+GO
+

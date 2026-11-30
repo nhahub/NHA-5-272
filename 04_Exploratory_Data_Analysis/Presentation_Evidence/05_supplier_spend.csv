@@ -1,0 +1,8 @@
+index,SupplierID,Orders,UnitsOrdered,OrderedNet,SupplierName,PaymentTermsLabel,SharePct,CumPct
+0,4,1055,91142279,679696728.0,"Fabrikam, Inc.",Monthly,71.8,71.8
+1,7,985,48626764,266856976.5,"Litware, Inc.",Monthly,28.19,99.98
+2,10,10,1256,78816.5,Northwind Electric Cars,Monthly,0.01,99.99
+3,12,5,1730,50820.0,The Phone Company,Monthly,0.01,100.0
+4,1,5,5076,25023.0,A Datum Corporation,Fortnightly,0.0,100.0
+5,5,13,1442,6489.0,Graphic Design Institute,Fortnightly,0.0,100.0
+6,2,1,57,313.5,"Contoso, Ltd.",Weekly,0.0,100.0

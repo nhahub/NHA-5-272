@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "calendarHeatmapVisualA1B2C3D4E5F6A7B8C9D0E1F2A3B4C5D6"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "power_bi_view48218373659818254.png",
+          "path": "power_bi_view48218373659818254.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view6253424761853847.png",
+          "path": "power_bi_view6253424761853847.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view8013973086389116318.png",
+          "path": "power_bi_view8013973086389116318.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view811133682331875472.png",
+          "path": "power_bi_view811133682331875472.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view813747704083700074.png",
+          "path": "power_bi_view813747704083700074.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view83715442346527388.png",
+          "path": "power_bi_view83715442346527388.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view85369837164275892.png",
+          "path": "power_bi_view85369837164275892.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view85656648546199917.png",
+          "path": "power_bi_view85656648546199917.png",
+          "type": "Image"
+        },
+        {
+          "name": "power_bi_view85660264133481036.png",
+          "path": "power_bi_view85660264133481036.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

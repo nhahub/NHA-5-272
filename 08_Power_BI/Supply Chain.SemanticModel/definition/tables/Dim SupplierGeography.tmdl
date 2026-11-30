@@ -1,0 +1,97 @@
+table 'Dim SupplierGeography'
+	lineageTag: 8158600e-4091-462d-ac8c-09b5e8eebf17
+
+	column CityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 065386d8-e498-4cf6-b638-e24cc93e5590
+		summarizeBy: none
+		sourceColumn: CityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		lineageTag: 6efb8e36-fc3e-4404-a63f-4966fb30c744
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f0b8227-b7e6-45e6-a8dd-70e78b65c3c6
+		summarizeBy: none
+		sourceColumn: StateProvinceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceName
+		dataType: string
+		lineageTag: 3a236733-ce98-4783-b9db-ac43c7b307eb
+		summarizeBy: none
+		sourceColumn: StateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritory
+		dataType: string
+		lineageTag: 5c47255a-7b66-4970-82f7-9d1d20a8da9e
+		summarizeBy: none
+		sourceColumn: SalesTerritory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 10c82f7b-a4cc-45fe-8eb9-0411a42bef7e
+		summarizeBy: none
+		sourceColumn: CountryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: 2e99970d-9ab3-41d4-a335-1310e909e228
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 25981a27-1efb-4d45-8219-58e8a0ba4f7c
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: a5b21533-1453-4656-ae94-ff49441add64
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subregion
+		dataType: string
+		lineageTag: b0663ccb-c61b-4328-a6e0-026e4eb652d1
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim SupplierGeography' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = #"Dim CustomerGeography"
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

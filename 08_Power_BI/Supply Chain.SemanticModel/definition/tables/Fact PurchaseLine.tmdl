@@ -1,0 +1,186 @@
+table 'Fact PurchaseLine'
+	lineageTag: 71ad087d-7ae7-4c29-9b4d-ae23dd1ec211
+
+	column PurchaseOrderLineID
+		dataType: int64
+		formatString: 0
+		lineageTag: fee7909f-b1b2-4449-ba13-89e87f5e9e2b
+		summarizeBy: count
+		sourceColumn: PurchaseOrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: b33041c0-75c6-4cab-a7de-0aa9d91818d0
+		summarizeBy: count
+		sourceColumn: PurchaseOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11afafe5-2d02-4b9e-af42-a64717863b2d
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ExpectedDeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41b95d5c-8a97-4dc4-ab2c-76104f0162c0
+		summarizeBy: none
+		sourceColumn: ExpectedDeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4861a6c7-869e-4d95-9fbf-cd843d2d50c0
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 15f1a520-61f4-4ed9-b558-b667857a9819
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: e9527ece-3cf7-49f1-a1f9-b91c40ad1c75
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemName
+		dataType: string
+		lineageTag: dc15eca1-c522-4704-b766-f51b8472e3cb
+		summarizeBy: none
+		sourceColumn: StockItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PackageTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 915f8d00-c79e-4d12-8249-e9a16087de7d
+		summarizeBy: count
+		sourceColumn: PackageTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderedUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: e0ff95c9-8ac8-42c5-b88d-2747a3708160
+		summarizeBy: sum
+		sourceColumn: OrderedUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: d23dad19-133f-462d-87a9-a664b2a41d3f
+		summarizeBy: sum
+		sourceColumn: ReceivedUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnreceivedUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: f11f4028-d259-4f1c-9179-80107cf8ab06
+		summarizeBy: sum
+		sourceColumn: UnreceivedUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderedValueNet
+		dataType: double
+		lineageTag: d5c9d1b5-daf5-4b9c-b97a-f735cfab4db2
+		summarizeBy: sum
+		sourceColumn: OrderedValueNet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReceivedValueNet
+		dataType: double
+		lineageTag: 1138b110-94e8-4e93-81e8-e70b0bc629fe
+		summarizeBy: sum
+		sourceColumn: ReceivedValueNet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnreceivedValueNet
+		dataType: double
+		lineageTag: 3f79b47a-367c-438e-8669-c38bced65d7f
+		summarizeBy: sum
+		sourceColumn: UnreceivedValueNet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualLeadDays
+		dataType: double
+		lineageTag: 748fd022-41b9-4bae-a1de-d50e2a0bf68c
+		summarizeBy: sum
+		sourceColumn: ActualLeadDays
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReceiptNotObservable
+		dataType: double
+		lineageTag: 8c4e591f-708b-4c09-936a-efc75a27a6c9
+		summarizeBy: sum
+		sourceColumn: ReceiptNotObservable
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsOpenOrder
+		dataType: double
+		lineageTag: d282edde-b6b1-4192-9d47-eb4386806707
+		summarizeBy: sum
+		sourceColumn: IsOpenOrder
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact PurchaseLine' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_PurchaseLine"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ReceiptNotObservable", type number}, {"IsOpenOrder", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

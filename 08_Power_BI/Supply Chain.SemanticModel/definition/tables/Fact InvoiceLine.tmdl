@@ -1,0 +1,229 @@
+table 'Fact InvoiceLine'
+	lineageTag: c93e7b4e-ac8e-44e0-8866-b756269441af
+
+	column InvoiceLineID
+		dataType: int64
+		formatString: 0
+		lineageTag: e22681d9-8d2a-4b1e-9cfc-439a2e90929d
+		summarizeBy: count
+		sourceColumn: InvoiceLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceID
+		dataType: int64
+		formatString: 0
+		lineageTag: f707d958-291b-4185-b34f-0410cfc9d6d4
+		summarizeBy: count
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fc379508-f92a-4971-b233-d74e0594ee4b
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: bdef3948-d0df-4336-932f-2bb6e2fbb5a9
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: f4704686-5425-4148-94e9-d0c5939b4aad
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 18d32f73-817f-416d-8283-6c705275d3e9
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedDeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9706a148-7a7a-450f-aec0-47aea050e120
+		summarizeBy: none
+		sourceColumn: ExpectedDeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LateDays
+		dataType: double
+		lineageTag: 35c0fa17-a575-4ab3-8d05-00f576ad283a
+		summarizeBy: sum
+		sourceColumn: LateDays
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsLate
+		dataType: double
+		lineageTag: 298718a9-731b-4d01-9c0c-e2b6e168a695
+		summarizeBy: sum
+		sourceColumn: IsLate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DeliveryNotObservable
+		dataType: double
+		lineageTag: d39f0afe-2885-4d85-bb45-727bbf68299f
+		summarizeBy: sum
+		sourceColumn: DeliveryNotObservable
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 73802745-a1be-45cc-990f-a990e91bfa20
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: f50e8bba-9f25-4c01-98c4-34d1d20d6589
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d3ca24b-9bfc-4640-81f7-65b2f62e1e8a
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExtendedPrice
+		dataType: double
+		lineageTag: 3d9a73db-8d51-40ab-abe6-826f00b9fe2d
+		summarizeBy: sum
+		sourceColumn: ExtendedPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TaxAmount
+		dataType: double
+		lineageTag: 9f34b32b-e537-4cd4-b4f3-96ff918db65b
+		summarizeBy: sum
+		sourceColumn: TaxAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BilledNet
+		dataType: double
+		lineageTag: b93828e3-9972-4ea0-93a9-c7375dc08ab2
+		summarizeBy: sum
+		sourceColumn: BilledNet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineProfit
+		dataType: double
+		lineageTag: 50560229-c1ee-4281-837b-695b00484a66
+		summarizeBy: sum
+		sourceColumn: LineProfit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsLossLine
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9e7a1de4-cd00-4a52-bbdc-7cb21fe7e880
+		summarizeBy: none
+		sourceColumn: IsLossLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 241100a1-e901-426b-9314-48a64c58c736
+		summarizeBy: count
+		sourceColumn: SalespersonPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Late Bucket' =
+			
+			SWITCH(
+			    TRUE(),
+			    'Fact InvoiceLine'[IsLate] <> 1, BLANK(),
+			    'Fact InvoiceLine'[LateDays] <= 7, "1-7",
+			    'Fact InvoiceLine'[LateDays] <= 30, "8-30",
+			    'Fact InvoiceLine'[LateDays] <= 365, "31-365",
+			    ">365"
+			)
+		lineageTag: 40be052f-3136-45fc-b379-9548b0880a0e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Margin Band' =
+			
+			VAR _m = DIVIDE ( 'Fact InvoiceLine'[LineProfit], 'Fact InvoiceLine'[BilledNet] )
+			RETURN
+			    SWITCH ( TRUE (),
+			        _m < 0, "Loss",
+			        _m <= 0.2, "0-20%",
+			        _m <= 0.4, "20-40%",
+			        _m <= 0.6, "40-60%",
+			        ">60%"
+			    )
+		lineageTag: 404746d6-5afc-4d29-90cb-85aa502f22f4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact InvoiceLine' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_InvoiceLine"]}[Data],
+				  #"Merged queries" = Table.NestedJoin(#"Navigation 1", {"InvoiceID"}, #"silver Invoices", {"InvoiceID"}, "silver Invoices", JoinKind.LeftOuter),
+				  #"Expanded silver Invoices" = Table.ExpandTableColumn(#"Merged queries", "silver Invoices", {"SalespersonPersonID"}, {"SalespersonPersonID"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded silver Invoices", {{"IsLate", type number}, {"DeliveryNotObservable", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

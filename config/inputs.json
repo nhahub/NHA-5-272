@@ -1,0 +1,9 @@
+{
+  "omar_project": "../DEPI_Graduation_Project_WideWorldImporters",
+  "ahmed_reference": "../_Incoming/Ahmed_SupplyChain/extracted/Smart Supply Chain Intelligence & Analytics Platform/supply chain analysis",
+  "source_server": "OMAR\\SQLEXPRESS",
+  "source_database": "WideWorldImporters",
+  "candidate_database": "WWI_Unified_Candidate",
+  "database_write_approval": false,
+  "team_approval": false
+}

@@ -1,0 +1,17 @@
+table 'Bridge Steps'
+	lineageTag: 6978549e-0ce3-459e-88ee-2fc07a89b61f
+
+	column Step
+		lineageTag: cca50039-a7ff-4484-b8ed-12b53275f94a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bridge Steps' = calculated
+		mode: import
+		source = DATATABLE ( "Step", STRING, { { "Billed" }, { "Cost" }, { "Profit" } } )
+
+	annotation PBI_Id = 14a52f924d2a4ea783ede2e5d3dfc9e9
+

@@ -1,0 +1,18 @@
+table Components
+	lineageTag: 287d221f-ec20-4cfa-a7cd-aec181c97362
+
+	column Value
+		formatString: 0
+		lineageTag: f90bfd71-764c-4787-be27-9d38aacf4a40
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Components = calculated
+		mode: import
+		source = { BLANK() }
+
+	annotation PBI_Id = 52f4c469391745ee88302b870d6c3e3e
+

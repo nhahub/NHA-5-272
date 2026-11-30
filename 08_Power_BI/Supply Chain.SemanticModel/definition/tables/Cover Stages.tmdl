@@ -1,0 +1,28 @@
+table 'Cover Stages'
+	lineageTag: aebb4fc9-f9e1-4879-bf82-fd8c127dbb59
+
+	column Stage
+		lineageTag: a7c04f81-5337-4b6a-80f2-eb83455cdb2e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: 2b1ddce5-cd40-4d49-ab4a-161cb6d7b679
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cover Stages' = calculated
+		mode: import
+		source =
+				DATATABLE ( "Stage", STRING, "Sort", INTEGER,
+				    { { "All Items", 1 }, { ">1 Year", 2 }, { ">3 Years", 3 }, { ">6 Years", 4 } } )
+
+	annotation PBI_Id = 375c2d3ae06140be8ec98226e1afa8f9
+

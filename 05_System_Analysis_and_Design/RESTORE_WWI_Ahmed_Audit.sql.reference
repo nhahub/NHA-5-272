@@ -1,0 +1,46 @@
+-- PREPARED ONLY. NOT EXECUTED. Requires separate explicit restore approval.
+-- Recheck SHA-256 0bc88ec290a8206c3177eb6686e4658faa1ab7e83fe32cdbb69d4a00c23d7d10 in PowerShell immediately before an approved run.
+-- Run the entire single batch; do not execute a selected RESTORE statement alone.
+USE [master];
+SET NOCOUNT ON;
+SET IMPLICIT_TRANSACTIONS OFF;
+DECLARE @ExecutionApproved bit = 0;
+IF @ExecutionApproved <> 1
+    THROW 51000, 'Restore is not approved. Stop and obtain explicit approval.', 1;
+IF UPPER(CONVERT(nvarchar(128), SERVERPROPERTY('ServerName'))) <> N'OMAR\SQLEXPRESS'
+    THROW 51001, 'Unexpected SQL Server instance.', 1;
+IF @@TRANCOUNT <> 0
+    THROW 51002, 'Restore must not run inside a transaction.', 1;
+IF DB_ID(N'WWI_Ahmed_Audit') IS NOT NULL
+    THROW 51003, 'Target database exists. Do not overwrite it.', 1;
+IF EXISTS (SELECT 1 FROM sys.master_files WHERE physical_name IN (N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit.mdf', N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf'))
+    THROW 51004, 'Target path is registered to an existing database.', 1;
+IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit.mdf')
+               WHERE file_exists = 0 AND file_is_a_directory = 0 AND parent_directory_exists = 1)
+    THROW 51005, 'Data destination is occupied, inaccessible or missing its parent.', 1;
+IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf')
+               WHERE file_exists = 0 AND file_is_a_directory = 0 AND parent_directory_exists = 1)
+    THROW 51006, 'Log destination is occupied, inaccessible or missing its parent.', 1;
+IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse') WHERE file_exists = 1)
+    THROW 51007, 'Backup file is not visible to SQL Server.', 1;
+
+BEGIN TRY
+RESTORE VERIFYONLY
+FROM DISK = N'E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse'
+WITH FILE = 1,
+     MOVE N'SupplyChainWarehouse' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit.mdf',
+     MOVE N'SupplyChainWarehouse_log' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf',
+     STOP_ON_ERROR;
+
+RESTORE DATABASE [WWI_Ahmed_Audit]
+FROM DISK = N'E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse'
+WITH FILE = 1,
+     MOVE N'SupplyChainWarehouse' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit.mdf',
+     MOVE N'SupplyChainWarehouse_log' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf',
+     RECOVERY, STOP_ON_ERROR, STATS = 10;
+END TRY
+BEGIN CATCH
+    THROW;
+END CATCH;
+-- No post-restore ETL, owner/permission changes, automatic cleanup or database option changes.
+-- Stop on any error. Do not automatically drop partial artifacts or retry with overwrite options.

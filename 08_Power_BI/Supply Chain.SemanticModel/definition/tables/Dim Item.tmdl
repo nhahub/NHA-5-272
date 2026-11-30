@@ -1,0 +1,260 @@
+table 'Dim Item'
+	lineageTag: bbcb17b5-b17b-49e4-85d0-20b13f01e3a7
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: a58b95f6-2933-4821-b45d-0f9c0506f442
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemName
+		dataType: string
+		lineageTag: f289b22f-ef8e-4fb0-8148-c8e9c6c4c47c
+		summarizeBy: none
+		sourceColumn: StockItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: b8d73dfd-1a8c-4047-9f2f-17a6a22e4e29
+		summarizeBy: count
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 19531b83-0586-4639-84ba-ae4ea6d1be9b
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 71549745-5385-487d-8823-577fcb61d918
+		summarizeBy: count
+		sourceColumn: ColorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColorName
+		dataType: string
+		lineageTag: dca81d3e-8dfa-4db4-8fec-8695fbbee26c
+		summarizeBy: none
+		sourceColumn: ColorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: ff4d22dd-e087-42c3-8974-a319e2319170
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: b1aa53af-021f-48ee-95f6-a8767c01b3d6
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPackageID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ae95a14-da00-4246-b4f9-74fa128115f2
+		summarizeBy: count
+		sourceColumn: UnitPackageID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPackageName
+		dataType: string
+		lineageTag: 961d084b-14eb-4dce-a40d-72b4c6cb643d
+		summarizeBy: none
+		sourceColumn: UnitPackageName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OuterPackageID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4efe69ef-f3cc-45db-b448-42bf3d599ad7
+		summarizeBy: count
+		sourceColumn: OuterPackageID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OuterPackageName
+		dataType: string
+		lineageTag: 0fe77e4a-a86d-4f63-9b4d-b176b78a20e0
+		summarizeBy: none
+		sourceColumn: OuterPackageName
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityPerOuter
+		dataType: int64
+		formatString: 0
+		lineageTag: ad1cef69-76b4-4586-aa52-443091f6faed
+		summarizeBy: sum
+		sourceColumn: QuantityPerOuter
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadTimeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 32ca8121-4537-434d-9c40-def5bf599d24
+		summarizeBy: sum
+		sourceColumn: LeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsChillerStock
+		dataType: double
+		lineageTag: c5bcba37-f89e-4571-877e-43d8aa574fab
+		summarizeBy: sum
+		sourceColumn: IsChillerStock
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 1eb801ab-6246-4440-8e8c-14c3fdb2a1ff
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecommendedRetailPrice
+		dataType: double
+		lineageTag: d14d8308-44d0-451c-8620-d20bbe8763ad
+		summarizeBy: sum
+		sourceColumn: RecommendedRetailPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CountryOfManufacture
+		dataType: string
+		lineageTag: 7c3f293f-537c-47f8-819b-95ca01a37029
+		summarizeBy: none
+		sourceColumn: CountryOfManufacture
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityOnHand
+		dataType: int64
+		formatString: 0
+		lineageTag: e3210a03-9db1-4245-81c1-77eaa2350ce4
+		summarizeBy: sum
+		sourceColumn: QuantityOnHand
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastCostPrice
+		dataType: double
+		lineageTag: 7babd3cd-874a-4703-a842-5185dca7e0a8
+		summarizeBy: sum
+		sourceColumn: LastCostPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockValueAtCost
+		dataType: double
+		lineageTag: 4838d888-6ff3-418c-89e0-64d0a3ce249b
+		summarizeBy: sum
+		sourceColumn: StockValueAtCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitMargin
+		dataType: double
+		lineageTag: c8ceef3e-46f5-4d4b-a6f0-5d5c6de9c54c
+		summarizeBy: sum
+		sourceColumn: UnitMargin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReorderLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 40ead725-1267-4e34-bc78-cc403d4399de
+		summarizeBy: sum
+		sourceColumn: ReorderLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetStockLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: b6747014-76fa-4ee1-a23a-b2c2fdaf9c0d
+		summarizeBy: sum
+		sourceColumn: TargetStockLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtOrBelowReorderLevel
+		dataType: double
+		lineageTag: d845f9a1-d01a-4ccd-b350-3b992d1be6a7
+		summarizeBy: sum
+		sourceColumn: AtOrBelowReorderLevel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockGroupNames
+		dataType: string
+		lineageTag: e91f23eb-7d55-45ed-af49-b8375c6f06ba
+		summarizeBy: none
+		sourceColumn: StockGroupNames
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cover Band' =
+			VAR _units = 'Dim Item'[QuantityOnHand]
+			VAR _demand = CALCULATE ( SUM ( 'Fact OrderLine'[Quantity] ) ) / 41
+			VAR _y = DIVIDE ( _units, _demand * 12 )
+			RETURN
+			    SWITCH ( TRUE (), _y <= 1, "0-1", _y <= 3, "1-3", _y <= 6, "3-6", ">6" )
+		lineageTag: 784a2038-f945-4cc5-ab99-dbbad7e7ba57
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Item' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_ItemMaster"]}[Data],
+				  #"Marked key columns" = Table.AddKey(#"Navigation 1", {"StockItemID"}, false),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Marked key columns", {{"IsChillerStock", type number}, {"AtOrBelowReorderLevel", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+table 'Dim StockGroup'
+	lineageTag: 29ff4c36-3457-4bb0-a03f-e5f7689eb5e8
+
+	column StockGroupID
+		dataType: int64
+		formatString: 0
+		lineageTag: 66281829-4899-43c3-b32b-d9984550c083
+		summarizeBy: none
+		sourceColumn: StockGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockGroupName
+		dataType: string
+		lineageTag: 99a03737-8634-4e44-ae3c-4bd14d6ed3a0
+		summarizeBy: none
+		sourceColumn: StockGroupName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 08db2bb6-d028-43c9-89f6-a98c75262912
+		summarizeBy: none
+		sourceColumn: ItemCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsEmptyGroup
+		dataType: double
+		lineageTag: ba58071e-3ef3-49f1-bec1-0094fa39b702
+		summarizeBy: none
+		sourceColumn: IsEmptyGroup
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dim StockGroup' = m
+		mode: import
+		queryGroup: gold
+		source =
+				let
+				  Source = Sql.Database("LAPTOP-E4ARJT5V\SQLEXPRESS", "SupplyChainWarehouse"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "vw_StockGroups"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"IsEmptyGroup", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
