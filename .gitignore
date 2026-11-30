@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------
 # WWI Supply Chain Analytics - Git ignore rules
-# This workspace is not yet a Git repository; these rules prepare it.
+# Publication rules for the project workspace and official repository.
 # Scope is deliberately narrow: deliverables (.md, .ipynb, .py, .sql.reference,
 # .docx, .pdf, PBIP/TMDL/PBIR) stay eligible unless listed here.
 # ---------------------------------------------------------------
@@ -78,4 +78,6 @@ GEMINI.md
 **/.agents/
 _Validation/
 *.tmp
-`n# Office temporary lock files`n~$*
+
+# Office temporary lock files
+~$*
