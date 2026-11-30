@@ -4,7 +4,7 @@ The owner refreshed the renamed trial in Desktop. Its live engine matched the re
 
 The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
 
-**30 November 2026. The packaged import is ready for the offline presentation.** Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop. Develop in `08_Power_BI/Supply Chain.pbip`. Both open on Main Page. The local refresh passed. GitHub publication of this cutover awaits approval.
+**30 November 2026. The packaged import is ready for the offline presentation.** Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop. Develop in `08_Power_BI/Supply Chain.pbip`. Both open on Main Page. The local refresh passed. The cutover was published to [the official DEPI repository](https://github.com/nhahub/NHA-5-272), branch `main`, commit `548418270a0fb3e9c76eaadac673ce20d9f5d9a0`.
 
 ## Current release: all 71 measures in Model Measures
 
@@ -37,15 +37,15 @@ The disconnected table has one hidden placeholder column. Its 57 analytical meas
 
 ## Refresh dependency
 
-The connection is `LAPTOP-E4ARJT5V\SQLEXPRESS` / `SupplyChainWarehouse`. The 14 direct import partitions select 11 Gold views and three Silver tables. Supporting expressions declare nine additional source objects. The archived warehouse catalog contains all 23 named objects. The catalog and the successful November 9 restore into `OMAR\SQLEXPRESS` / `WWI_Ahmed_Audit` establish a candidate for testing. Current SQL permissions, column types and query execution still require live verification.
+The release connection is `OMAR\SQLEXPRESS` / `SupplyChainWarehouse`. The 14 direct import partitions select 11 Gold views and three Silver tables. Supporting expressions declare nine additional source objects. The archived warehouse catalog contains all 23 named objects. The local Desktop refresh is recorded as passed above; that does not document a restricted-principal permission preflight or prove a reproducible OLTP rebuild. The November 9 restore into `WWI_Ahmed_Audit` remains historical evidence, not the current report endpoint.
 
-The extensionless `data/final/SupplyChainWarehouse` file in Ahmed's original and the extracted incoming copy both measure 451,608,576 bytes. Both match the recorded SHA-256 `0bc88ec290a8206c3177eb6686e4658faa1ab7e83fe32cdbb69d4a00c23d7d10`. No restore is needed to investigate the existing audit database. Once a restricted read-only principal is available, verify all 23 object and column contracts in the existing audit database. In a disposable report copy, point all SQL references to that verified instance and database, refresh, then reconcile grains, KPIs and Stock Group. Retain the delivered PBIX throughout.
+The extensionless `data/final/SupplyChainWarehouse` backup in Ahmed's deliverables measures 451,608,576 bytes and matches SHA-256 `0bc88ec290a8206c3177eb6686e4658faa1ab7e83fe32cdbb69d4a00c23d7d10`. Recorded evidence shows it was restored without `REPLACE` as `WWI_Cleaning_Test`; the cutover record identifies database ID 12 as `SupplyChainWarehouse` after the rename. This is a backup-based setup, not a verified clean rebuild from `WideWorldImporters`. The checked-in implementation references target the active warehouse, and the candidate Silver loader remains blocked. The local Power BI Desktop refresh is recorded as passed above; a restricted-principal, repeatable source-to-Bronze rebuild remains **NOT TESTED**. See [technical documentation §6](../docs/TECHNICAL_DOCUMENTATION.md#6-warehouse-and-gold-layer).
 
 ## Manual acceptance and publication
 
 On a disposable PBIX, Ctrl+click each Main Page tile and its return button. Open and close each remaining analytical page's filter overlay through the on-canvas buttons. Confirm that the intended page and overlay appear, the report remains usable and clear restores the baseline. Record results by page. The adopted report defines zero drillthrough pages. The earlier two-drillthrough checklist belongs to the retired implementation.
 
-Publication awaits team approval for the embedded presentation assets, imported data and official repository handoff. The team checklist also tracks the presentation rehearsal and instructor infographic handover. Keep local caches, source backups, private tooling and personal assets out of any unreviewed publication.
+The requested repository handoff completed on 30 November 2026 (branch `main`, commit `548418270a0fb3e9c76eaadac673ce20d9f5d9a0`). Publication does not by itself establish team-wide approval of the project scope or semantic model; `config/inputs.json` continues to record `team_approval: false`. The team checklist still tracks the presentation rehearsal and instructor infographic handover. Keep local caches, source backups, private tooling and personal assets out of future unreviewed publications.
 
 ## Previous release rollback and evidence
 

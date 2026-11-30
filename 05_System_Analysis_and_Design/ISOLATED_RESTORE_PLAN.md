@@ -1,4 +1,6 @@
-# Isolated restore plan ? Phase 2 prepared, execution requires approval
+# Historical isolated restore plan
+
+This document records the earlier audit-copy procedure. The active report uses `OMAR\SQLEXPRESS` and database `SupplyChainWarehouse`.
 
 ## Current decision boundary
 

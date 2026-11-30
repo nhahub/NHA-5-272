@@ -45,7 +45,7 @@ The project is in the regular **DEPI** programme (Professional Data Analyst trac
 1. **Week 21 vs 4 Dec 2026.** *Plan.png*, the earlier *R5 – Project Documentation* and the Instructions PDF give the final presentation as "Week No. 21" only. No official file states which calendar week that is. Ask the instructor for the exact discussion date; it may differ from the 4 Dec document deadline.
 2. **Earlier guideline version has no dates.** The earlier *R5 – Project Documentation* lists week numbers only (Planning W5, Instructor Review W7, Requirements W9–10, Analysis & Design from W12, Final W21). It also names section 2 "Lecturer Review" where the latest version says "Literature Review". The deliverable lists are otherwise the same. The **Last Updates** version prevails.
 3. **Infographic.** The announcement says it must be delivered to the instructor *before the discussion date*. No fixed date and no submission channel (GitHub or direct) is stated. Deliver it by 4 Dec at the latest and ask the instructor about the channel.
-4. **Passed deadlines (16 Oct, 6 Nov).** The documents exist locally. Whether they were uploaded to the official repository on time **cannot be verified** from this workspace; nothing has been pushed from here.
+4. **Passed deadlines (16 Oct, 6 Nov).** The documents exist locally. Their original on-time upload history remains **unverified**. The validated cutover was later published to the official repository on 30 Nov 2026 (branch `main`, commit `548418270a0fb3e9c76eaadac673ce20d9f5d9a0`); this does not establish when earlier documents were uploaded.
 5. **Not fully re-read this session.** *Project Documentation With Info-Graph* could not be text-extracted on 24 Nov. Its requirement list was reviewed in an earlier session and is cited in the SAD document.
 
 ---
@@ -90,7 +90,7 @@ Status values: **Done** · **Done (new)** = created or updated 24 Nov 2026 · **
 | Database | Packaged import in `08_Power_BI/Supply Chain.pbix`; upstream SQL definitions in phase 06 | Local warehouse refresh passed in the renamed trial. |
 | Power BI report | `08_Power_BI/Supply Chain.pbix` | Adopted import verified; refresh passed and remaining on-canvas navigation checks are outstanding |
 | README: installation, requirements, configuration, execution | `README.md` | Done (updated 24 Nov: 71 measures, status, documentation index) |
-| Version control on GitHub; branching; commits | Official team repository in the Skills Dynamix organisation, uploaded by the Team Leader | **Team action**: not uploaded (by instruction, no push yet) |
+| Version control on GitHub; branching; commits | Official team repository in the Skills Dynamix organisation | Validated cutover published on 30 Nov 2026 (branch `main`, commit `548418270a0fb3e9c76eaadac673ce20d9f5d9a0`); earlier upload history remains unverified |
 | Executable / deployment link | — | Not applicable (local Power BI); optionally publish to Power BI Service |
 
 ### §6 Testing & Quality Assurance
@@ -118,7 +118,7 @@ Status values: **Done** · **Done (new)** = created or updated 24 Nov 2026 · **
 | 1 | Confirm with the instructor:<br>• which deadline column applies;<br>• the exact Week-21 discussion date;<br>• the infographic channel;<br>• whether a class diagram is expected. | Removes every unconfirmed date above | Team Leader |
 | 2 | On a disposable submission PBIX, test the remaining on-canvas navigation buttons and filter overlays. Record results by page in the final integration record. | Presentation acceptance | Power BI & DAX owner |
 | 3 | Record the team approval of the scope, cleaning rules and semantic model. Use the adopted submission PBIX in phase 08. | Before 30 Nov | Team Leader |
-| 4 | Upload the deliverables to the official team GitHub repository. `.gitignore` already excludes the private and local files: `.claude/`, `AGENTS.md`, `.remember/`, `Reference_Materials/`, source `.bak`/CSV, and the loose WhatsApp screenshots in the root. Decide whether the Welcome-page photo and names may be published. | "All documents should be uploaded to GitHub." §5 is due 30 Nov; the rest by 4 Dec | Team Leader |
+| 4 | Confirm the official team GitHub publication and retain its release reference. The validated handoff was published on 30 Nov 2026; no further upload is implied by that completed handoff. Team-wide approval of project scope and semantic model remains separate. | "All documents should be uploaded to GitHub." §5 is due 30 Nov; the rest by 4 Dec | Team Leader |
 | 6 | Hand the infographic to the instructor. | Before the discussion | Team Leader |
 | 7 | Rehearse the presentation. Each member presents their own responsibility, which the final evaluation requires. | Week 21 | Full team |
 | 8 | Optional: a short video demo of the report. | Optional §7 item | Any member |

@@ -2,8 +2,6 @@
 
 The owner refreshed the renamed trial in Desktop. Its live engine matched the release baseline for all 213 measure results (71 measures in three contexts), all 27 table counts, 32 relationships and eight measure folders. Mugs billed 3,172,130.00. Mugs and Novelty Items together billed 34,880,309.65 across 91 distinct items.
 
-
-
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md).
 
 DEPI graduation project. This document describes the solution **as implemented**. Evidence levels:
@@ -43,7 +41,7 @@ See [actual DAX definitions](../08_Power_BI/MEASURES.md) and [CSV reconciliation
 
 ## 3. Architecture
 
-WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
+The report uses `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The recorded current setup is backup-based, not a demonstrated fresh build from `WideWorldImporters`; see [warehouse provenance and SQL status](#6-warehouse-and-gold-layer). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
 
 ## 4. Source data
 | Item | Location | Notes |
@@ -51,7 +49,7 @@ WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imp
 | OLTP source | `WideWorldImporters` (Full sample) | Protected; never written |
 | 16 CSV exports | `00_Source_Data/CSV_Exports/` | NULL is `\N`; read as UTF-8-SIG; IDs are text. `Data_Dictionary.md` and `Customer_Export_Addendum.md` included. CSVs are not stored in Git |
 | Database backups | `00_Source_Data/*.bak` | Local only, not stored in Git |
-| Profiling | `02_Data_Understanding/` | Profiling notebooks, plus 11 profiling SQL scripts (`*.sql.reference`) |
+| Profiling | `02_Data_Understanding/` | Profiling notebooks, 11 read-only SQL scripts; see [section 6](#6-warehouse-and-gold-layer) |
 | Exploratory analysis | `04_Exploratory_Data_Analysis/EDA/` | 7 notebooks plus `eda_common.py`. They depend on the planned `WWI_Unified_Candidate` database and are blocked until it exists |
 
 ## 5. Cleaning and ETL
@@ -70,6 +68,23 @@ WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imp
 ## 6. Warehouse and Gold layer
 
 The retained warehouse SQL is under `06_ETL_and_Data_Warehouse/sql`. See [partition lineage](../08_Power_BI/README.md).
+
+The `.sql.reference` suffix is the repository's reference-only convention: it marks preserved SQL source that is not approved for direct execution. It is not a SQL Server restriction or a security control. Static review only; no script was executed.
+
+The current local warehouse is backup-based. The recorded backup is Ahmed's extensionless `data/final/SupplyChainWarehouse` file (451,608,576 bytes; SHA-256 `0bc88ec290a8206c3177eb6686e4658faa1ab7e83fe32cdbb69d4a00c23d7d10`). Validation evidence records a no-`REPLACE` restore as `WWI_Cleaning_Test`; the cutover record then identifies database ID 12 as `SupplyChainWarehouse` after the rename. This is the documented lineage, not evidence that the checked-in SQL scripts performed a clean source-to-report rebuild. The backup remains outside the publication workspace.
+
+| Classification | Files | Static role and status |
+|---|---|---|
+| Warehouse implementation candidates | `ddl_bronze_layer.sql.reference`, `loading_data_to_bronze.sql.reference`, `ddl_silver_layer.sql.reference`, `gold_layer.sql.reference` under `06_ETL_and_Data_Warehouse/sql/data warehouse/` | Source-preserved layer scripts, not an approved or verified full rebuild. Bronze and Silver DDL create missing tables; the Bronze loader inserts from `WideWorldImporters`; Gold drops and recreates 18 views. |
+| Profiling validation | 11 scripts in `02_Data_Understanding/sql/read_only/` | Static review found SELECT-only queries. The original reference copies are preserved in the local archive. Any execution still requires the approved read-only workflow and data-handling review. |
+| Historical/prepared restore | `05_System_Analysis_and_Design/RESTORE_WWI_Ahmed_Audit.sql.reference` and `06_ETL_and_Data_Warehouse/sql/restore_cleaning_test.sql.reference` | Prepared, guarded restore references for isolated audit/test targets; their headers say they were not executed. They contain `RESTORE DATABASE` and are not warehouse rebuild scripts. Keep them isolated and reference-only. |
+| Exploratory | `02_Data_Understanding/Overview.sql` | Ad hoc SELECT inventory queries, not an implementation script. |
+
+### Rebuild status and file organization
+
+The four warehouse implementation references all select the existing `SupplyChainWarehouse`; they do not provision a database or schemas. The Bronze loader writes rows, and its empty-table checks are not a complete recovery contract for an interrupted or externally modified load. The Gold script drops and recreates 18 views. The approved candidate ETL remains isolated and guarded; it is not a production Silver writer. No end-to-end OLTP rebuild procedure is currently approved or verified.
+
+The candidate transformation evidence is a technical test, not approval to replace the authoritative Silver layer. Its documented comparison includes a `PackageTypes` normalization (`Tub ` to `Tub`) that differs from the restored baseline. No production Silver loader or transformation pipeline was added in this review.
 
 ## 7. Semantic model and report
 
@@ -113,6 +128,3 @@ The retained warehouse SQL is under `06_ETL_and_Data_Warehouse/sql`. See [partit
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.
 
-## Historical refresh assessment before cutover
-
-The archive contains the extensionless warehouse backup and evidence of its earlier restore as `OMAR\SQLEXPRESS` / `WWI_Ahmed_Audit`. The model declares 14 direct SQL imports plus nine supporting SQL queries. All 23 object names occur in the recorded warehouse catalog. Endpoint access and a fresh refresh using a restricted principal remain unverified. See [release evidence](../07_Testing_and_Validation/FINAL_INTEGRATION.md).

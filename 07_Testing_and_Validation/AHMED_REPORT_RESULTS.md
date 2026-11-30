@@ -1,5 +1,7 @@
 # Adopted Power BI validation — 28 November 2026
 
+Historical results from the 28 November snapshot. See the [final integration record](FINAL_INTEGRATION.md) for the submitted release.
+
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](FINAL_INTEGRATION.md). The dated entries below record earlier runs and superseded blockers.
 
 | Check | Result | Evidence |

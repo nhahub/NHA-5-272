@@ -11,6 +11,6 @@ The first four sections of the DEPI Project Documentation Guidelines. Sections 1
 | 3. Requirements Gathering | [04_Requirements_Gathering.docx](3_Requirements_Gathering/04_Requirements_Gathering.docx) | Problem and objectives, stakeholder analysis, user stories, functional and non-functional requirements, use cases, metric constraints |
 | 4. System Analysis & Design | [04_System_Analysis_and_Design.docx](4_System_Analysis_and_Design/04_System_Analysis_and_Design.docx) / [PDF](4_System_Analysis_and_Design/04_System_Analysis_and_Design.pdf) | Requirements, ERD, Bronze/Silver/Gold design, data flows, isolated ETL evidence and pending business decisions |
 
-Sections 1–3 retain the original file numbers. The new 04 prefix refers to guideline Section 4. Technical validation does not imply team approval of the cleaned dataset or final semantic model. Power BI and production deployment remain future work.
+Sections 1–3 retain the original file numbers. The new 04 prefix refers to guideline Section 4. Technical validation does not imply team approval of the cleaned dataset or final semantic model. The published Power BI report is available in the [Power BI directory](../08_Power_BI/). Production deployment remains outside the recorded release.
 
 **Instructor feedback:** the instructor approved the project topic. No written evaluation or grading breakdown has been received yet, and the Literature Review says so rather than inventing one.

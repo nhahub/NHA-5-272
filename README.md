@@ -1,9 +1,5 @@
 # Wide World Importers: Supply Chain Analytics
 
-For a teammate?s local instance, open a working copy in Power BI Desktop. Under **File ? Options and settings ? Data source settings ? Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home ? Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
-
-
-
 All 71 measures are organized in Model Measures, including 14 in the UI Measures display folder.
 
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](07_Testing_and_Validation/FINAL_INTEGRATION.md).
@@ -14,18 +10,18 @@ Open the [final Power BI report](08_Power_BI/Supply%20Chain.pbix). [Model and va
 
 ## Solution overview
 
-WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imported Power BI model. The local warehouse is `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
+The report uses the local `SupplyChainWarehouse` on `OMAR\SQLEXPRESS` (database ID 12). Its recorded setup is backup-based: Ahmed's warehouse backup was restored as `WWI_Cleaning_Test`, then the database was renamed for the cutover. The checked-in SQL references do not constitute a verified from-OLTP rebuild. See [warehouse and Gold-layer notes](docs/TECHNICAL_DOCUMENTATION.md#6-warehouse-and-gold-layer). The authoritative model uses 14 direct SQL imports and nine supporting queries. The development PBIP and submission PBIX both reopened successfully on this connection.
 
 ## Repository structure
 | Folder | Contents |
 |---|---|
 | `00_Source_Data/` | 16 CSV exports, data dictionary and customer addendum (existing sample CSV exports are retained in the official repository; database backups remain local) |
 | `01_Project_Planning_and_Documentation/` | Proposal, project plan, team roles, requirements gathering, literature and lecturer review; project status |
-| `02_Data_Understanding/` | Profiling notebooks and profiling SQL scripts |
+| `02_Data_Understanding/` | Profiling notebooks and 11 read-only SQL scripts |
 | `03_Data_Cleaning/` | Candidate cleaning pipeline (`candidate/`) and the independent CSV cleaning reference |
 | `04_Exploratory_Data_Analysis/` | EDA notebooks (blocked until the planned unified database exists) |
 | `05_System_Analysis_and_Design/` | System Analysis & Design document (`.docx` / `.pdf`) and the test-database restore plan |
-| `06_ETL_and_Data_Warehouse/` | Connection classes and Bronze/Silver/Gold SQL scripts |
+| `06_ETL_and_Data_Warehouse/` | Connection classes and Bronze/Silver/Gold SQL references; current warehouse provenance and limitations are in [technical documentation, section 6](docs/TECHNICAL_DOCUMENTATION.md#6-warehouse-and-gold-layer) |
 | `07_Testing_and_Validation/` | Test plan and results, provenance hashes, integrity tests |
 | `08_Power_BI/` | Ahmed’s development PBIP, submission PBIX and model documentation |
 | `09_Final_Presentation_and_Reports/` | Final presentation, infographic and user manual |
@@ -41,10 +37,10 @@ WideWorldImporters → SupplyChainWarehouse (Bronze → Silver → Gold) → imp
 
 ## Installation and configuration
 
-Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
+For a teammate's local instance, open a working copy in Power BI Desktop. Under **File > Options and settings > Data source settings > Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home > Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
 
 ## Running the project
-Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
+The submission PBIX contains an imported dataset for offline presentation. The project does not currently provide an approved, verified procedure to rebuild the warehouse from the OLTP source. Run only the offline checks below unless a separate database operation is explicitly approved.
 
 **Run the offline tests** from the project root:
 ```powershell

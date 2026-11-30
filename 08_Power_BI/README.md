@@ -1,8 +1,6 @@
 # Ahmed’s final Power BI report
 
-For a teammate?s local instance, open a working copy in Power BI Desktop. Under **File ? Options and settings ? Data source settings ? Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home ? Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
-
-
+For a teammate's local instance, open a working copy in Power BI Desktop. Under **File > Options and settings > Data source settings > Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home > Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
 
 Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md).
 
@@ -86,6 +84,3 @@ Bronze, Silver and Gold SQL definition files in phase 06 match Ahmed’s supplie
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.
 
-## Historical refresh assessment before cutover
-
-The archive contains the extensionless warehouse backup and evidence of its earlier restore as `OMAR\SQLEXPRESS` / `WWI_Ahmed_Audit`. The model declares 14 direct SQL imports plus nine supporting SQL queries. All 23 object names occur in the recorded warehouse catalog. Endpoint access and a fresh refresh using a restricted principal remain unverified. See [release evidence](../07_Testing_and_Validation/FINAL_INTEGRATION.md).

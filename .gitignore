@@ -81,3 +81,8 @@ _Validation/
 
 # Office temporary lock files
 ~$*
+
+# Local profiling originals and manual cutover comparison
+/02_Data_Understanding/sql/*.sql.reference
+/test.sql
+/docs/workflow-diagram.md

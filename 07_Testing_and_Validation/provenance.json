@@ -10,7 +10,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\01_Structural_Profiling.sql",
     "source_sha256": "5e755dc7f9f512ea10340abdb599c365f924ed476b77f50a7c67c41edf1ab63a",
-    "location": "02_Data_Understanding/sql/01_Structural_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/01_Structural_Profiling.sql",
     "current_sha256": "5e755dc7f9f512ea10340abdb599c365f924ed476b77f50a7c67c41edf1ab63a",
     "original_candidate_sha256": "5e755dc7f9f512ea10340abdb599c365f924ed476b77f50a7c67c41edf1ab63a",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -18,7 +18,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\02_Completeness_Profiling.sql",
     "source_sha256": "ff617a42337a3a1295c1be9266152e53b4acd6eb1da39e01fea7c792c33293e1",
-    "location": "02_Data_Understanding/sql/02_Completeness_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/02_Completeness_Profiling.sql",
     "current_sha256": "ff617a42337a3a1295c1be9266152e53b4acd6eb1da39e01fea7c792c33293e1",
     "original_candidate_sha256": "ff617a42337a3a1295c1be9266152e53b4acd6eb1da39e01fea7c792c33293e1",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -26,7 +26,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\03_Uniqueness_Profiling.sql",
     "source_sha256": "f8ca32f515d11ce63b686c4163eb74a0209bb85723abe26ec0d2898f072f402d",
-    "location": "02_Data_Understanding/sql/03_Uniqueness_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/03_Uniqueness_Profiling.sql",
     "current_sha256": "f8ca32f515d11ce63b686c4163eb74a0209bb85723abe26ec0d2898f072f402d",
     "original_candidate_sha256": "f8ca32f515d11ce63b686c4163eb74a0209bb85723abe26ec0d2898f072f402d",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -34,7 +34,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\04_Referential_Integrity_Profiling.sql",
     "source_sha256": "9d844ce8ddb53d6bb07a87f25e3f135c1fd6c89ffd901c8d9e1deb932a60a33a",
-    "location": "02_Data_Understanding/sql/04_Referential_Integrity_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/04_Referential_Integrity_Profiling.sql",
     "current_sha256": "9d844ce8ddb53d6bb07a87f25e3f135c1fd6c89ffd901c8d9e1deb932a60a33a",
     "original_candidate_sha256": "9d844ce8ddb53d6bb07a87f25e3f135c1fd6c89ffd901c8d9e1deb932a60a33a",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -42,7 +42,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\05_Validity_Date_Profiling.sql",
     "source_sha256": "97681a2961aa3fdb443669df6c86ce670897b11b21bca2ae73e9ebd291c21fe2",
-    "location": "02_Data_Understanding/sql/05_Validity_Date_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/05_Validity_Date_Profiling.sql",
     "current_sha256": "97681a2961aa3fdb443669df6c86ce670897b11b21bca2ae73e9ebd291c21fe2",
     "original_candidate_sha256": "97681a2961aa3fdb443669df6c86ce670897b11b21bca2ae73e9ebd291c21fe2",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -50,7 +50,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\06_Statistical_Profiling.sql",
     "source_sha256": "e65fc10f481485a212de463341ab176a47a5bff83076c8894f221dfce1c56abb",
-    "location": "02_Data_Understanding/sql/06_Statistical_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/06_Statistical_Profiling.sql",
     "current_sha256": "e65fc10f481485a212de463341ab176a47a5bff83076c8894f221dfce1c56abb",
     "original_candidate_sha256": "e65fc10f481485a212de463341ab176a47a5bff83076c8894f221dfce1c56abb",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -58,7 +58,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\07_Categorical_Profiling.sql",
     "source_sha256": "013d4ede5776cae064a6f64db03b5de8509e80a414cc2cb989180415d9190304",
-    "location": "02_Data_Understanding/sql/07_Categorical_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/07_Categorical_Profiling.sql",
     "current_sha256": "013d4ede5776cae064a6f64db03b5de8509e80a414cc2cb989180415d9190304",
     "original_candidate_sha256": "013d4ede5776cae064a6f64db03b5de8509e80a414cc2cb989180415d9190304",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -66,7 +66,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\08_Business_Rule_Profiling.sql",
     "source_sha256": "cd04a58dff9896bedefc52ba443d51fac5639592ad64b3ac1dd2583f8fddab28",
-    "location": "02_Data_Understanding/sql/08_Business_Rule_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/08_Business_Rule_Profiling.sql",
     "current_sha256": "cd04a58dff9896bedefc52ba443d51fac5639592ad64b3ac1dd2583f8fddab28",
     "original_candidate_sha256": "cd04a58dff9896bedefc52ba443d51fac5639592ad64b3ac1dd2583f8fddab28",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -74,7 +74,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\09_Granularity_Crosstable_Profiling.sql",
     "source_sha256": "37ef641bfce32438dc97c530b3943ac5dda8ccfc5d810c4712dd70707029d3f3",
-    "location": "02_Data_Understanding/sql/09_Granularity_Crosstable_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/09_Granularity_Crosstable_Profiling.sql",
     "current_sha256": "37ef641bfce32438dc97c530b3943ac5dda8ccfc5d810c4712dd70707029d3f3",
     "original_candidate_sha256": "37ef641bfce32438dc97c530b3943ac5dda8ccfc5d810c4712dd70707029d3f3",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -82,7 +82,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\10_Outlier_Anomaly_Profiling.sql",
     "source_sha256": "a4d62dfb909ee1d6e4f684568181c5eba634789e88c4c83c5c65a33502593c3e",
-    "location": "02_Data_Understanding/sql/10_Outlier_Anomaly_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/10_Outlier_Anomaly_Profiling.sql",
     "current_sha256": "a4d62dfb909ee1d6e4f684568181c5eba634789e88c4c83c5c65a33502593c3e",
     "original_candidate_sha256": "a4d62dfb909ee1d6e4f684568181c5eba634789e88c4c83c5c65a33502593c3e",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
@@ -90,7 +90,7 @@
   {
     "source": "E:\\DEPI\\_Incoming\\Ahmed_SupplyChain\\extracted\\Smart Supply Chain Intelligence & Analytics Platform\\supply chain analysis\\sql\\Data Profiling\\11_Corrected_Readings_Profiling.sql",
     "source_sha256": "33ad27d893afd8fe3c3fce27513e106b7facc9f4ca660fde7d4083dcc3254e40",
-    "location": "02_Data_Understanding/sql/11_Corrected_Readings_Profiling.sql.reference",
+    "location": "02_Data_Understanding/sql/read_only/11_Corrected_Readings_Profiling.sql",
     "current_sha256": "33ad27d893afd8fe3c3fce27513e106b7facc9f4ca660fde7d4083dcc3254e40",
     "original_candidate_sha256": "33ad27d893afd8fe3c3fce27513e106b7facc9f4ca660fde7d4083dcc3254e40",
     "note": "Candidate may include documented integration or path/approval-gate changes; originals remain in incoming or Omar reference."
