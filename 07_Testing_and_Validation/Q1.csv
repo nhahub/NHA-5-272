@@ -1,0 +1,19 @@
+loss_rank,StockItemID,StockItemName,loss_lines,gross_loss,all_line_profit,cumulative_loss_pct,review_set
+1,145,Halloween zombie mask (Light Brown) XL,1071,72372.00,-72372.00,22.58,First 80% set
+2,142,Halloween zombie mask (Light Brown) S,1044,71016.00,-71016.00,44.74,First 80% set
+3,143,Halloween zombie mask (Light Brown) M,1017,67008.00,-67008.00,65.65,First 80% set
+4,144,Halloween zombie mask (Light Brown) L,982,64104.00,-64104.00,85.65,First 80% set
+5,15,USB food flash drive - dessert 10 drive variety pack,43,15163.50,837630.00,90.38,Remaining items
+6,8,USB food flash drive - dim sum 10 drive variety pack,38,13053.00,792775.50,94.45,Remaining items
+7,13,USB food flash drive - shrimp cocktail,41,2019.20,117100.80,95.08,Remaining items
+8,4,USB food flash drive - sushi roll,46,1732.80,110547.20,95.62,Remaining items
+9,10,USB food flash drive - chocolate bar,41,1676.80,109623.20,96.15,Remaining items
+10,12,USB food flash drive - donut,38,1652.80,113447.20,96.66,Remaining items
+11,6,USB food flash drive - hot dog,39,1615.20,105824.80,97.17,Remaining items
+12,9,USB food flash drive - banana,36,1589.60,108570.40,97.66,Remaining items
+13,1,USB missile launcher (Green),40,1554.00,85587.00,98.15,Remaining items
+14,2,USB rocket launcher (Gray),35,1390.25,89067.75,98.58,Remaining items
+15,7,USB food flash drive - pizza slice,31,1211.20,106528.80,98.96,Remaining items
+16,11,USB food flash drive - cookie,28,1178.40,111281.60,99.33,Remaining items
+17,14,USB food flash drive - fortune cookie,27,1124.80,112615.20,99.68,Remaining items
+18,5,USB food flash drive - hamburger,29,1032.00,107788.00,100.00,Remaining items

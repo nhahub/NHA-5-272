@@ -86,3 +86,10 @@ _Validation/
 /02_Data_Understanding/sql/*.sql.reference
 /test.sql
 /docs/workflow-diagram.md
+
+# Local independent comparison data and machine-specific cutover evidence
+/03_Data_Cleaning/cleaned_data/
+/07_Testing_and_Validation/Warehouse_Cutover/
+
+# Versioned source and reconciled sample input for the forecast backtest
+!/04_Exploratory_Data_Analysis/Forecast_Backtest/src/data/

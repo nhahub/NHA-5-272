@@ -8,7 +8,7 @@ Read preflight report (local archived evidence) and evidence (local archived evi
 
 ## Reviewed restore specification
 
-- Backup: `E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse` (extensionless final full backup).
+- Backup: `_Validation/Recovery/Databases/SupplyChainWarehouse-Delivered.bak` (extensionless final full backup).
 - SHA-256: `0bc88ec290a8206c3177eb6686e4658faa1ab7e83fe32cdbb69d4a00c23d7d10`; size 451,608,576 bytes.
 - Backup set FILE=1, source database SupplyChainWarehouse, SQL major 16.
 - Target instance OMAR\SQLEXPRESS, SQL 17 Express.

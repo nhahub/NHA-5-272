@@ -128,3 +128,6 @@ The candidate transformation evidence is a technical test, not approval to repla
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.
 
+
+
+The delivered warehouse image is now _Validation/Recovery/Databases/SupplyChainWarehouse-Delivered.bak. The catalogue in _Validation/Project_Consolidation/database-catalog.json distinguishes the five SQL recovery images.

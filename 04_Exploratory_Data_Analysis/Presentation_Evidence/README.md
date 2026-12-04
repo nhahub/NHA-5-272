@@ -1,6 +1,6 @@
 # Ahmed’s presentation evidence
 
-These six original EDA figures support presentation slides 10–13. The three grouped tables retain item or supplier identifiers. The figures describe Ahmed’s prior EDA; they are separate from live report screenshots. Two other exports, monthly demand and segment behaviour, omit their grouping labels, so use the original notebook for those breakdowns. Expected supplier order value does not measure cash expenditure.
+Ahmed produced these six EDA figures for the project. The final presentation uses updated slide numbering. The three grouped tables retain item or supplier identifiers. The figures describe Ahmed’s prior EDA; they are separate from live report screenshots. Two other exports, monthly demand and segment behaviour, omit their grouping labels, so use the original notebook for those breakdowns. Expected supplier order value does not measure cash expenditure.
 
 | Original relative to Ahmed’s EDA | SHA-256 |
 |---|---|

@@ -51,7 +51,6 @@ ref table 'Dim SupplierGeography'
 ref table Components
 ref table 'Cover Stages'
 ref table 'Bridge Steps'
-
 ref table 'Model Measures'
 
 ref cultureInfo en-US

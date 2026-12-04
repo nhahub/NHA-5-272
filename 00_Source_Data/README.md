@@ -8,4 +8,6 @@
 
 The raw files are kept exactly as exported. The Data Dictionary's hash for `Sales_Orders.csv` is outdated because only the CSV formatting changed; its values match SQL Server exactly.
 
-**Not included:** the SQL Server backups `WideWorldImporters-Full.bak` and `WideWorldImportersDW-Standard.bak`. They are Microsoft's public sample files, 54–127 MB each, and can be downloaded from the [official release](https://github.com/microsoft/sql-server-samples/releases/tag/wide-world-importers-v1.0).
+**Public download alternatives for the locally retained backups:** the SQL Server backups `WideWorldImporters-Full.bak` and `WideWorldImportersDW-Standard.bak`. They are Microsoft's public sample files, 54–127 MB each, and can be downloaded from the [official release](https://github.com/microsoft/sql-server-samples/releases/tag/wide-world-importers-v1.0).
+
+Microsoft’s [sample license](Microsoft-Sample-License.txt) accompanies these exports.

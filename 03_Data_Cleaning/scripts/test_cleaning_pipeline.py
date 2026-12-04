@@ -112,7 +112,9 @@ class CleaningTests(unittest.TestCase):
         for item in json.loads((REPORTS/'source_to_output_manifest.json').read_text()):
             for field in ('source','output'):
                 self.assertFalse(Path(item[field]).is_absolute(),item[field])
-                path = (ROOT/item[field]) if field == "source" else Path(os.environ["WWI_INDIVIDUAL_CLEANED_REFERENCE"]) / Path(item[field]).name
+                path = ROOT / item[field]
+                if field == "output" and os.environ.get("WWI_INDIVIDUAL_CLEANED_REFERENCE"):
+                    path = Path(os.environ["WWI_INDIVIDUAL_CLEANED_REFERENCE"]) / path.name
                 self.assertTrue(path.is_file(),item[field])
 
     def test_typed_loader_matches_loading_schema(self):

@@ -105,7 +105,7 @@ Status values: **Done** · **Done (new)** = created or updated 24 Nov 2026 · **
 |---|---|---|
 | User Manual | `09_Final_Presentation_and_Reports/User_Manual/WWI_Power_BI_User_Manual.md` (+ `.pdf`) | **Done (new)** |
 | Technical Documentation | `docs/TECHNICAL_DOCUMENTATION.md` | Done (measure section updated 24 Nov) |
-| Project Presentation (PPT/PDF) | `09_Final_Presentation_and_Reports/Presentation/WWI_Supply_Chain_Analytics_Final_Presentation.pptx` / `.pdf` (20 slides) | Done (slide 15 wording corrected 24 Nov) |
+| Project Presentation (PPT/PDF) | [Wide World Importers – Supply Chain Analytics](../09_Final_Presentation_and_Reports/Presentation/Wide%20World%20Importers%20-%20Supply%20Chain%20Analytics.pptx) (25 slides) | Done (approved file reopened in PowerPoint) |
 | Infographic (instructor announcement; Info Graphic Template Guide) | `09_Final_Presentation_and_Reports/Infographic/WWI_Supply_Chain_Analytics_Infographic.pptx` / `.png` / `.pdf` | Done. Hand to the instructor before the discussion |
 | Video demonstration | — | Missing (**optional**) |
 

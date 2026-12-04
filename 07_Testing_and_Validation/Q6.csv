@@ -1,0 +1,11 @@
+check_name,observed,reference_value,difference,result
+Gold invoice rows vs release,228265.0000,228265.0000,0.0000,MATCH
+Duplicate or NULL line keys,0.0000,0.0000,0.0000,MATCH
+Line keys present only in Silver,0.0000,0.0000,0.0000,MATCH
+Line keys present only in Gold,0.0000,0.0000,0.0000,MATCH
+Line keys with missing money values,0.0000,0.0000,0.0000,MATCH
+Matched keys with unequal net/profit,0.0000,0.0000,0.0000,MATCH
+Billed net vs Silver arithmetic,172261341.2000,172261341.2000,0.0000,MATCH
+Line profit vs Silver total,85729180.9000,85729180.9000,0.0000,MATCH
+Billed net vs release baseline,172261341.2000,172261341.2000,0.0000,MATCH
+Line profit vs release baseline,85729180.9000,85729180.9000,0.0000,MATCH

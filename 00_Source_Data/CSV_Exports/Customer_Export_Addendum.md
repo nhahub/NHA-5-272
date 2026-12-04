@@ -171,7 +171,7 @@ SQL NULL is the exact marker `\N`. Empty strings remain empty. IDs are loaded as
 from pathlib import Path
 import pandas as pd
 
-folder = Path(r'E:\DEPI\DEPI_Graduation_Project_WideWorldImporters\00_Source_Data\CSV_Exports')
+folder = Path(r'E:\DEPI\WWI_Supply_Chain_Analytics\00_Source_Data\CSV_Exports')
 options = dict(encoding='utf-8-sig', dtype='string',
                keep_default_na=False, na_values=[r'\N'])
 customers = pd.read_csv(folder / 'Sales_Customers.csv', **options)

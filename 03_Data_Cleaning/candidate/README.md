@@ -1,8 +1,8 @@
-# Ahmed Cleaning candidate ? validation status
+# Candidate cleaning pipeline and validation
 
 Ahmed's 14 guarded notebooks are the primary technical candidate. Omar's notebook and `../scripts/` remain an independent reference. **No team approval or database publication is implied.**
 
-## Phase 5: controlled SQL integration ? PASS
+## Phase 5 controlled SQL integration
 
 The approved restore created **WWI_Cleaning_Test** on `OMAR\SQLEXPRESS`, using separate MDF/LDF files and no REPLACE. The successful integration committed on 2026-11-11. Restored `bronze`, `silver` and `gold` remain the baseline; new results are in `candidate_silver`, `candidate_gold` and `candidate_evidence`.
 
@@ -77,7 +77,7 @@ SQL datetime2 values, including `9999-12-31T23:59:59.9999999`, are read as lossl
 
 ## Omar's individual reference notebook
 
-The saved ValueError was raised by `load_table()` because `WWI_INDIVIDUAL_CLEANED_REFERENCE` was unset, before `.equals()` compared data. The unified notebook now configures the existing sibling original-project `03_Data_Cleaning/cleaned_data/1.0.0` path explicitly; an environment override takes precedence. No data was duplicated and the loader's hash/schema/type checks remain intact.
+The saved ValueError was raised by `load_table()` because `WWI_INDIVIDUAL_CLEANED_REFERENCE` was unset, before `.equals()` compared data. The unified notebook now configures the project-local individual reference at `03_Data_Cleaning/cleaned_data/1.0.0` path explicitly; an environment override takes precedence. No data was duplicated and the loader's hash/schema/type checks remain intact.
 
 The necessary input/conversion/C001 state and final assertions were executed: **all 16 tables match**, 852,074 rows, 139 columns, 557,283 preserved NULL cells and one corrected raw value. Final outputs are saved. Analytical cells and final assertions match the untouched original; only unified paths, configuration and a short explanatory note differ. The saved rerun changed the byte fingerprint; provenance retains the previous hashes and records the reviewed current version. Do not confuse this individual comparison with approval of Ahmed's outputs.
 

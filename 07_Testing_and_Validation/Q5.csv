@@ -1,0 +1,5 @@
+scope_name,distinct_items,full_period_billed_net,billed_net_2015
+Mugs,42,3172130.0000,1004484.0000
+Novelty Items,91,34880309.6500,10802831.0000
+In both groups (overlap),42,3172130.0000,1004484.0000
+In either group (union),91,34880309.6500,10802831.0000

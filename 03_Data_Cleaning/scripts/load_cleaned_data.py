@@ -31,8 +31,7 @@ def load_table(name, typed=True, verify_hash=True, schema=None, hashes=None):
     schema = schema or load_schema()
     require(name in schema, f"Unknown dataset: {name}")
     spec = schema[name]
-    reference = os.environ.get("WWI_INDIVIDUAL_CLEANED_REFERENCE")
-    require(reference, "Set WWI_INDIVIDUAL_CLEANED_REFERENCE to Omar individual cleaned_data/1.0.0 for comparison; this is not team-approved.")
+    reference = os.environ.get("WWI_INDIVIDUAL_CLEANED_REFERENCE") or CLEANED / VERSION
     path = Path(reference) / f"{name}.csv"
     if verify_hash:
         hashes = hashes or expected_hashes()

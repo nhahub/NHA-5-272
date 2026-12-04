@@ -56,3 +56,18 @@ The private validation directory `Final_Integration_20261128_200008/Native_Integ
 ## Deliverables checked after restart
 
 The 20-slide presentation, one-page infographic and 15-page system-design PDF contain the updated model count. Their Office source packages passed archive integrity checks. The infographic PNG is 2560 by 1440. The technical documentation, checklist, user manual, test plan and bug report PDF editions were synchronized with their Markdown sources and rendered in a background process. Local Markdown links in the root README, Power BI README, technical documentation, checklist and this release record resolved. The private post-restart manifest identifies the audited files by SHA-256.
+
+
+The December consolidation placed the delivered warehouse image at _Validation/Recovery/Databases/SupplyChainWarehouse-Delivered.bak, alongside the distinct pre-rename image. Cutover records are in 07_Testing_and_Validation/Warehouse_Cutover/. Earlier dated references identify original locations.
+
+### Cutover export filenames
+
+Each pair below matched byte-for-byte. The original stage filenames are also indexed in private historical recovery.
+
+| Earlier export | Retained export under Warehouse_Cutover | SHA-256 |
+|---|---|---|
+| live.json | installed-pbix-results.json | F3945712C08692295EA649D6CA8894EEB39849F139AEFD06C12093DD09BE487C |
+| renamed-live.json | installed-pbix-results.json | F3945712C08692295EA649D6CA8894EEB39849F139AEFD06C12093DD09BE487C |
+| renamed-scopes.json | installed-pbix-scopes.json | 74A46B252871AFFBB1A3835985C703A6AA7EE3EEA704C608275674B402868B2C |
+| renamed-structure.json | structure.json | 625690625941E8AB3A3C0D2C52EFCED60204901520A985843A6DEBDCA87D1E45 |
+| scopes.json | installed-pbix-scopes.json | 74A46B252871AFFBB1A3835985C703A6AA7EE3EEA704C608275674B402868B2C |

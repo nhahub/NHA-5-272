@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 # Set this to the CSV_Exports folder on your computer.
-folder = Path(r'E:\DEPI\DEPI_Graduation_Project_WideWorldImporters\00_Source_Data\CSV_Exports')
+folder = Path(r'E:\DEPI\WWI_Supply_Chain_Analytics\00_Source_Data\CSV_Exports')
 orders = pd.read_csv(folder / 'Sales_Orders.csv',
                      encoding='utf-8-sig', dtype='string',
                      keep_default_na=False, na_values=[r'\N'])

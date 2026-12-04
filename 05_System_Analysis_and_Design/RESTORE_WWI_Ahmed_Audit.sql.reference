@@ -21,19 +21,19 @@ IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'C:\Program Files\Microsoft 
 IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf')
                WHERE file_exists = 0 AND file_is_a_directory = 0 AND parent_directory_exists = 1)
     THROW 51006, 'Log destination is occupied, inaccessible or missing its parent.', 1;
-IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse') WHERE file_exists = 1)
+IF NOT EXISTS (SELECT 1 FROM sys.dm_os_file_exists(N'E:\DEPI\WWI_Supply_Chain_Analytics\_Validation\Recovery\Databases\SupplyChainWarehouse-Delivered.bak') WHERE file_exists = 1)
     THROW 51007, 'Backup file is not visible to SQL Server.', 1;
 
 BEGIN TRY
 RESTORE VERIFYONLY
-FROM DISK = N'E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse'
+FROM DISK = N'E:\DEPI\WWI_Supply_Chain_Analytics\_Validation\Recovery\Databases\SupplyChainWarehouse-Delivered.bak'
 WITH FILE = 1,
      MOVE N'SupplyChainWarehouse' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit.mdf',
      MOVE N'SupplyChainWarehouse_log' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf',
      STOP_ON_ERROR;
 
 RESTORE DATABASE [WWI_Ahmed_Audit]
-FROM DISK = N'E:\DEPI\_Incoming\Ahmed_SupplyChain\extracted\Smart Supply Chain Intelligence & Analytics Platform\supply chain analysis\data\final\SupplyChainWarehouse'
+FROM DISK = N'E:\DEPI\WWI_Supply_Chain_Analytics\_Validation\Recovery\Databases\SupplyChainWarehouse-Delivered.bak'
 WITH FILE = 1,
      MOVE N'SupplyChainWarehouse' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit.mdf',
      MOVE N'SupplyChainWarehouse_log' TO N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\WWI_Ahmed_Audit_log.ldf',

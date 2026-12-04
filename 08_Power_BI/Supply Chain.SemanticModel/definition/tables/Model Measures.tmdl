@@ -689,3 +689,4 @@ table 'Model Measures'
 	partition 'Model Measures' = calculated
 		mode: import
 		source = ROW("Placeholder", 0)
+

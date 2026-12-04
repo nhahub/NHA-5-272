@@ -1,0 +1,97 @@
+{
+  "implementation": "Meridian Analytics Lab / Forecast check",
+  "url": "https://omarrez2.github.io/meridian-intelligence/#/lab",
+  "method": "Rolling-origin historical backtest of four monthly billed-net revenue baselines",
+  "warmup": 24,
+  "observedMonths": 41,
+  "start": "Jan 2013",
+  "end": "May 2016",
+  "monthlySqlMatches": 41,
+  "overallWinner": null,
+  "horizons": [
+    {
+      "monthsAhead": 1,
+      "scored": 17,
+      "firstMonth": "Jan 2015",
+      "lastMonth": "May 2016",
+      "best": "avg3",
+      "tiedAtDisplayedPrecision": [
+        "avg3",
+        "avg12"
+      ],
+      "metrics": [
+        {
+          "model": "naive",
+          "mae": 403249.5911764702,
+          "mape": 0.09040562015745866,
+          "rel": 1,
+          "bias": -35649.99117647051
+        },
+        {
+          "model": "seasonal",
+          "mae": 348770.8794117645,
+          "mape": 0.07576194855149199,
+          "rel": 0.8649007638029701,
+          "bias": -236237.25588235294
+        },
+        {
+          "model": "avg3",
+          "mae": 277171.8588235295,
+          "mape": 0.06130009779517311,
+          "rel": 0.6873456660300331,
+          "bias": -61061.121568627575
+        },
+        {
+          "model": "avg12",
+          "mae": 279616.91740196076,
+          "mape": 0.061215816308295305,
+          "rel": 0.6934090536488473,
+          "bias": -106857.60955882363
+        }
+      ]
+    },
+    {
+      "monthsAhead": 3,
+      "scored": 15,
+      "firstMonth": "Mar 2015",
+      "lastMonth": "May 2016",
+      "best": "naive",
+      "tiedAtDisplayedPrecision": [
+        "naive"
+      ],
+      "metrics": [
+        {
+          "model": "naive",
+          "mae": 287890.7366666667,
+          "mape": 0.06273515905639422,
+          "rel": 1,
+          "bias": -81196.76333333322
+        },
+        {
+          "model": "seasonal",
+          "mae": 324655.57666666637,
+          "mape": 0.06927992223384837,
+          "rel": 1.1277041436820099,
+          "bias": -197117.46999999994
+        },
+        {
+          "model": "avg3",
+          "mae": 346351.75000000006,
+          "mape": 0.07645190896425516,
+          "rel": 1.2030666703980206,
+          "bias": -80803.89888888899
+        },
+        {
+          "model": "avg12",
+          "mae": 319662.85222222214,
+          "mape": 0.06949321744840092,
+          "rel": 1.1103617154321386,
+          "bias": -144749.81055555568
+        }
+      ]
+    }
+  ],
+  "verifiedDatasetSha256": "5f68ad10d069f82e2d037fb3230c141d79748bcf119ccbf2ad6c59bf2dfcb045",
+  "source": "src/data/lab.ts#forecastCheck",
+  "imageSource": "docs/screenshots/d-77-lab-forecast.png"
+}

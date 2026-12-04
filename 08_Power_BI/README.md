@@ -1,8 +1,6 @@
 # Ahmed’s final Power BI report
 
-For a teammate's local instance, open a working copy in Power BI Desktop. Under **File > Options and settings > Data source settings > Data sources in current file**, select the SQL source and choose **Change Source**. Enter your instance and the database `SupplyChainWarehouse`. Authenticate with a local account that can read the required Gold and Silver objects, then select **Home > Refresh**. Keep credentials on your machine. The submission PBIX can present its saved import offline.
-
-Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md).
+Download the [submission PBIX](Supply%20Chain.pbix) to explore the saved import offline. Open the [PBIP](Supply%20Chain.pbip) with its companion folders to inspect the development project. See the [recorded release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md) for Desktop validation.
 
 Model Measures holds all 71 measures. Its 57 analytical measures use seven display folders: Sales & Revenue (1), Orders & Fulfillment (14), Delivery Performance (9), Purchasing & Suppliers (12), Inventory & Stock (9), Profitability & Pricing (7) and Financial Transactions (5). The 14 interface measures use the UI Measures folder in the same table. The new table has one hidden placeholder and no relationships.
 
