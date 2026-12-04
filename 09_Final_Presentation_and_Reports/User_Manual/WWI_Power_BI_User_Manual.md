@@ -1,6 +1,6 @@
 # Power BI user manual
 
-Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Final validation and release checks](../../07_Testing_and_Validation/FINAL_INTEGRATION.md).
+Develop in `08_Power_BI/Supply Chain.pbip`. Present the imported `08_Power_BI/Supply Chain.pbix`. [Release validation](../../07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md).
 
 Open `08_Power_BI/Supply Chain.pbix` in Power BI Desktop to use the saved import. Open Main Page and select the analytical section. Check the active filters before reading totals. Refresh uses OMAR\SQLEXPRESS / SupplyChainWarehouse. For another instance, choose Change Source in Data source settings and authenticate locally.
 
@@ -36,11 +36,11 @@ Compare billed value, recorded line profit, and losses. Margin uses recorded pro
 
 Inspect customer ledger activity and open balances. Signed ledger postings do not directly measure cash flow.
 
-## Before presenting
+## Baseline values
 
 Clear selections for the full dataset. Compare Billed Value (172,261,341.20), Line Profit (85,729,180.90) and Fill % (96.13). Dates cover a partial 2016. Record any unexpected result with the page, slicer selections and measure name.
 
 
-## Submission gate
+## How overlapping stock groups affect totals
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.

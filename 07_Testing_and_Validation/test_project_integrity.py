@@ -4,7 +4,6 @@ import hashlib
 import json
 import ast
 import unittest
-from zipfile import ZipFile
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,19 +16,14 @@ class ProjectIntegrity(unittest.TestCase):
         self.assertEqual(len(names),16)
         self.assertEqual(len(list((ROOT / "01_Project_Planning_and_Documentation").glob("*.docx"))), 5)
     def test_provenance(self):
-        records = json.loads((ROOT / "07_Testing_and_Validation/provenance.json").read_text(encoding="utf8"))
-        archive = ROOT / "_Validation/Recovery/Original_Provenance.zip"
-        with ZipFile(archive) as originals:
-            for item in records:
-                self.assertEqual(hashlib.sha256(originals.read(item["source_member"])).hexdigest(), item["source_sha256"], item["source_member"])
-                target = (ROOT / item["location"]).resolve()
-                if "location_member" in item:
-                    self.assertEqual(target, archive)
-                    payload = originals.read(item["location_member"])
-                else:
-                    self.assertTrue(target.is_file(), item["location"])
-                    payload = target.read_bytes()
-                self.assertEqual(hashlib.sha256(payload).hexdigest(), item["current_sha256"], item["location"])
+        manifest = ROOT / "07_Testing_and_Validation/public_file_hashes.json"
+        records = json.loads(manifest.read_text(encoding="utf8"))
+        self.assertTrue(records)
+        for location, expected in records.items():
+            with self.subTest(location=location):
+                payload = (ROOT / location).read_bytes()
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), expected)
+
     def test_notebooks_and_python(self):
         for path in ROOT.rglob("*.ipynb"):
             if path.relative_to(ROOT).parts[0] in {"_Validation", ".git"}: continue

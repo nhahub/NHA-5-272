@@ -48,7 +48,7 @@ The delivered warehouse was restored from the team’s SQL Server backup. The di
 |---|---|
 | SQL and ETL | Follow one invoice line through Silver and Gold. The reconciliation checks 228,265 invoice-line keys, 172,261,341.20 billed net and 85,729,180.90 recorded profit. [SQL queries](02_Data_Understanding/sql/read_only/WWI_SQL_Defense_Showcase.sql) · [Candidate ETL](03_Data_Cleaning/candidate/README.md) |
 | Python | Inspect the executed notebook that compares picking priorities by units and value against source order lines. [Analysis notebook](04_Exploratory_Data_Analysis/EDA/notebooks/WWI_Python_Defense_Showcase.ipynb) |
-| DAX | All 42 Mugs items also belong to Novelty Items. Selecting both groups returns 91 distinct items and the same billed value as Novelty Items alone. The release record covers 71 measures in three filter contexts. [Release checks](07_Testing_and_Validation/FINAL_INTEGRATION.md) |
+| DAX | All 42 Mugs items also belong to Novelty Items. Selecting both groups returns 91 distinct items and the same billed value as Novelty Items alone. The release record covers 71 measures in three filter contexts. [Release checks](07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md) |
 | Forecasting | Four monthly revenue baselines were backtested after a 24-month warm-up. The three-month moving average had the lowest one-month-ahead MAE across 17 observations. The last observed value won at three months ahead. Choose the baseline for the planning horizon. [Implementation and results](04_Exploratory_Data_Analysis/Forecast_Backtest/README.md) |
 
 ## Explore the deliverables
@@ -69,6 +69,6 @@ The delivered warehouse was restored from the team’s SQL Server backup. The di
 | Samir Magdy Yacoub | Power BI and DAX. Responsible for KPI design, model measures and report interactions. |
 | Dr. Ola Abdelkader Mahmoud Mohamed | Business analysis and documentation. Responsible for stakeholder requirements, technical writing and business recommendations. |
 
-[Team responsibilities and presentation handoff](09_Final_Presentation_and_Reports/Presentation/Presenter%20Guide.md) · [Microsoft sample attribution](00_Source_Data/Microsoft-Sample-License.txt)
+[Team roles and responsibilities](01_Project_Planning_and_Documentation/03_Team_Roles.pdf) · [Microsoft sample attribution](00_Source_Data/Microsoft-Sample-License.txt)
 
 The packaged Power BI report uses HTML Content, HTML Content Secure and Calendar Heatmap. [Custom visual credits and license notices](08_Power_BI/Custom-Visual-Notices.txt)

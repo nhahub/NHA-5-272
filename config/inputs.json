@@ -6,7 +6,5 @@
   "team_approval": false,
   "warehouse_server": "OMAR\\SQLEXPRESS",
   "warehouse_database": "SupplyChainWarehouse",
-  "individual_cleaned_reference": "03_Data_Cleaning/cleaned_data/1.0.0",
-  "original_source_evidence": "_Validation/Recovery/Original_Provenance.zip",
-  "warehouse_backup": "_Validation/Recovery/Databases/SupplyChainWarehouse-Delivered.bak"
+  "individual_cleaned_reference": "03_Data_Cleaning/cleaned_data/1.0.0"
 }

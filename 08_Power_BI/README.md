@@ -1,6 +1,6 @@
 # Ahmed’s final Power BI report
 
-Download the [submission PBIX](Supply%20Chain.pbix) to explore the saved import offline. Open the [PBIP](Supply%20Chain.pbip) with its companion folders to inspect the development project. See the [recorded release checks](../07_Testing_and_Validation/FINAL_INTEGRATION.md) for Desktop validation.
+Download the [submission PBIX](Supply%20Chain.pbix) to explore the saved import offline. Open the [PBIP](Supply%20Chain.pbip) with its companion folders to inspect the development project. See the [recorded release checks](../07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md) for Desktop validation.
 
 Model Measures holds all 71 measures. Its 57 analytical measures use seven display folders: Sales & Revenue (1), Orders & Fulfillment (14), Delivery Performance (9), Purchasing & Suppliers (12), Inventory & Stock (9), Profitability & Pricing (7) and Financial Transactions (5). The 14 interface measures use the UI Measures folder in the same table. The new table has one hidden placeholder and no relationships.
 
@@ -58,7 +58,7 @@ The item–stock-group bridge has 442 unique item/group pairs. A product can bel
 
 ## Reconciliation
 
-57 analytical measures executed at full context. Seven CSV-to-DAX comparisons passed. All six fact keys are unique and complete. All 32 relationship endpoint checks found zero unmatched nonblank values. All 82 explicit report field references resolved. The renamed trial subsequently passed refresh validation. The release record distinguishes engine tests and observed interactions.
+57 analytical measures executed at full context. Seven CSV-to-DAX comparisons passed. All six fact keys are unique and complete. All 32 relationship endpoint checks found zero unmatched nonblank values. All 82 explicit report field references resolved. The submitted report passed a local refresh. The release checks give the scope of the Desktop interaction tests.
 
 | Measure | Independent CSV | Imported DAX | Result |
 |---|---:|---:|---|
@@ -78,7 +78,6 @@ Open Balance sums the last visible transaction’s outstanding balance for each 
 Bronze, Silver and Gold SQL definition files in phase 06 match Ahmed’s supplied versions by SHA-256. His 11 Gold and three Silver SQL imports are listed above. The remaining tables are calculated or auxiliary objects.
 
 
-## Submission gate
+## How overlapping stock groups affect totals
 
 Executive Overview filters distinct items through the bidirectional StockItemID relationship. Cleared Billed Value is 172,261,341.20. Mugs returns 3,172,130.00. Novelty Items and its union with Mugs both return 34,880,309.65 because all 42 Mugs items belong to the 91-item union. Group subtotals overlap. The Inventory page filters exact item labels.
-

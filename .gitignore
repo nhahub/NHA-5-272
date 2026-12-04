@@ -60,13 +60,6 @@ WhatsApp Image*.jpeg
 WhatsApp Image*.jpg
 
 
-# Local report includes imported data and private presentation resources
-
-
-# Team approval required before publishing embedded presentation assets.
-
-
-
 # Publication exclusions
 **/.pbi/
 GEMINI.md
@@ -93,3 +86,19 @@ _Validation/
 
 # Versioned source and reconciled sample input for the forecast backtest
 !/04_Exploratory_Data_Analysis/Forecast_Backtest/src/data/
+
+# Private working records and superseded public editions
+/09_Final_Presentation_and_Reports/Presentation/Presenter Guide.md
+/docs/DEPI_SUBMISSION_CHECKLIST.md
+/docs/DEPI_SUBMISSION_CHECKLIST.pdf
+/01_Project_Planning_and_Documentation/PROJECT_STATUS.md
+/05_System_Analysis_and_Design/ISOLATED_RESTORE_PLAN.md
+/07_Testing_and_Validation/AHMED_REPORT_RESULTS.md
+/07_Testing_and_Validation/BUG_REPORTS.md
+/07_Testing_and_Validation/BUG_REPORTS.pdf
+/07_Testing_and_Validation/FINAL_INTEGRATION.md
+/07_Testing_and_Validation/provenance.json
+/docs/TECHNICAL_DOCUMENTATION.pdf
+/07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.pdf
+/03_Data_Cleaning/reports/*Handoff.md
+/03_Data_Cleaning/reports/*Decision_Log.md

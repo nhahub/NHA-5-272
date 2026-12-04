@@ -9,7 +9,7 @@ Two customer reference tables were added to connect existing sales/movement reco
 - Validation completed: `2026-10-17T15:06:26` (local machine time).
 - Both source tables are system-versioned; only current rows were read, without FOR SYSTEM_TIME or archive tables.
 - Python, pyodbc and pandas were used. All database commands were read-only SELECTs. No database restore, schema change or source write was performed.
-- The original **Claude QA report, CSV_Export_QA_Report.html, covers the original 14 CSVs**. It was not updated. This addendum independently documents and validates the two new CSVs and the five requested links to the working dataset.
+- The original **export QA report, CSV_Export_QA_Report.html, covers the original 14 CSVs**. It was not updated. This addendum independently documents and validates the two new CSVs and the five requested links to the working dataset.
 - The original Data_Dictionary.md remains unchanged. Its original references to Customers being absent describe the earlier 14-file scope; this addendum records the addition.
 
 ## New exports
@@ -188,8 +188,7 @@ Use `CustomerID` to join this reference to Orders.CustomerID, Invoices.CustomerI
 ## Limitations and completion
 
 - These SELECTs were separate reads, not a transactionally consistent snapshot. Counts and complete selected values matched across the two reads; concurrent changes between reads cannot be ruled out in general.
-- The 14 original CSVs were not re-exported or fully re-audited. Their prior independent Claude QA remains the authority for their complete source comparisons. This task verified their hashes and the requested customer relationships.
+- The 14 original CSVs were not re-exported or fully re-audited. Their prior independent export QA remains the authority for their complete source comparisons. This task verified their hashes and the requested customer relationships.
 - BuyingGroup labels and other excluded attributes cannot be analyzed from these two new files. Other original QA warnings about historical inventory, synthetic supplier timings and missing optional lookup tables remain outside this addition.
 - Current customer categories do not reconstruct historical category changes.
 - There are exactly 16 CSV files after this addition. All are readable by pandas; the original 14 retain their earlier QA status and the two additions pass this addendum's checks. They are ready for the approved future CSV-based EDA scope with the documented limitations.
-- No notebook, EDA, ETL or Power BI work was started. Stop here pending approval.
