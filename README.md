@@ -66,16 +66,16 @@ Choose **Lift every price 5%** in the Decision Simulator. Holding sales volume a
 
 ## The graduation team
 
-| Contributor | Role and documented contribution |
-|---|---|
-| **Omar Mahmoud Sobhy Rezk** | **Team Leader, end-to-end development and integration.** Coordinated planning and milestone handoffs, contributed the individual cleaning workflow, integrated SQL, Python, warehouse and Power BI work, and brought validation, documentation and publication together. |
-| Ahmed Saleh Abdelzaher | Data engineering and ETL. Supplied the adopted warehouse and Power BI report, and produced the original EDA figures. |
-| Sara Mostafa Abdelhafiz | Data analysis and quality. Responsible for profiling, quality rules, anomalies and reconciliation evidence. |
-| Abdelrahman Mohammed Fathy | SQL and warehouse design. Responsible for source mapping, fact grain, keys and SQL validation. |
-| Samir Magdy Yacoub | Power BI and DAX. Responsible for KPI design, model measures and report interactions. |
-| Dr. Ola Abdelkader Mahmoud Mohamed | Business analysis and documentation. Responsible for stakeholder requirements, technical writing and business recommendations. |
+| Contributor | Current role | Historical contributions and assignments |
+|---|---|---|
+| **Omar Mahmoud Sobhy Rezk** | **Team Leader, end-to-end development and integration.** | Coordinated planning and milestone handoffs, contributed the individual cleaning workflow, integrated SQL, Python, warehouse and Power BI work, and brought validation, documentation and publication together. |
+| Ahmed Saleh Abdelzaher | Data Engineering, ETL & Data Warehousing | Supplied the adopted warehouse and Power BI report, and produced the original EDA figures. |
+| Sara Mostafa Abdelhafiz | Power BI & DAX | The original plan assigned profiling, quality rules, anomalies and reconciliation evidence. |
+| Abdelrahman Mohammed Fathy | Data Profiling & Data Quality | The original plan assigned source mapping, fact grain, keys and SQL validation. |
+| Samir Magdy Yacoub |  | The original plan assigned KPI design, model measures and report interactions. |
+| Ola Abdelkader Mahmoud Mohamed | Business Analysis & Documentation | The original plan assigned stakeholder requirements, technical writing and business recommendations. |
 
-[Team roles and responsibilities](01_Project_Planning_and_Documentation/03_Team_Roles.pdf)
+[Original team roles and responsibilities (planning document)](01_Project_Planning_and_Documentation/03_Team_Roles.pdf)
 
 ## Explore the submission
 
